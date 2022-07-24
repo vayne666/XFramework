@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3416a581496cbbd4ab4229b0753b6494, type: 3}
+  m_Name: BundleConfig
+  m_EditorClassIdentifier: 
+  items:
+  - path: Assets/Res/Texture
+    packType: 0
+    isRawAssets: 0
+    searchType: '*.png'
+  - path: Assets/Res/Atlas
+    packType: 0
+    isRawAssets: 0
+    searchType: '*.spriteatlasv2'
+  - path: Assets/Res/Mat
+    packType: 0
+    isRawAssets: 0
+    searchType: '*.mat'
+  - path: Assets/Res/Prefab
+    packType: 0
+    isRawAssets: 0
+    searchType: '*.prefab'

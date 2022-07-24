@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 540d2fcdb94d91b44a0260a1cacb1dcf, type: 3}
+  m_Name: TextureSetting
+  m_EditorClassIdentifier: 
+  isSrpite: 0
+  isMinMap: 0
+  isReadable: 0
+  wrapMode: 1
+  filterMode: 1
+  android:
+    overridden: 0
+    format: 50
+    maxTextureSize: 2048
+  ios:
+    overridden: 0
+    format: 50
+    maxTextureSize: 2048
+  windows:
+    overridden: 0
+    format: 50
+    maxTextureSize: 2048
