@@ -8,33 +8,33 @@ namespace XEditor {
     public class UIMenu {
         private const string MenuRoot = "GameObject/XUI/";
 
-        [MenuItem(MenuRoot + "Empty", priority = 12)]
+        [MenuItem(MenuRoot + "Empty", priority = 10)]
         public static void CreateEmpty() {
-            var component = CreateNode<EmptyRaycast>("empty");
+            var component = CreateNode<XEmpty>("empty");
             component.raycastTarget = true;
         }
 
-        [MenuItem(MenuRoot + "Text", priority = 13)]
+        [MenuItem(MenuRoot + "Text", priority = 11)]
         public static void CreateText() {
             var component = CreateNode<XText>("text");
             SetTextDefaultValue(component);
         }
 
-        [MenuItem(MenuRoot + "XImage", priority = 12)]
+        [MenuItem(MenuRoot + "Image", priority = 12)]
         public static void CreateImage() {
             var component = CreateNode<XImage>("image");
             component.raycastTarget = false;
         }
 
-        [MenuItem(MenuRoot + "RawImage", priority = 14)]
+        [MenuItem(MenuRoot + "RawImage", priority = 13)]
         public static void CreateRawImage() {
             var component = CreateNode<RawImage>("image");
             component.raycastTarget = false;
         }
 
-        [MenuItem(MenuRoot + "XButton", priority = 15)]
+        [MenuItem(MenuRoot + "Button", priority = 14)]
         public static void CreateButton() {
-            var component = CreateNode<Image>("button");
+            var component = CreateNode<XImage>("button");
             var btn = component.gameObject.AddComponent<XButton>();
             btn.transition = Selectable.Transition.None;
             SetSizeDelta(component, 160, 30);
@@ -43,7 +43,7 @@ namespace XEditor {
         [MenuItem(MenuRoot + "ButtonAndText", priority = 15)]
         public static void CreateButtonAndText() {
             Undo.IncrementCurrentGroup();
-            var component = CreateNode<Image>("button");
+            var component = CreateNode<XImage>("button");
             var btn = component.gameObject.AddComponent<XButton>();
             btn.transition = Selectable.Transition.None;
             SetSizeDelta(component, 160, 30);
@@ -55,6 +55,9 @@ namespace XEditor {
             rect.offsetMax = Vector2.zero;
             SetTextDefaultValue(txt);
         }
+
+        [MenuItem(MenuRoot + "Slider", priority = 16)]
+        public static void CreateSlider() { }
 
 
         public static T CreateNode<T>(string name, GameObject parent = null) where T : Component {

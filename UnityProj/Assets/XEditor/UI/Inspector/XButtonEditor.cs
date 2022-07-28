@@ -1,30 +1,51 @@
-using UnityEngine;
 using UnityEditor;
 using XFrame;
-namespace XEditor {
 
+namespace XEditor {
     [CustomEditor(typeof(XButton))]
     public class XButtonEditor : UnityEditor.UI.ButtonEditor {
-        private XButton xButton;
+        private SerializedProperty isExport;
+        private SerializedProperty isScale;
+        private SerializedProperty targetScale;
+        private SerializedProperty clickInterval;
+
         protected override void OnEnable() {
             base.OnEnable();
-            xButton = (XButton)target;
+            isExport = serializedObject.FindProperty("isExport");
+            isScale = serializedObject.FindProperty("isScale");
+            targetScale = serializedObject.FindProperty("targetScale");
+            clickInterval = serializedObject.FindProperty("clickInterval");
         }
 
+        // public override void OnInspectorGUI() {
+        //     base.OnInspectorGUI();
+        //     EditorGUILayout.Space(5);
+        //     xButton.isScale = EditorGUILayout.Toggle("IsScaleAnim", xButton.isScale);
+        //     EditorGUI.indentLevel++;
+        //     if (xButton.isScale) {
+        //         xButton.targetScale = EditorGUILayout.Vector3Field("AnimScale", xButton.targetScale);
+        //     }
+        //     EditorGUI.indentLevel--;
+        //     xButton.clickInterval = EditorGUILayout.FloatField("Click Interval", xButton.clickInterval);
+        //     EditorGUI.indentLevel--;
+        //     if (GUI.changed) {
+        //         EditorUtility.SetDirty(target);
+        //     }
+        // }
         public override void OnInspectorGUI() {
             base.OnInspectorGUI();
             EditorGUILayout.Space(5);
-            xButton.isScale = EditorGUILayout.Toggle("IsScaleAnim", xButton.isScale);
+            EditorGUILayout.PropertyField(isScale);
             EditorGUI.indentLevel++;
-            if (xButton.isScale) {
-                xButton.targetScale = EditorGUILayout.Vector3Field("AnimScale", xButton.targetScale);
+            if (isScale.boolValue) {
+                EditorGUILayout.PropertyField(targetScale);
             }
+
             EditorGUI.indentLevel--;
-            xButton.clickInterval = EditorGUILayout.FloatField("Click Interval", xButton.clickInterval);
+            EditorGUILayout.PropertyField(clickInterval);
             EditorGUI.indentLevel--;
-            if (GUI.changed) {
-                EditorUtility.SetDirty(target);
-            }
+            EditorGUILayout.PropertyField(isExport);
+            serializedObject.ApplyModifiedProperties();
         }
     }
 }

@@ -2,10 +2,15 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+
 namespace XFrame {
     public class XButton : Button {
+#if UNITY_EDITOR
+        public bool isExport;
+#endif
         //private static string defAudio = string.Empty;
         //public static Action<string> OnPlayAudio;
+
         public bool isScale = true;
         public Vector3 targetScale = new Vector3(0.8f, 0.8f, 0.8f);
         public float clickInterval = 0.2f;
@@ -18,22 +23,20 @@ namespace XFrame {
         //}
 
 
-
-
-
         public override void OnPointerDown(PointerEventData eventData) {
             base.OnPointerDown(eventData);
             if (isScale) {
                 transform.localScale = targetScale;
             }
-
         }
+
         public override void OnPointerUp(PointerEventData eventData) {
             base.OnPointerUp(eventData);
             if (isScale) {
                 transform.localScale = Vector3.one;
             }
         }
+
         public override void OnPointerClick(PointerEventData eventData) {
             if (clickInterval > 0) {
                 var currentTime = Time.realtimeSinceStartup;
@@ -41,7 +44,8 @@ namespace XFrame {
                     OnClick(eventData);
                     lastClickTime = currentTime;
                 }
-            } else {
+            }
+            else {
                 OnClick(eventData);
             }
         }

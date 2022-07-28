@@ -7,12 +7,16 @@ using UnityEditor;
 
 namespace XEditor {
     public enum UISceneMenuOpt {
-        CreateEmpty,
+        CreateText,
         CreateImage,
         CreateRawImage,
         CreateButton,
         CreateButtonAnText,
-        CreateText,
+        CreateToggle,
+        CreateToggleGroup,
+        CreateInputField,
+        CreateDropDown,
+        CreateEmpty,
         SiblingAdd,
         SiblingReduce,
         SiblingLast,
@@ -31,13 +35,16 @@ namespace XEditor {
         [InitializeOnLoadMethod]
         private static void Init() {
             _menu = new GenericMenu();
-            _menu.AddItem(new GUIContent("Create/Empty"), false, MenuClick, UISceneMenuOpt.CreateEmpty);
-            _menu.AddItem(new GUIContent("Create/XImage"), false, MenuClick, UISceneMenuOpt.CreateImage);
+            _menu.AddItem(new GUIContent("Create/Text"), false, MenuClick, UISceneMenuOpt.CreateText);
+            _menu.AddItem(new GUIContent("Create/Image"), false, MenuClick, UISceneMenuOpt.CreateImage);
             _menu.AddItem(new GUIContent("Create/RawImage"), false, MenuClick, UISceneMenuOpt.CreateRawImage);
-            _menu.AddItem(new GUIContent("Create/XButton"), false, MenuClick, UISceneMenuOpt.CreateButton);
-            _menu.AddItem(new GUIContent("Create/XButtonText"), false, MenuClick, UISceneMenuOpt.CreateButtonAnText);
-            _menu.AddItem(new GUIContent("Create/XText"), false, MenuClick, UISceneMenuOpt.CreateText);
-
+            _menu.AddItem(new GUIContent("Create/Button"), false, MenuClick, UISceneMenuOpt.CreateButton);
+            _menu.AddItem(new GUIContent("Create/ButtonText"), false, MenuClick, UISceneMenuOpt.CreateButtonAnText);
+            _menu.AddItem(new GUIContent("Create/Toggle"), false, MenuClick, UISceneMenuOpt.CreateToggle);
+            _menu.AddItem(new GUIContent("Create/ToggleGroup"), false, MenuClick, UISceneMenuOpt.CreateToggleGroup);
+            _menu.AddItem(new GUIContent("Create/InputField"), false, MenuClick, UISceneMenuOpt.CreateInputField);
+            _menu.AddItem(new GUIContent("Create/DropDown"), false, MenuClick, UISceneMenuOpt.CreateDropDown);
+            _menu.AddItem(new GUIContent("Create/Empty"), false, MenuClick, UISceneMenuOpt.CreateEmpty);
 
             _menu.AddItem(new GUIContent("Sibling/+1"), false, MenuClick, UISceneMenuOpt.SiblingAdd);
             _menu.AddItem(new GUIContent("Sibling/-1"), false, MenuClick, UISceneMenuOpt.SiblingReduce);
@@ -65,8 +72,8 @@ namespace XEditor {
         static void MenuClick(object userdata) {
             UISceneMenuOpt opt = (UISceneMenuOpt)userdata;
             switch (opt) {
-                case UISceneMenuOpt.CreateEmpty:
-                    UIMenu.CreateEmpty();
+                case UISceneMenuOpt.CreateText:
+                    UIMenu.CreateText();
                     break;
                 case UISceneMenuOpt.CreateImage:
                     UIMenu.CreateImage();
@@ -80,8 +87,20 @@ namespace XEditor {
                 case UISceneMenuOpt.CreateButtonAnText:
                     UIMenu.CreateButtonAndText();
                     break;
-                case UISceneMenuOpt.CreateText:
-                    UIMenu.CreateText();
+                case UISceneMenuOpt.CreateToggle:
+                    //UIMenu.CreateButtonAndText();
+                    break;
+                case UISceneMenuOpt.CreateToggleGroup:
+                    //UIMenu.CreateButtonAndText();
+                    break;
+                case UISceneMenuOpt.CreateInputField:
+                    //UIMenu.CreateButtonAndText();
+                    break;
+                case UISceneMenuOpt.CreateDropDown:
+                    //UIMenu.CreateButtonAndText();
+                    break;
+                case UISceneMenuOpt.CreateEmpty:
+                    UIMenu.CreateEmpty();
                     break;
                 case UISceneMenuOpt.SiblingAdd:
                     SetSelectSibling(1);
