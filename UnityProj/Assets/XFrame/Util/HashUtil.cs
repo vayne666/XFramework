@@ -1,0 +1,51 @@
+﻿using System.IO;
+using System.Security.Cryptography;
+using System.Text;
+
+namespace XFrame {
+    public class HashUtil {
+        public static string Md5ByFile(string filePath) {
+            if (!File.Exists(filePath)) return string.Empty;
+            var data = File.ReadAllBytes(filePath);
+            return Md5(data);
+        }
+
+        public static string Md5(string data) {
+            return Md5(Encoding.UTF8.GetBytes(data));
+        }
+
+        public static string Md5(byte[] data) {
+            var crypto = MD5.Create();
+            var hash = crypto.ComputeHash(data);
+            var stringBuilder = new StringBuilder();
+            foreach (var t in hash) {
+                stringBuilder.Append(t.ToString("x2"));
+            }
+
+            return stringBuilder.ToString().ToLower();
+        }
+
+        public static string Sha1(string data) {
+            return Sha1(Encoding.UTF8.GetBytes(data));
+        }
+
+        public static string Sha1(byte[] data) {
+            var sha1 = SHA1.Create();
+            var hash = sha1.ComputeHash(data);
+            var stringBuilder = new StringBuilder();
+            foreach (var t in hash) {
+                stringBuilder.Append(t.ToString("x2"));
+            }
+
+            return stringBuilder.ToString().ToLower();
+        }
+
+        public static string Crc(string data) {
+            return string.Empty;
+        }
+
+        public static string Crc(byte[] data) {
+            return string.Empty;
+        }
+    }
+}

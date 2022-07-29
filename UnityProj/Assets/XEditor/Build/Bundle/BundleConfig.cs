@@ -14,6 +14,7 @@ namespace XEditor {
 
     [GlobalConfig("Assets/EditorConfig/Bundle/")]
     public class BundleConfig : GlobalConfig<BundleConfig> {
+        public string bundleExt;
         public List<BundleConfigItem> items;
 
 
@@ -29,7 +30,7 @@ namespace XEditor {
                 foreach (BundleConfigItem item in items) {
                     switch (item.packType) {
                         case PackType.Single:
-                            GetBuildBySingle(item,bundles);
+                            GetBuildBySingle(item, bundles);
                             break;
                         case PackType.Folder:
                             break;
@@ -45,7 +46,7 @@ namespace XEditor {
             return null;
         }
 
-        private void GetBuildBySingle(BundleConfigItem item,List<AssetBundleBuild> builds) {
+        private void GetBuildBySingle(BundleConfigItem item, List<AssetBundleBuild> builds) {
             var files = XFrame.FileUtil.GetFilesByPath(item.path, item.searchType, SearchOption.AllDirectories);
             foreach (var file in files) {
                 UnityEngine.Debug.Log($"file:{file}");

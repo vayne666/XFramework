@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
+using UnityEditor;
 
 namespace XEditor {
     public class BuildParam {
         private const char Flag = '-';
+        protected readonly Dictionary<string, string> inputParams = new Dictionary<string, string>();
 
-        protected Dictionary<string, string> inputParams = new Dictionary<string, string>();
-
-        public BuildParam() {
+        protected void ReadParamsByCommand() {
             var args = System.Environment.GetCommandLineArgs();
             foreach (var item in args) {
                 if (item.Contains(Flag)) {
@@ -19,7 +19,12 @@ namespace XEditor {
     }
 
 
-    public class BuildAppParam : BuildParam { }
+    public class BuildAppParam : BuildParam {
+        public BuildTarget target;
+        public BuildTargetGroup targetGroup;
+        public string[] scenes;
+        public string appName;
+    }
 
     public class BuildBundleParam {
         public string outputPath;

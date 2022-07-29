@@ -86,7 +86,7 @@ namespace XEditor {
             return list;
         }
 
-        private static IList<IBuildTask> CreateBuildTask(bool shaderTask, bool monoscriptTask) {
+        private static IList<IBuildTask> CreateBuildTask(bool shaderTask, bool monoScriptTask) {
             List<IBuildTask> list = new List<IBuildTask>();
             list.Add(new SwitchToBuildPlatform());
             list.Add(new RebuildSpriteAtlasCache());
@@ -100,13 +100,13 @@ namespace XEditor {
                 list.Add(new CreateBuiltInShadersBundle("UnityBuiltInShaders.bundle"));
             }
 
-            if (monoscriptTask) {
+            if (monoScriptTask) {
                 list.Add(new CreateMonoScriptBundle("UnityMonoScripts.bundle"));
             }
 
             list.Add(new PostDependencyCallback());
             list.Add(new GenerateBundlePacking());
-            if (shaderTask || monoscriptTask) {
+            if (shaderTask || monoScriptTask) {
                 list.Add(new UpdateBundleObjectLayout());
             }
 

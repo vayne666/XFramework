@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3416a581496cbbd4ab4229b0753b6494, type: 3}
   m_Name: BundleConfig
   m_EditorClassIdentifier: 
+  bundleExt: .bundle
   items:
   - path: Assets/Res/Texture
     packType: 0
