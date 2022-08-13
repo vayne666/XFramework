@@ -4,7 +4,6 @@ using Sirenix.Utilities;
 using Sirenix.OdinInspector;
 using UnityEditor;
 
-// ReSharper disable All
 namespace XEditor {
     public enum PackType {
         Single,
@@ -14,7 +13,6 @@ namespace XEditor {
 
     [GlobalConfig("Assets/EditorConfig/Bundle/")]
     public class BundleConfig : GlobalConfig<BundleConfig> {
-        public string bundleExt;
         public List<BundleConfigItem> items;
 
 

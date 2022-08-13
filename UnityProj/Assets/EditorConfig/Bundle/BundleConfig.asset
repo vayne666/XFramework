@@ -23,10 +23,18 @@ MonoBehaviour:
     isRawAssets: 0
     searchType: '*.spriteatlasv2'
   - path: Assets/Res/Mat
-    packType: 0
+    packType: 1
     isRawAssets: 0
     searchType: '*.mat'
   - path: Assets/Res/Prefab
     packType: 0
     isRawAssets: 0
     searchType: '*.prefab'
+  - path: Assets/Res/Dll
+    packType: 0
+    isRawAssets: 1
+    searchType: '*.bytes'
+  - path: Assets/Res/Sound
+    packType: 2
+    isRawAssets: 0
+    searchType: '*.mp3'

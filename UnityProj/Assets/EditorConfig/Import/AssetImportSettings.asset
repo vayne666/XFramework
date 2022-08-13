@@ -20,6 +20,9 @@ MonoBehaviour:
   - path: Assets/UIRes
     assetType: 1
     settingName: Tex_UIRes
-  - path: Assets/Res/Texture
-    assetType: 1
-    settingName: Tex_UITex
+  - path: Assets/Res/Sound/UI
+    assetType: 3
+    settingName: Audio_UI
+  - path: Assets/Res/Sound/Bgm
+    assetType: 3
+    settingName: Audio_Bgm

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace XFrame {
     public class GameConfig : ScriptableObject {
@@ -25,6 +26,9 @@ namespace XFrame {
             }
         }
 
+        public string resRootPath;
+        public bool isEditorAsset;
+        public bool isHotUpdate;
         public LogLevel logLevel;
         public string webUrl;
         public string cdn;

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using UnityEditor;
+using UnityEditor.Build.Pipeline.Interfaces;
+using UnityEngine;
 
 namespace XEditor {
     public class BuildParam {
@@ -26,11 +28,14 @@ namespace XEditor {
         public string appName;
     }
 
-    public class BuildBundleParam {
-        public string outputPath;
-        public string bundleExt;
-        public string updateTempPath;
-        public string other;
-        public BundleConfig config;
+    public class BuildBundleParam : IContextObject {
+        public string channel;
+        public bool isRebuildCurVersion;
+        public bool isForceInstall;
+        public bool isEncrypt;
+        public bool isUseHashName;
+        public BuildCompression buildCompression = BuildCompression.LZ4;
+        public BundleConfig bundleConfig;
+
     }
 }

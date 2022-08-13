@@ -3,26 +3,25 @@ using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 
-// ReSharper disable once CheckNamespace
 namespace XEditor {
-    internal class CommonMenu {
-        private const string MenuRoot = "Vayne/";
+    internal static class CommonMenu {
+        private const string MenuRoot = EditorConst.EdortMenuRoot;
         private const string MenuTools = MenuRoot + "Tools/";
         private const string MenuOpenFolder = MenuRoot + "OpenFolder/";
 
         #region Tool
 
-        static MethodInfo _clearLogMethod;
+        private static MethodInfo clearLogMethod;
 
         [MenuItem(MenuTools + "ClearConsole &C")]
         private static void ClearConsole() {
-            if (_clearLogMethod == null) {
+            if (clearLogMethod == null) {
                 Assembly assembly = Assembly.GetAssembly(typeof(SceneView));
                 var logEntries = assembly.GetType("UnityEditor.LogEntries");
-                _clearLogMethod = logEntries.GetMethod("Clear", BindingFlags.Static | BindingFlags.Public);
+                clearLogMethod = logEntries.GetMethod("Clear", BindingFlags.Static | BindingFlags.Public);
             }
 
-            _clearLogMethod?.Invoke(null, null);
+            clearLogMethod?.Invoke(null, null);
             GUIUtility.keyboardControl = 0;
         }
 
@@ -40,6 +39,11 @@ namespace XEditor {
         [MenuItem(MenuOpenFolder + "Open AssetsDataPath")]
         private static void OpenAssetsDataPath() {
             EditorUtil.OpenFolder(Path.GetFullPath(Application.dataPath));
+        }
+
+        [MenuItem(MenuOpenFolder + "Open AssetParentPath")]
+        private static void OpenAssetParentPath() {
+            EditorUtil.OpenFolder(EditorUtil.AssetParentPath);
         }
 
         [MenuItem(MenuOpenFolder + "Open PersistentDataPath")]

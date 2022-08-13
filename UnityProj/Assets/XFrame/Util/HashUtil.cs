@@ -1,7 +1,8 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 using System.Security.Cryptography;
 using System.Text;
-
+using UnityEngine;
 namespace XFrame {
     public class HashUtil {
         public static string Md5ByFile(string filePath) {
@@ -46,6 +47,22 @@ namespace XFrame {
 
         public static string Crc(byte[] data) {
             return string.Empty;
+        }
+
+        public static string SpookyHash(string data) {
+            return SpookyHash(Encoding.UTF8.GetBytes(data));
+        }
+
+        public static string SpookyHash(byte[] data) {
+            Hash128 hash128 = new Hash128();
+            HashUtilities.ComputeHash128(data, ref hash128);
+            return hash128.ToString();
+        }
+
+        private static string ToString(byte[] hashBytes) {
+            string result = BitConverter.ToString(hashBytes);
+            result = result.Replace("-", "");
+            return result.ToLower();
         }
     }
 }

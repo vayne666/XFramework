@@ -1,17 +1,14 @@
 using Sirenix.OdinInspector.Editor;
-using System.Linq;
-using UnityEngine;
-using Sirenix.Utilities.Editor;
-using Sirenix.Serialization;
-using UnityEditor;
 using Sirenix.Utilities;
-using Sirenix.OdinInspector;
-using System.IO;
+using Sirenix.Utilities.Editor;
+using UnityEditor;
+using UnityEngine;
+using XFrame;
 
 
 namespace XEditor {
     class GameEditorWindow : OdinMenuEditorWindow {
-        [MenuItem("Vayne/GameWindow %#W", false, 0)]
+        [MenuItem(EditorConst.EdortMenuRoot + "GameWindow %#W", false, 0)]
         private static void OpenWindow() {
             var window = GetWindow<GameEditorWindow>();
             window.position = GUIHelper.GetEditorWindowRect().AlignCenter(1200, 600);
@@ -19,18 +16,20 @@ namespace XEditor {
 
         protected override OdinMenuTree BuildMenuTree() {
             OdinMenuTree tree = new OdinMenuTree(supportsMultiSelect: true) {
-                {
-                    "A GameWindow", this
-                }, // Draws the 
+                { "GameWindow", this }, // Draws the 
             };
-            //tree.AddAssetAtPath("E ABÔ¤ÀÀ", EditorDefin.BundleConfigPath);
-            //tree.AddAssetAtPath("B ÓÎÏ·±à¼­Æ÷ÉèÖÃ", EditorDefin.GameEditorSettingPath);
-            //tree.Add("B ÓÎÏ·±à¼­Æ÷ÉèÖÃ", GameEditorSetting.Instance);
-            tree.Add("C ´ò°ü¹æÔòÉèÖÃ", BundleConfig.Instance);
+            tree.Add("ç¼–è¾‘å™¨é…ç½®", GameEditorConfig.Instance);
+            tree.Add("è¿è¡Œæ—¶é…ç½®", GameConfig.Instance);
+            //tree.AddAssetAtPath("E ABé¢„è§ˆ", EditorDefin.BundleConfigPath);
+            //tree.AddAssetAtPath("B æ¸¸æˆç¼–è¾‘å™¨è®¾ç½®", EditorDefin.GameEditorSettingPath);
+            //tree.Add("B æ¸¸æˆç¼–è¾‘å™¨è®¾ç½®", GameEditorSetting.Instance);
+            tree.Add("æ‰“åŒ…è§„åˆ™è®¾ç½®", BundleConfig.Instance);
             //tree.Add("D AssetBundle", BundleBuildSetting.Instance);
-            //tree.Add("E ÓÎÏ··¢²¼ÉèÖÃ", PlatformBuildSetting.Instance);
-            tree.Add("F ×ÊÔ´µ¼ÈëÉèÖÃ", AssetImportSettings.Instance);
-            tree.SortMenuItemsByName();
+            //tree.Add("E æ¸¸æˆå‘å¸ƒè®¾ç½®", PlatformBuildSetting.Instance);
+            tree.Add("èµ„æºå¯¼å…¥è®¾ç½®", AssetImportSettings.Instance);
+            tree.Add("æ‰“åŒ…Bundle", ScriptableObject.CreateInstance<BuildBundleWindow>());
+            tree.Add("æ‰“åŒ…App", ScriptableObject.CreateInstance<BuildAppWindow>());
+            //tree.SortMenuItemsByName();
             return tree;
         }
 
@@ -45,15 +44,15 @@ namespace XEditor {
 
 
         //[Title("ILRuntime")]
-        //[Button("Éú³ÉCLR°ó¶¨", ButtonSizes.Medium)]
+        //[Button("ç”ŸæˆCLRç»‘å®š", ButtonSizes.Medium)]
         //public void GenCLRBind() {
         //    ILRuntimeEditor.GenCode();
-        //    EditorUtility.DisplayDialog("ÌáÊ¾", "Éú³ÉÍê³É", "ok");
+        //    EditorUtility.DisplayDialog("æç¤º", "ç”Ÿæˆå®Œæˆ", "ok");
         //}
 
 
         ////[VerticalGroup("IL", 50)]
-        //[Button("Éú³ÉÊÊÅäÆ÷´úÂë´úÂë", ButtonSizes.Medium)]
+        //[Button("ç”Ÿæˆé€‚é…å™¨ä»£ç ä»£ç ", ButtonSizes.Medium)]
         //public void GenAdapterCode() {
         //    ILRuntimeEditor.GenAdapterCode();
         //}

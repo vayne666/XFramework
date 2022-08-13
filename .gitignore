@@ -9,6 +9,8 @@ UnityProj/[Bb]uild/
 UnityProj/[Bb]uilds/
 UnityProj/[Ll]ogs/
 UnityProj/[Uu]ser[Ss]ettings/
+UnityProj/[Bb]undle/
+UnityProj/[Uu]pdate/
 
 # MemoryCaptures can get excessive in size.
 # They also could contain extremely sensitive data

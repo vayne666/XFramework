@@ -6,16 +6,17 @@ using System.Reflection;
 using System.Text;
 
 namespace XEditor {
-    public class EditorUtil {
+    public static class EditorUtil {
+        private static string assetParentPath = string.Empty;
 
-        private static string _assetParentPath = string.Empty;
         public static string AssetParentPath {
             get {
-                if (_assetParentPath == string.Empty) {
+                if (assetParentPath == string.Empty) {
                     var path = Application.dataPath;
-                    _assetParentPath = path.Substring(0, path.Length - 6);
+                    assetParentPath = path.Substring(0, path.Length - 6);
                 }
-                return _assetParentPath;
+
+                return assetParentPath;
             }
         }
 
@@ -26,6 +27,12 @@ namespace XEditor {
                 Debug.LogError($"要打开的文件夹不存在：{path}");
             }
         }
+
+        public static string SystemPath2UnityPath(string path) {
+            var start = path.IndexOf("Assets", StringComparison.Ordinal);
+            return path[start..].Replace(@"\", "/");
+        }
+
 
         public static void CheckMissingPrefab() {
             CheckMissingPrefab(new string[] { Application.dataPath });
@@ -40,7 +47,6 @@ namespace XEditor {
                 EditorUtility.DisplayProgressBar("Check missing", "Check...", i / len);
                 var assetPath = AssetDatabase.GUIDToAssetPath(assets[i]);
                 var go = AssetDatabase.LoadAssetAtPath<GameObject>(assetPath);
-
             }
         }
 
@@ -54,10 +60,5 @@ namespace XEditor {
                 CheckMissingPrefab(assetPath, go.transform.GetChild(i).gameObject, stringBuilder);
             }
         }
-
-
-
-
-
     }
 }

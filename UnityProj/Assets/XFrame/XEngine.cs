@@ -5,13 +5,25 @@ using System.Threading;
 using UnityEngine;
 
 namespace XFrame {
-    public class XEngine : MonoBehaviour {
+    public class XEngine : MonoBehaviour, ILog {
+        public string Tag => "XEngine";
+        public static IResLoader ResLoader { get; private set; }
+
         private static SynchronizationContext mainThreadContext;
 
-        public static void Init() {
-            mainThreadContext = SynchronizationContext.Current;
+        private void Awake() {
+            Init();
         }
 
+        private void Init() {
+            mainThreadContext = SynchronizationContext.Current;
+            XLog.LogLevel = GameConfig.Instance.logLevel;
+            ResLoader = ResManager.Init();
+        }
+
+        private void Update() {
+            ResLoader.Tick();
+        }
 
         #region MainThred
 

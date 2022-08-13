@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 
 namespace XFrame {
     public enum LogLevel {
@@ -8,45 +10,71 @@ namespace XFrame {
         Error,
     }
 
+    /// <summary>
+    /// https://docs.unity3d.com/Packages/com.unity.ugui@1.0/manual/StyledText.html#ColorNames
+    /// </summary>
     public static class XLog {
-        private const string LogStr = "<color=#{0}>[{1}]==> {2}</color>";
-        private const string LogStr1 = "<color=#{0}>{1}</color>";
-        public static LogLevel logLevel = LogLevel.Error;
+        private const string ColorLogStr = "<color={0}>{1}</color>";
+        private const string InfoLogStr = "<color=lime>[{0}]==> {1}</color>";
+        private const string ModuleLogStr = "[{0}]==> {1}";
+        private static LogLevel logLevel = LogLevel.Error;
+
+        public static LogLevel LogLevel {
+            get => logLevel;
+            set {
+                logLevel = value;
+                UnityEngine.Debug.unityLogger.logEnabled = (value != LogLevel.None);
+            }
+        }
 
         public static void LogInfo(this ILog log, string msg) {
-            Log(string.Format(LogStr, "00FF00", log.Tag, msg));
+            if (logLevel >= LogLevel.Info) Debug.Log(string.Format(InfoLogStr, log.Tag, msg));
         }
 
         public static void LogWarning(this ILog log, string msg) {
-            LogW(string.Format(LogStr, "FFEB04", log.Tag, msg));
+            if (logLevel >= LogLevel.Warning) Debug.LogWarningFormat(ModuleLogStr, log.Tag, msg);
         }
 
         public static void LogError(this ILog log, string msg) {
-            LogE(string.Format(LogStr, "FF0000", log.Tag, msg));
+            if (logLevel >= LogLevel.Error) Debug.LogErrorFormat(ModuleLogStr, log.Tag, msg);
         }
 
         public static void Log(string msg) {
             if (logLevel >= LogLevel.Info) Debug.Log(msg);
         }
 
-        public static void LogW(string msg) {
+        public static void LogWarning(string msg) {
             if (logLevel >= LogLevel.Warning) Debug.LogWarning(msg);
         }
 
-        public static void LogE(string msg) {
+        public static void LogError(string msg) {
             if (logLevel >= LogLevel.Error) Debug.LogError(msg);
         }
 
         public static void LogBlue(string msg) {
-            Debug.Log(string.Format(LogStr1, "0000FF", msg));
+            Log(string.Format(ColorLogStr, "blue", msg));
         }
 
         public static void LogCyan(string msg) {
-            Debug.Log(string.Format(LogStr1, "00FFFF", msg));
+            Log(string.Format(ColorLogStr, "cyan", msg));
         }
 
-        public static void EnableLog(bool enable) {
-            Debug.unityLogger.logEnabled = enable;
+        public static void LogYellow(string msg) {
+            Log(string.Format(ColorLogStr, "yellow", msg));
         }
+
+
+#if UNITY_EDITOR
+        private static int instanceId;
+
+        // [OnOpenAsset(0)]
+        // public static bool OpenAsset(int instanceID, int line) {
+        //     var id = AssetDatabase.LoadAssetAtPath<MonoScript>("Assets/XFrame/Core/Log/XLog.cs");
+        //     Log($"my ins id{id.GetInstanceID()}");
+        //     Log($"ins id{instanceID},line:{line}");
+        //     return false;
+        // }
+
+#endif
     }
 }
