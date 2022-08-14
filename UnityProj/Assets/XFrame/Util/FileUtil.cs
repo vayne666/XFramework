@@ -97,5 +97,30 @@ namespace XFrame {
                 Directory.Delete(path, true);
             }
         }
+
+        /// <summary>
+        /// 删除目录所有文件以及文件夹，不包括自己
+        /// </summary>
+        /// <param name="path"></param>
+        public static void DeleteDirectoryAllFile(string path) {
+            if (Directory.Exists(path)) {
+                DirectoryInfo dir = new DirectoryInfo(path);
+                var dirs = dir.GetDirectories();
+                foreach (var item in dirs) {
+                    Directory.Delete(item.FullName, true);
+                }
+
+                var files = dir.GetFiles();
+                foreach (var item in files) {
+                    File.Delete(item.FullName);
+                }
+            }
+        }
+
+        public static void DeleteFile(string filePath) {
+            if (File.Exists(filePath)) {
+                File.Delete(filePath);
+            }
+        }
     }
 }

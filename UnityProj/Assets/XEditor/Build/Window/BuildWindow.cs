@@ -24,6 +24,12 @@ namespace XEditor {
         public string channel;
         private List<string> channels;
 
+        [LabelText("当前版本")]
+        [ReadOnly]
+        public string curVersion;
+
+
+        protected VersionData versionData;
 
 
         protected override void OnEnable() {
@@ -34,9 +40,16 @@ namespace XEditor {
                 channel = channels[0];
                 OnChannelChange();
             }
+
         }
 
         public virtual void OnChannelChange() {
+            versionData = BuildTools.GetVersionData(channel);
+            if (versionData == null) {
+                curVersion = "first";
+            } else {
+                curVersion = versionData.ToString();
+            }
         }
 
     }

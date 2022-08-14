@@ -16,50 +16,15 @@ using UnityEditor.Build.Pipeline.Utilities;
 
 namespace XEditor {
     public class BuildBundle {
-        private const string AssetRoot = "Assets/Res";
-        private const string BundleExt = ".Bunle";
 
-
-        [MenuItem(EditorConst.EdortMenuRoot + "TestBuild")]
-        public static void TestBuild() {
-
-
-            var path = EditorUtil.AssetParentPath + "Bundle";
-            if (!Directory.Exists(path)) Directory.CreateDirectory(path);
-            Debug.Log("build path:" + path);
-            var tasks = CreateBuildTask();
-            List<string> rawAssets = new List<string>(20);
-            var builds = CreateBundleBuildByConfig(rawAssets);
-
-            var targetPlatform = BuildTarget.StandaloneWindows64;
-            var group = BuildPipeline.GetBuildTargetGroup(targetPlatform);
-            var parameters = new BundleBuildParameters(targetPlatform, group, path);
-            var content = new BundleBuildContent(builds);
-            parameters.UseCache = true;
-            parameters.BundleCompression = BuildCompression.LZ4;
-            parameters.ContentBuildFlags = ContentBuildFlags.None;
-
-            IBundleBuildResults results;
-            ReturnCode exitCode = ContentPipeline.BuildAssetBundles(parameters, content, out results, tasks);
-            Debug.Log("build complete:" + exitCode.ToString());
-            //HashUnsafeUtilities.ComputeHash128
-            //HashUtilities.ComputeHash128()
-        }
-
-
-
-        [MenuItem(EditorConst.EdortMenuRoot + "test hash")]
-        public static void Test11() {
-
-        }
-
+        //TODO 多个后缀的文件搜索
 
         public static bool Build(BuildBundleParam bundleParam) {
             if (!BuildCheck(bundleParam)) {
                 return false;
             }
             var channelCfg = GameEditorConfig.Instance.GetChannelByName(bundleParam.channel);
-            var path = EditorUtil.AssetParentPath + "Bundle/" + bundleParam.channel;
+            var path = EditorUtil.AssetParentPath + EditorConst.BundleDirectory + bundleParam.channel;
             if (!Directory.Exists(path)) Directory.CreateDirectory(path);
             OnBuildBefore(bundleParam);
             var tasks = CreateBuildTask();
@@ -118,9 +83,7 @@ namespace XEditor {
 
 
         public static void BuildBundle1(string path) {
-            //CompatibilityBuildPipeline.BuildAssetBundles(path, BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.StandaloneWindows64);
-            //ContentPipeline.BuildAssetBundles()
-            //??��??????????????MDS????????????��????????????copy??updateTemp??
+
         }
 
 
@@ -255,14 +218,17 @@ namespace XEditor {
 
 
         private static string GetBundleNameByFile(string assetName, PackType packType) {
-            var name = assetName.Substring(GameConfig.Instance.resRootPath.Length);
-            name = name.Substring(0, name.LastIndexOf(".", StringComparison.Ordinal));
-            return (name + AppConst.BundleExt).ToLower();
+            var name = assetName[GameConfig.Instance.resRootPath.Length..];
+            name = (name[..name.LastIndexOf(".", StringComparison.Ordinal)] + AppConst.BundleExt).ToLower();
+            if (GameEditorConfig.Instance.isBundleHashName) name = HashUtil.Md5(name);
+            return name;
         }
 
         private static string GetBundleNameByFolder(string path) {
-            path = path.Substring(GameConfig.Instance.resRootPath.Length);
-            return (path + "/" + Path.GetFileNameWithoutExtension(path) + AppConst.BundleExt).ToLower();
+            var name = path[GameConfig.Instance.resRootPath.Length..];
+            name = (name + "/" + Path.GetFileNameWithoutExtension(name) + AppConst.BundleExt).ToLower();
+            if (GameEditorConfig.Instance.isBundleHashName) name = HashUtil.Md5(name);
+            return name;
         }
 
         private static void GetRawAssets(BundleConfigItem item, List<string> rawAssets) {
@@ -276,118 +242,6 @@ namespace XEditor {
         #endregion
 
 
-        private static void CreateManifest(IBuildResults results) {
-
-        }
-
-        private static void CreateBundleInfo() {
-
-        }
-
-
-
-
-
-
-        //public static ReturnCode BuildAssetBundles(IBundleBuildParameters parameters, IBundleBuildContent content, out IBundleBuildResults result, IList<IBuildTask> taskList, params IContextObject[] contextObjects) {
-        //    if (BuildPipeline.isBuildingPlayer) {
-        //        result = null;
-        //        BuildLogger.LogException(new InvalidOperationException("Cannot build asset bundles while a build is in progress"));
-        //        return ReturnCode.Exception;
-        //    }
-
-        //    if (parameters == null) {
-        //        result = null;
-        //        BuildLogger.LogException(new ArgumentNullException("parameters"));
-        //        return ReturnCode.Exception;
-        //    }
-
-        //    if (taskList.IsNullOrEmpty()) {
-        //        result = null;
-        //        BuildLogger.LogException(new ArgumentException("Argument cannot be null or empty.", "taskList"));
-        //        return ReturnCode.Exception;
-        //    }
-
-        //    if (ValidationMethods.HasDirtyScenes()) {
-        //        result = null;
-        //        return ReturnCode.UnsavedChanges;
-        //    }
-
-        //    ThreadingManager.WaitForOutstandingTasks();
-        //    BuildContext buildContext = new BuildContext(contextObjects);
-        //    BuildLog buildLog = null;
-        //    if (!buildContext.TryGetContextObject(out IBuildLogger contextObject)) {
-        //        contextObject = (buildLog = new BuildLog());
-        //        buildContext.SetContextObject(buildLog);
-        //    }
-
-        //    using (contextObject.ScopedStep(LogLevel.Info, "AssetDatabase.SaveAssets")) {
-        //        AssetDatabase.SaveAssets();
-        //    }
-
-        //    result = new BundleBuildResults();
-        //    ReturnCode returnCode;
-        //    using (new SceneStateCleanup()) {
-        //        using (ProgressTracker contextObject3 = new ProgressTracker()) {
-        //            using (new AutoBuildCacheUtility()) {
-        //                using (BuildInterfacesWrapper contextObject2 = new BuildInterfacesWrapper()) {
-        //                    using (BuildCache buildCache = new BuildCache(parameters.CacheServerHost, parameters.CacheServerPort)) {
-        //                        Directory.CreateDirectory(parameters.TempOutputFolder);
-        //                        Directory.CreateDirectory(parameters.ScriptOutputFolder);
-        //                        try {
-        //                            buildContext.SetContextObject(parameters);
-        //                            buildContext.SetContextObject(content);
-        //                            buildContext.SetContextObject(result);
-        //                            buildContext.SetContextObject(contextObject2);
-        //                            buildContext.SetContextObject(contextObject3);
-        //                            buildContext.SetContextObject(buildCache);
-        //                            if (!buildContext.ContainsContextObject(typeof(IDeterministicIdentifiers))) {
-        //                                IDeterministicIdentifiers contextObject4;
-        //                                if (!parameters.ContiguousBundles) {
-        //                                    IDeterministicIdentifiers deterministicIdentifiers = new Unity5PackedIdentifiers();
-        //                                    contextObject4 = deterministicIdentifiers;
-        //                                } else {
-        //                                    IDeterministicIdentifiers deterministicIdentifiers = new PrefabPackedIdentifiers();
-        //                                    contextObject4 = deterministicIdentifiers;
-        //                                }
-
-        //                                buildContext.SetContextObject(contextObject4);
-        //                            }
-
-        //                            buildContext.SetContextObject(new BuildDependencyData());
-        //                            buildContext.SetContextObject(new BundleWriteData());
-        //                            buildContext.SetContextObject(BuildCallbacks);
-        //                            buildCache.SetBuildLogger(contextObject);
-        //                        } catch (Exception e) {
-        //                            result = null;
-        //                            BuildLogger.LogException(e);
-        //                            return ReturnCode.Exception;
-        //                        }
-
-        //                        returnCode = BuildTasksRunner.Validate(taskList, buildContext);
-        //                        if (returnCode >= ReturnCode.Success) {
-        //                            returnCode = BuildTasksRunner.Run(taskList, buildContext);
-        //                        }
-
-        //                        if (Directory.Exists(parameters.TempOutputFolder)) {
-        //                            Directory.Delete(parameters.TempOutputFolder, recursive: true);
-        //                        }
-
-        //                        if (buildLog != null) {
-        //                            string outputFilePathForIdentifier = parameters.GetOutputFilePathForIdentifier("buildlogtep.json");
-        //                            Directory.CreateDirectory(Path.GetDirectoryName(outputFilePathForIdentifier));
-        //                            File.WriteAllText(parameters.GetOutputFilePathForIdentifier("buildlogtep.json"), buildLog.FormatForTraceEventProfiler());
-        //                        }
-        //                    }
-        //                }
-        //            }
-        //        }
-        //    }
-
-        //    long maximumCacheSize = (long)ScriptableBuildPipeline.maximumCacheSize * 1073741824L;
-        //    BuildCache.PruneCache_Background(maximumCacheSize);
-        //    return returnCode;
-        //}
 
 
 

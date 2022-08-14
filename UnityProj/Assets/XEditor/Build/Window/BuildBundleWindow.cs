@@ -10,10 +10,10 @@ using UnityEngine;
 
 namespace XEditor {
     public class BuildBundleWindow : BuildWindow {
-        [HorizontalGroup]
-        [ReadOnly]
-        [LabelText("当前版本:")]
-        public string curVersionStr;
+        //[HorizontalGroup]
+        //[ReadOnly]
+        //[LabelText("当前版本:")]
+        //public string curVersionStr;
         [HorizontalGroup]
         [ReadOnly]
         [LabelText("目标版本")]
@@ -31,9 +31,11 @@ namespace XEditor {
         [LabelText("压缩方式")]
         BuildCompression buildCompression;
 
-        private VersionCode curVersionCode;
-        private VersionCode nextVersionCode;
+        [LabelText("")]
 
+
+
+        private VersionData nextVersionData;
 
         protected override void OnEnable() {
             base.OnEnable();
@@ -41,63 +43,27 @@ namespace XEditor {
 
 
         public override void OnChannelChange() {
-            buildPath = EditorUtil.AssetParentPath + "Bundle/" + channel;
-            curVersionCode = BuildTools.GetVersionCode(channel);
-            if (curVersionCode.version == 0) {
-                nextVersionCode = new VersionCode(10000000);
-                curVersionStr = curVersionCode.ToString();
-                nextVersionStr = nextVersionCode.ToString();
-            } else {
-                nextVersionCode = new VersionCode(curVersionCode.version + 1);
+            base.OnChannelChange();
+            nextVersionData = new VersionData();
+            if (versionData != null) {
+                nextVersionData.appVersion = versionData.appVersion;
+                nextVersionData.resVersion = versionData.resVersion + 1;
                 UpdateVersion();
+            } else {
+                nextVersionStr = nextVersionData.ToString();
             }
+            buildPath = EditorUtil.AssetParentPath + EditorConst.BundleDirectory + channel;
         }
 
 
 
         private void UpdateVersion() {
-            if (curVersionCode.version == 0) return;
-            if (isRebuildCurVersion) {
-                nextVersionCode.version = curVersionCode.version;
-            } else {
-                if (isForceInstall) {
-                    var ver = 10000000 + (curVersionCode.MidValue + 1) * 10000;
-                    nextVersionCode.version = ver;
-                } else {
-                    nextVersionCode.version = curVersionCode.version + 1;
-                }
-
-            }
-            curVersionStr = curVersionCode.ToString();
-            nextVersionStr = nextVersionCode.ToString();
+            if (versionData == null) return;
+            nextVersionData.resVersion = isRebuildCurVersion ? versionData.resVersion : versionData.resVersion + 1;
+            nextVersionData.appVersion = isForceInstall ? versionData.appVersion + 1 : versionData.appVersion;
+            nextVersionStr = nextVersionData.ToString();
         }
 
-        private void OnRebuildCurVersion() {
-            if (curVersionCode.version == 0) return;
-            if (isRebuildCurVersion) {
-                nextVersionCode = curVersionCode;
-
-            } else {
-                nextVersionCode.version = curVersionCode.version + 1;
-            }
-            ChangeVersionStr();
-        }
-
-        private void OnForceInstall() {
-            if (curVersionCode.version == 0) return;
-            if (isForceInstall) {
-                var ver = 10000000 + (curVersionCode.MidValue + 1) * 10000;
-                nextVersionCode.version = ver;
-                nextVersionStr = nextVersionCode.ToString();
-            } else {
-                OnRebuildCurVersion();
-            }
-            ChangeVersionStr();
-        }
-
-        private void ChangeVersionStr() {
-
-        }
 
 
         [Button("Build", ButtonSizes.Medium)]

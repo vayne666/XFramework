@@ -5,6 +5,10 @@ using UnityEngine;
 
 namespace XEditor {
     public class BuildApp {
+
+        
+        public bool isCheck;
+
         public static void TestBuild() {
             BuildAppParam buildAppParam = new BuildAppParam();
             buildAppParam.target = BuildTarget.Android;

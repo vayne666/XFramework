@@ -20,8 +20,11 @@ namespace XEditor {
         Dictionary<string, FileVerData> oldFileVerData = null;
         List<FileVerData> nextFileVerDatas = null;
         List<string> changeFiles;
-        VersionCode oldVersion;
-        VersionCode nextVersion;
+
+        VersionData oldVersionData;
+        VersionData nextVersionData;
+
+
         public ReturnCode Run() {
 
             changeFiles = new List<string>(256);
@@ -33,11 +36,7 @@ namespace XEditor {
 
 
             nextFileVerDatas = new List<FileVerData>(oldFileVerData != null ? oldFileVerData.Count : 1024);
-            foreach (var item in m_BuildResults.BundleInfos) {
-                string name = item.Key.Replace("\\", "/");
-                var file = GetNextFileVer(name);
-                nextFileVerDatas.Add(file);
-            }
+
 
             if (changeFiles.Count <= 0) {
                 m_Log.AddEntry(UnityEditor.Build.Pipeline.Interfaces.LogLevel.Info, "not change file");
@@ -52,8 +51,9 @@ namespace XEditor {
                 nextFileVerDatas[i].Serializable(byteBuff);
             }
 
-            var nextVersionStr = nextVersion.version.ToString();
+            var nextVersionStr = nextVersionData.resVersion.ToString();
             string channelRoot = EditorUtil.AssetParentPath + EditorConst.UpdatepDirectory + m_BuildBundleParam.channel + "/";
+            string tempRoot = EditorUtil.AssetParentPath + EditorConst.UpdateTempDirectory + m_BuildBundleParam.channel + "/";
             string nextRoot = channelRoot + nextVersionStr + "/";
 
             if (!Directory.Exists(channelRoot)) Directory.CreateDirectory(channelRoot);
@@ -66,35 +66,43 @@ namespace XEditor {
 
             //fileverdata.bin
             File.WriteAllBytes(channelRoot + AppConst.FileVerData, byteBuff.Bytes);
-            File.WriteAllText(channelRoot + AppConst.FileVerData + ".json", json);
 
             //version
-            File.WriteAllText(channelRoot + AppConst.VersionName, nextVersionStr);
+            File.WriteAllText(channelRoot + AppConst.VersionName, nextVersionData.ToString());
 
-            CopyChangeFiles(nextRoot);
+
+
             XFrame.FileUtil.Copy(m_Parameters.GetOutputFilePathForIdentifier(AppConst.Manifest), channelRoot + AppConst.Manifest);
+
+            XFrame.FileUtil.DeleteDirectoryAllFile(nextRoot);
+            XFrame.FileUtil.DeleteDirectoryAllFile(tempRoot);
+
+            CopyChangeFiles(nextRoot, tempRoot + nextVersionStr + "/");
+
+            XFrame.FileUtil.Copy(channelRoot + AppConst.FileVerData, tempRoot + AppConst.FileVerData);
+            XFrame.FileUtil.Copy(channelRoot + AppConst.VersionName, tempRoot + AppConst.VersionName);
+            XFrame.FileUtil.Copy(channelRoot + AppConst.Manifest, tempRoot + AppConst.Manifest);
             return ReturnCode.Success;
         }
 
         private void GetVersionCode() {
-            oldVersion = new VersionCode();
-            nextVersion = new VersionCode();
-            oldVersion = BuildTools.GetVersionCode(m_BuildBundleParam.channel);
-            if (oldVersion.version == 0) {
-                nextVersion.version = 10000000;
-            } else {
+            oldVersionData = BuildTools.GetVersionData(m_BuildBundleParam.channel);
+            nextVersionData = new VersionData();
+            if (oldVersionData != null) {
+                nextVersionData.appVersion = m_BuildBundleParam.isForceInstall ? oldVersionData.appVersion + 1
+                    : oldVersionData.appVersion;
                 if (m_BuildBundleParam.isRebuildCurVersion) {
-                    nextVersion.version = oldVersion.version;
+                    nextVersionData.resVersion = oldVersionData.resVersion;
+                    oldVersionData.resVersion = oldVersionData.resVersion - 1;
                 } else {
-                    nextVersion.version = m_BuildBundleParam.isForceInstall ?
-                        10000000 + (oldVersion.MidValue + 1) * 10000 : oldVersion.version + 1;
+                    nextVersionData.resVersion = oldVersionData.resVersion + 1;
                 }
             }
         }
 
         private void GetOldFileVerDatas() {
-            if (oldVersion.version == 0) return;
-            var bytes = BuildTools.GetFileVerData(m_BuildBundleParam.channel, oldVersion.version.ToString());
+            if (oldVersionData == null) return;
+            var bytes = BuildTools.GetFileVerData(m_BuildBundleParam.channel, oldVersionData.resVersion.ToString());
             if (bytes != null) {
                 ByteBuff byteBuff = new ByteBuff(bytes);
                 var len = byteBuff.ReadInt();
@@ -108,16 +116,29 @@ namespace XEditor {
             }
         }
 
-        private void CopyChangeFiles(string destRoot) {
-            if (Directory.Exists(destRoot)) {
-                Directory.Delete(destRoot, true);
-            }
-            Directory.CreateDirectory(destRoot);
-            foreach (var item in changeFiles) {
-                var dest = destRoot + item;
-                XFrame.FileUtil.Copy(m_Parameters.GetOutputFilePathForIdentifier(item), dest);
+
+        private void CheckBundleChange() {
+            foreach (var item in m_BuildResults.BundleInfos) {
+                string name = item.Key.Replace("\\", "/");
+                var file = GetNextFileVer(name);
+                nextFileVerDatas.Add(file);
             }
         }
+
+        private void CheckRawAssetsChange() {
+
+        }
+
+        private void CopyChangeFiles(string destRoot, string tempRoot) {
+            foreach (var item in changeFiles) {
+                var dest = destRoot + item;
+                var temp = tempRoot + item;
+                XFrame.FileUtil.Copy(m_Parameters.GetOutputFilePathForIdentifier(item), dest);
+                XFrame.FileUtil.Copy(m_Parameters.GetOutputFilePathForIdentifier(item), temp);
+
+            }
+        }
+
 
         private FileVerData GetNextFileVer(string name) {
             var path = m_Parameters.GetOutputFilePathForIdentifier(name);
@@ -130,7 +151,7 @@ namespace XEditor {
             if (file.md5 != mds) {
                 file.name = name;
                 file.md5 = mds;
-                file.version = nextVersion.version;
+                file.version = nextVersionData.resVersion;
                 file.size = (int)size;
                 changeFiles.Add(name);
             }

@@ -38,4 +38,9 @@ namespace XEditor {
         public BundleConfig bundleConfig;
 
     }
+
+    public class RawAssetsList : IContextObject {
+        public List<string> rawAssets;
+
+    }
 }

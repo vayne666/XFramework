@@ -1,8 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEditor;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace XFrame {
     public class GameConfig : ScriptableObject {
@@ -18,8 +14,8 @@ namespace XFrame {
                 instance = ScriptableObject.CreateInstance<GameConfig>();
                 var path = $"Assets/Resources/{nameof(GameConfig)}.asset";
                 UnityEditor.AssetDatabase.CreateAsset(instance, path);
-                AssetDatabase.SaveAssets();
-                AssetDatabase.Refresh();
+                UnityEditor.AssetDatabase.SaveAssets();
+                UnityEditor.AssetDatabase.Refresh();
 #endif
 
                 return instance;
@@ -32,5 +28,6 @@ namespace XFrame {
         public LogLevel logLevel;
         public string webUrl;
         public string cdn;
+        public string buildTime;
     }
 }

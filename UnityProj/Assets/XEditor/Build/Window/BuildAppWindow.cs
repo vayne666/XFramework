@@ -19,6 +19,10 @@ namespace XEditor {
         [LabelText("是否包含全部资源")]
         public bool isAllAssets;
 
+        [LabelText("是否提审包")]
+        public bool isCheck;
+
+
         [LabelText("首包文件列表")]
         public string appAssetsFilePath;
 
