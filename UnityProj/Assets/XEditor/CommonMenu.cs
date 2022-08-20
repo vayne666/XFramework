@@ -57,5 +57,31 @@ namespace XEditor {
         }
 
         #endregion
+
+
+
+        [MenuItem(MenuRoot + "Com Test")]
+        private static void Test() {
+            var qaq = XFrame.FileUtil.SysPathToUnityPath("Assets/Abc/qaq.min");
+            var qaq1 = XFrame.FileUtil.SysPathToUnityPath(@"D:\SelfProj\XFramework\UnityProj\Assets\Art");
+            Debug.Log((new BuildBundleParam() as UnityEditor.Build.Pipeline.Interfaces.IContextObject).GetType().IsInterface);
+            Debug.Log(typeof(RawAssetsList).IsInterface);
+
+        }
+
+        [MenuItem(MenuRoot + "Build Test")]
+        private static void BuildTest() {
+            var builds = BuildBundle.CreateAssetBundleBuild(BundleConfig.Instance);
+            string str = string.Empty;
+            foreach (var build in builds) {
+                str = string.Empty;
+                str += build.assetBundleName + "___";
+                foreach (var name in build.assetNames) {
+                    str += name + "|";
+                }
+                Debug.Log(str);
+            }
+
+        }
     }
 }

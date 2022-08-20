@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c63e211d24e92c46bb199bcb3b93a91, type: 3}
   m_Name: GameEditorConfig
   m_EditorClassIdentifier: 
-  isBundleHashName: 1
+  isBundleHashName: 0
   channels:
   - name: defAndroid
     buildTarget: 13

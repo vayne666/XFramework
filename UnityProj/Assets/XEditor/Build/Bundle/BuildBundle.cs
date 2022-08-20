@@ -28,8 +28,7 @@ namespace XEditor {
             if (!Directory.Exists(path)) Directory.CreateDirectory(path);
             OnBuildBefore(bundleParam);
             var tasks = CreateBuildTask();
-            List<string> rawAssets = new List<string>(20);
-            var builds = CreateBundleBuildByConfig(rawAssets);
+            var builds = CreateAssetBundleBuild(bundleParam.bundleConfig);
             var buildTarget = channelCfg.buildTarget;
             var parameters = new BundleBuildParameters(buildTarget, BuildPipeline.GetBuildTargetGroup(buildTarget), path) {
                 UseCache = true,
@@ -38,14 +37,12 @@ namespace XEditor {
                 AppendHash = false
             };
             var content = new BundleBuildContent(builds);
+            IRawAssetsList rawAssetsList = new RawAssetsList();
             IBundleBuildResults results;
-            ReturnCode exitCode = ContentPipeline.BuildAssetBundles(parameters, content, out results, tasks, bundleParam);
+            ReturnCode exitCode = ContentPipeline.BuildAssetBundles(parameters, content, out results, tasks, bundleParam, rawAssetsList);
             Debug.Log("build complete:" + exitCode.ToString());
             return exitCode >= ReturnCode.Success;
         }
-
-
-
 
 
         private static bool BuildCheck(BuildBundleParam bundleParam) {
@@ -109,6 +106,7 @@ namespace XEditor {
             list.Add(new AppendBundleHash());
             list.Add(new GenerateLinkXml());
             list.Add(new PostWritingCallback());
+            list.Add(new CopyRawAssetTask());   //拷贝原生文件
             list.Add(new CreateManifestTask()); //生成bundle manifest
             //list.Add(new CreateBundleInfoTask()); //对比上次结果 拷贝新增文件到临时目录
             list.Add(new CreateVersionTask()); //对比上次结果 拷贝新增文件到临时目录
@@ -153,95 +151,101 @@ namespace XEditor {
         }
 
 
-        private static List<AssetBundleBuild> CreateBundleBuildByConfig(List<string> rawAssets) {
-            var config = BundleConfig.Instance;
-            var builds = new List<AssetBundleBuild>();
-            if (config.items == null) return builds;
-            foreach (var item in config.items) {
-                if (!item.path.StartsWith(GameConfig.Instance.resRootPath)) continue;
-                switch (item.packType) {
-                    case PackType.Single:
-                        if (item.isRawAssets)
-                            GetRawAssets(item, rawAssets);
-                        else
-                            GetBuildBySingle(item, builds);
-                        break;
-                    case PackType.Folder:
-                        GetBuildByFolder(item, builds);
-                        break;
-                    case PackType.FolderRecursively:
-                        GetBuildByFolderRecursively(item, builds);
-                        break;
+
+        public static List<AssetBundleBuild> CreateAssetBundleBuild(BundleConfig config) {
+            if (config == null || config.items == null || config.items.Count < 1) return null;
+            List<AssetBundleBuild> builds = new List<AssetBundleBuild>(256);
+            foreach (var cfg in config.items) {
+                if (!cfg.isRawAssets) {
+                    switch (cfg.packType) {
+                        case PackType.Single:
+                            var items = PackSignle(cfg.path, cfg.searchType);
+                            if (items != null) builds.AddRange(items);
+                            break;
+                        case PackType.Folder:
+                            var item = PackFolder(cfg.path, cfg.searchType);
+                            if (!string.IsNullOrEmpty(item.assetBundleName)) builds.Add(item);
+                            break;
+                        case PackType.FolderRecursively:
+                            items = PackFolderRecursively(cfg.path, cfg.searchType);
+                            if (items != null) builds.AddRange(items);
+                            break;
+                    }
                 }
             }
+            return builds;
 
+        }
+
+        private static List<AssetBundleBuild> PackSignle(string path, string searchType) {
+            string[] exts = searchType.Split(',');
+            var files = XFrame.FileUtil.GetFilesByExts(path, exts);
+            if (files == null || files.Count() < 1) return null;
+            List<AssetBundleBuild> builds = new(files.Count());
+            foreach (var file in files) {
+                var asset = XFrame.FileUtil.SysPathToUnityPath(file);
+                AssetBundleBuild build = new() {
+                    assetNames = new string[] { asset },
+                    assetBundleName = GetBundleName(asset, GameEditorConfig.Instance.isBundleHashName)
+                };
+                builds.Add(build);
+            }
             return builds;
         }
 
+        private static AssetBundleBuild PackFolder(string path, string searchType) {
+            string[] exts = searchType.Split(',');
+            var files = XFrame.FileUtil.GetFilesByExts(path, exts);
+            if (files == null || files.Count() < 1) return default;
+            AssetBundleBuild build = new() {
+                assetNames = files.Select(t => XFrame.FileUtil.SysPathToUnityPath(t)).ToArray(),
+                assetBundleName = GetBundleName(path, GameEditorConfig.Instance.isBundleHashName)
+            };
 
-        #region GetAssets
-
-        private static void GetBuildBySingle(BundleConfigItem item, List<AssetBundleBuild> builds) {
-            var files = XFrame.FileUtil.GetFilesByPath(item.path, item.searchType, SearchOption.AllDirectories);
-            builds.AddRange(files.Select(path => new AssetBundleBuild {
-                assetNames = new string[] { path },
-                assetBundleName = GetBundleNameByFile(path, item.packType)
-            }));
+            return build;
         }
 
+        private static AssetBundleBuild PackFolder(string path, string[] exts, SearchOption searchOption) {
+            var files = XFrame.FileUtil.GetFilesByExts(path, exts, searchOption);
+            if (files == null || files.Count() < 1) return default;
+            AssetBundleBuild build = new() {
+                assetNames = files.Select(t => XFrame.FileUtil.SysPathToUnityPath(t)).ToArray(),
+                assetBundleName = GetBundleName(path, GameEditorConfig.Instance.isBundleHashName)
+            };
 
-        private static void GetBuildByFolder(BundleConfigItem item, List<AssetBundleBuild> builds) {
-            var files = XFrame.FileUtil.GetFilesByPath(item.path, item.searchType, SearchOption.AllDirectories);
-            var build = new AssetBundleBuild { assetNames = new string[files.Length] };
-            for (var i = 0; i < files.Length; i++) {
-                //var logicPath = FileUtil.GetLogicalPath(files[i]);
-                build.assetNames[i] = files[i];
+            return build;
+        }
+
+        private static List<AssetBundleBuild> PackFolderRecursively(string path, string searchType) {
+            string[] exts = searchType.Split(',');
+            DirectoryInfo info = new DirectoryInfo(path);
+            var directoryInfos = info.GetDirectories("*", SearchOption.AllDirectories);
+            List<AssetBundleBuild> builds = new List<AssetBundleBuild>();
+            var build = PackFolder(path, exts, SearchOption.TopDirectoryOnly);
+            if (!string.IsNullOrEmpty(build.assetBundleName)) builds.Add(build);
+            foreach (var directory in directoryInfos) {
+                build = PackFolder(directory.FullName, exts, SearchOption.TopDirectoryOnly);
+                if (!string.IsNullOrEmpty(build.assetBundleName)) builds.Add(build);
+
             }
+            return builds;
 
-            build.assetBundleName = GetBundleNameByFolder(item.path);
-            builds.Add(build);
+
         }
 
-        private static void GetBuildByFolderRecursively(BundleConfigItem item, List<AssetBundleBuild> builds) {
-            var files = XFrame.FileUtil.GetFilesAndChildByPath(item.path, item.searchType);
-            foreach (var file in files) {
-                var build = new AssetBundleBuild { assetNames = new string[files.Values.Count] };
-                var path = EditorUtil.SystemPath2UnityPath(file.Key);
-                build.assetBundleName = GetBundleNameByFolder(path);
-                for (int i = 0; i < files.Values.Count; i++) {
-                    build.assetNames[i] = EditorUtil.SystemPath2UnityPath(file.Value[i].FullName);
-                }
 
-                builds.Add(build);
+        public static string GetBundleName(string path, bool isUseHash) {
+            string name = XFrame.FileUtil.SysPathToUnityPath(path);
+            name = name.StartsWith(GameConfig.Instance.resRootPath) ? name = name[GameConfig.Instance.resRootPath.Length..] : name;
+            if (name.Contains('.')) {
+                name = (name[..name.LastIndexOf(".", StringComparison.Ordinal)] + AppConst.BundleExt).ToLower();
+            } else {
+                name = (name + "/" + Path.GetFileNameWithoutExtension(name) + AppConst.BundleExt).ToLower();
             }
-        }
-
-
-        private static string GetBundleNameByFile(string assetName, PackType packType) {
-            var name = assetName[GameConfig.Instance.resRootPath.Length..];
-            name = (name[..name.LastIndexOf(".", StringComparison.Ordinal)] + AppConst.BundleExt).ToLower();
-            if (GameEditorConfig.Instance.isBundleHashName) name = HashUtil.Md5(name);
+            if (isUseHash) name = HashUtil.Md5(name);
             return name;
+
         }
-
-        private static string GetBundleNameByFolder(string path) {
-            var name = path[GameConfig.Instance.resRootPath.Length..];
-            name = (name + "/" + Path.GetFileNameWithoutExtension(name) + AppConst.BundleExt).ToLower();
-            if (GameEditorConfig.Instance.isBundleHashName) name = HashUtil.Md5(name);
-            return name;
-        }
-
-        private static void GetRawAssets(BundleConfigItem item, List<string> rawAssets) {
-            var files = XFrame.FileUtil.GetFilesByPath(item.path, item.searchType, SearchOption.AllDirectories);
-            foreach (var file in files) {
-                var path = FileUtil.GetLogicalPath(file).Substring(GameConfig.Instance.resRootPath.Length);
-                rawAssets.Add(path);
-            }
-        }
-
-        #endregion
-
-
 
 
 

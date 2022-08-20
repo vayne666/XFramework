@@ -38,7 +38,7 @@ namespace XEditor {
 
         private Dictionary<string, string> CheckLast() {
             Dictionary<string, string> bundles = null;
-            var files = XFrame.FileUtil.GetFilesByPath(m_Parameters.GetOutputFilePathForIdentifier(""), "*" + FileExt, SearchOption.TopDirectoryOnly);
+            var files = XFrame.FileUtil.GetFiles(m_Parameters.GetOutputFilePathForIdentifier(""), "*" + FileExt, SearchOption.TopDirectoryOnly);
             int lastFileTime = 0;
             string lastFileName = string.Empty;
             foreach (var file in files) {

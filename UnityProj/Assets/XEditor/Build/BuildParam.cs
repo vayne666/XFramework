@@ -39,8 +39,17 @@ namespace XEditor {
 
     }
 
-    public class RawAssetsList : IContextObject {
-        public List<string> rawAssets;
 
+
+    public interface IRawAssetsList : IContextObject {
+        public List<string> rawAssets { get; }
+    }
+
+    public class RawAssetsList : IRawAssetsList, IContextObject {
+        public List<string> rawAssets { get; private set; }
+
+        public RawAssetsList() {
+            rawAssets = new List<string>();
+        }
     }
 }

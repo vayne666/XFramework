@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 using System.IO;
+using System.Linq;
 namespace XFrame {
     public class FileUtil {
 
@@ -59,13 +59,30 @@ namespace XFrame {
             return true;
         }
 
-        public static string[] GetFilesByPath(string path, string searchType, SearchOption searchOption) {
+
+
+
+
+
+
+
+        public static string[] GetFiles(string path, string searchType, SearchOption searchOption) {
             if (Directory.Exists(path)) {
                 return Directory.GetFiles(path, searchType, searchOption);
             }
 
             return null;
         }
+
+
+
+        public static IEnumerable<string> GetFilesByExts(string path, string[] exts, SearchOption searchOption = SearchOption.AllDirectories) {
+            if (!Directory.Exists(path) || exts == null) return null;
+            var files = Directory.GetFiles(path, "*", searchOption);
+            return files.Where(t => exts.Contains(Path.GetExtension(t)));
+
+        }
+
 
         public static Dictionary<string, FileInfo[]> GetFilesAndChildByPath(string path, string searchType) {
             if (Directory.Exists(path)) {
@@ -121,6 +138,26 @@ namespace XFrame {
             if (File.Exists(filePath)) {
                 File.Delete(filePath);
             }
+        }
+
+        private static string unityProjParentPath;
+        public static string UnityProjParentPath {
+            get {
+                if (string.IsNullOrEmpty(unityProjParentPath)) {
+                    unityProjParentPath = (new DirectoryInfo(UnityEngine.Application.dataPath)).Parent.FullName;
+                }
+                return unityProjParentPath;
+            }
+        }
+
+
+        public static string UnityPathToSysPath(string path) {
+            return UnityProjParentPath + "/" + path;
+        }
+
+        public static string SysPathToUnityPath(string path) {
+            int start = path.IndexOf("Assets");
+            return path[start..].Replace(@"\", "/");
         }
     }
 }

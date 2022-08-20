@@ -45,7 +45,7 @@ namespace XEditor {
         }
 
         private void GetBuildBySingle(BundleConfigItem item, List<AssetBundleBuild> builds) {
-            var files = XFrame.FileUtil.GetFilesByPath(item.path, item.searchType, SearchOption.AllDirectories);
+            var files = XFrame.FileUtil.GetFiles(item.path, item.searchType, SearchOption.AllDirectories);
             foreach (var file in files) {
                 UnityEngine.Debug.Log($"file:{file}");
                 var path = FileUtil.GetLogicalPath(file);

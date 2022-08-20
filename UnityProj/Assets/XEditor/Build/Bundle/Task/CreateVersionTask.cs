@@ -32,10 +32,7 @@ namespace XEditor {
             //var bundlePath = EditorUtil.AssetParentPath + "Bundle/" + m_BuildBundleParam.channel;
             GetVersionCode();
             GetOldFileVerDatas();
-
-
-
-            nextFileVerDatas = new List<FileVerData>(oldFileVerData != null ? oldFileVerData.Count : 1024);
+            CheckBundleChange();
 
 
             if (changeFiles.Count <= 0) {
@@ -118,6 +115,7 @@ namespace XEditor {
 
 
         private void CheckBundleChange() {
+            nextFileVerDatas = new List<FileVerData>(oldFileVerData != null ? oldFileVerData.Count : 1024);
             foreach (var item in m_BuildResults.BundleInfos) {
                 string name = item.Key.Replace("\\", "/");
                 var file = GetNextFileVer(name);

@@ -12,8 +12,10 @@ namespace XEditor {
         public static string AssetParentPath {
             get {
                 if (assetParentPath == string.Empty) {
-                    var path = Application.dataPath;
-                    assetParentPath = path.Substring(0, path.Length - 6);
+                    DirectoryInfo directoryInfo = new(Application.dataPath);
+                    assetParentPath = directoryInfo.Parent.FullName + "\\";
+                    //var path = Application.dataPath;
+                    //assetParentPath = path[0..^6];
                 }
 
                 return assetParentPath;

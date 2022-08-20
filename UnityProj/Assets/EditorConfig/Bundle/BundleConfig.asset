@@ -12,29 +12,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3416a581496cbbd4ab4229b0753b6494, type: 3}
   m_Name: BundleConfig
   m_EditorClassIdentifier: 
-  bundleExt: .bundle
   items:
   - path: Assets/Res/Texture
     packType: 0
     isRawAssets: 0
-    searchType: '*.png'
+    searchType: .png
   - path: Assets/Res/Atlas
     packType: 0
     isRawAssets: 0
-    searchType: '*.spriteatlasv2'
+    searchType: .spriteatlasv2
   - path: Assets/Res/Mat
     packType: 1
     isRawAssets: 0
-    searchType: '*.mat'
+    searchType: .mat
   - path: Assets/Res/Prefab
     packType: 0
     isRawAssets: 0
-    searchType: '*.prefab'
+    searchType: .prefab
   - path: Assets/Res/Dll
     packType: 0
     isRawAssets: 1
-    searchType: '*.bytes'
+    searchType: .bytes
   - path: Assets/Res/Sound
     packType: 2
     isRawAssets: 0
-    searchType: '*.mp3'
+    searchType: .mp3,.wav
+  - path: Assets/Res/Raw
+    packType: 0
+    isRawAssets: 1
+    searchType: .bin
