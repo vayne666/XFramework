@@ -1,11 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.Assertions;
-
 namespace XFrame {
     public class RuntimeLoader : IResLoader {
         private IResManifest manifest;
@@ -19,13 +14,19 @@ namespace XFrame {
         public void Init() { }
 
         public UnityEngine.Object LoadAsset(string assetName) {
-            Asset asset = null;
-            if (assets.TryGetValue(assetName, out asset)) {
-                asset.Retain();
-                if (asset.Status == ResStatus.Loading) { }
-            } else { }
-
-            return asset.UObj;
+            //if (assets.TryGetValue(assetName, out Asset asset)) {
+            //    asset.Retain();
+            //    if (loadingAssets.Contains(asset)) {
+            //    }
+            //} else {
+            //    var bundleName = manifest.GetBundleNameByAssetName(assetName);
+            //    if (bundleName != string.Empty) {
+            //        var bundle = LoadBundle(bundleName);
+            //        ObjectPool.Get<Asset>().Init(bundle);
+            //    }
+            //}
+            //return asset.UObj;
+            return null;
         }
 
         public T LoadAsset<T>(string assetName) where T : UnityEngine.Object {

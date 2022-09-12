@@ -25,6 +25,15 @@ namespace XFrame {
             ResLoader.Tick();
         }
 
+
+
+        private void InitRes() {
+
+        }
+
+
+
+
         #region MainThred
 
         public static void RunInMainThread(Action callBack) {

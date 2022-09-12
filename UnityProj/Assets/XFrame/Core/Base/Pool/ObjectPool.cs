@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace XFrame {
     public class ObjectPool {
-        private static readonly Dictionary<Type, ObjectPoolItem> Type2ObjPools = new Dictionary<Type, ObjectPoolItem>();
+        private static readonly Dictionary<Type, ObjectPoolItem> Type2ObjPools = new();
 
         public static T Get<T>() where T : IClear, new() {
             return GetPool(typeof(T)).Get<T>();
@@ -19,7 +19,7 @@ namespace XFrame {
             return GetPool(typeof(T), capacity).Get<T>();
         }
 
-        public static void Free(IClear obj) {
+        public static void Return(IClear obj) {
             ObjectPoolItem poolItem = GetPool(obj.GetType());
             poolItem.Release(obj);
         }

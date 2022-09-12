@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+﻿
 using UnityEngine;
 
 namespace XFrame {
@@ -31,32 +31,21 @@ namespace XFrame {
         private XEvent onLog1;
 
         private void Test() {
-            onLog1 = new XEvent();
-            //onLog1.Init();
+            //var ab = AssetBundle.LoadFromFile(Application.streamingAssetsPath + "/cube1.bundle");
+            //var go = ab.LoadAsset<GameObject>("Prefab/Cube1");
+            //GameObject.Instantiate(go).name = "11111";
+            Debug.Log($"start load:{Time.frameCount}");
+            AssetBundleCreateRequest req = AssetBundle.LoadFromFileAsync(Application.streamingAssetsPath + "/cube1.bundle");
+            req.completed += Req_completed;
+            var ab = req.assetBundle;
 
-            System.Diagnostics.Stopwatch stopwatch = new System.Diagnostics.Stopwatch();
+        }
 
-            stopwatch.Restart();
-            for (int i = 0; i < 10000; i++) {
-                onLog1 += () => {
-                    var t = i + 5;
-                };
-            }
-
-            onLog1.Invoke();
-            UnityEngine.Debug.Log(stopwatch.ElapsedMilliseconds);
-
-
-            stopwatch.Restart();
-
-            for (int i = 0; i < 10000; i++) {
-                onLog += () => {
-                    var t = i + 5;
-                };
-            }
-
-            onLog.Invoke();
-            UnityEngine.Debug.Log(stopwatch.ElapsedMilliseconds);
+        private void Req_completed(AsyncOperation obj) {
+            Debug.Log($"end load:{Time.frameCount}");
+            AssetBundleCreateRequest req = obj as AssetBundleCreateRequest;
+            var go = req.assetBundle.LoadAsset<GameObject>("Prefab/Cube1");
+            GameObject.Instantiate(go).name = "11111";
         }
     }
 }

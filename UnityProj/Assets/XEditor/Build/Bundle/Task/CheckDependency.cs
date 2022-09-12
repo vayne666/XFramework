@@ -24,7 +24,7 @@ namespace XEditor {
 
         public ReturnCode Run() {
             StringBuilder builder = new StringBuilder();
-            Debug.Log("start checkDepend");
+            //Debug.Log("start checkDepend");
 
             CheckAssetInfo();
 
@@ -59,7 +59,7 @@ namespace XEditor {
                     stringBuilder.Append("|" + AssetDatabase.GUIDToAssetPath(referencedObject.guid));
                 }
 
-                Debug.Log(stringBuilder.ToString());
+                //Debug.Log(stringBuilder.ToString());
             }
         }
 

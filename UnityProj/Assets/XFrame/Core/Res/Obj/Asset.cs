@@ -1,49 +1,36 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using UnityEngine;
+﻿using UnityEngine;
 using Object = UnityEngine.Object;
 
 namespace XFrame {
     public class Asset : ResObj {
-        public override bool IsDone => bundleRequest?.isDone ?? false;
-        public override float Progress => bundleRequest?.progress ?? 0;
-        public Object UObj { get; private set; }
-        private AssetBundleRequest bundleRequest;
-        private Bundle bundle;
+        public AssetBundleRequest request;
 
-        public void Init(Bundle bundle) {
-            this.bundle = bundle;
+        public UnityEngine.Object UObj { get; set; }
+
+        public override void OnClear() {
+            UObj = null;
         }
 
-        public void Init(AssetBundleRequest request) {
-            bundleRequest = request;
-            Status = ResStatus.Loading;
-        }
-
-        public override void Load() {
-            base.Load();
-            UObj = bundle?.LoadAsset(assetName);
-        }
-
-        public override void LoadAsync() {
-            base.LoadAsync();
-            bundleRequest = bundle?.LoadAssetAsync(assetName);
-            Status = ResStatus.Loading;
-        }
-
-        public bool Tick() {
-            if (IsDone && Status != ResStatus.Loaded) {
-                LoadComplete();
+        public override bool IsDone {
+            get {
+                return request == null ? isDone : request.isDone;
             }
-
-            return IsDone;
         }
 
-        public override void Clear() {
-            
+        public override float Progress => request == null ? 0 : request.progress;
+
+        public override void LoadOnComplete() {
+            base.LoadOnComplete();
+            if (request != null) {
+                UObj = request.asset;
+            }
+            onComplete?.Invoke(this);
+            request = null;
+            onComplete = null;
+        }
+
+        public void SetDone() {
+            isDone = true;
         }
     }
 }

@@ -188,6 +188,7 @@ namespace XEditor {
                     assetNames = new string[] { asset },
                     assetBundleName = GetBundleName(asset, GameEditorConfig.Instance.isBundleHashName)
                 };
+                build.addressableNames = GetAddressableNames(build.assetNames);
                 builds.Add(build);
             }
             return builds;
@@ -201,7 +202,7 @@ namespace XEditor {
                 assetNames = files.Select(t => XFrame.FileUtil.SysPathToUnityPath(t)).ToArray(),
                 assetBundleName = GetBundleName(path, GameEditorConfig.Instance.isBundleHashName)
             };
-
+            build.addressableNames = GetAddressableNames(build.assetNames);
             return build;
         }
 
@@ -212,7 +213,7 @@ namespace XEditor {
                 assetNames = files.Select(t => XFrame.FileUtil.SysPathToUnityPath(t)).ToArray(),
                 assetBundleName = GetBundleName(path, GameEditorConfig.Instance.isBundleHashName)
             };
-
+            build.addressableNames = GetAddressableNames(build.assetNames);
             return build;
         }
 
@@ -231,6 +232,21 @@ namespace XEditor {
             return builds;
 
 
+        }
+
+       
+        private static string[] GetAddressableNames(string[] names) {
+            var addrNames = new string[names.Length];
+            for (int i = 0; i < names.Length; i++) {
+                var item = names[i];
+                var temp = item;
+                if (item.StartsWith(GameConfig.Instance.resRootPath)) {
+                    temp = item[GameConfig.Instance.resRootPath.Length..];
+                    temp = temp[..temp.LastIndexOf(".", StringComparison.Ordinal)];
+                }
+                addrNames[i] = temp;
+            }
+            return addrNames;
         }
 
 

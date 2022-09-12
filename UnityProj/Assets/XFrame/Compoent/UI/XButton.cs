@@ -12,7 +12,7 @@ namespace XFrame {
         //public static Action<string> OnPlayAudio;
 
         public bool isScale = true;
-        public Vector3 targetScale = new Vector3(0.8f, 0.8f, 0.8f);
+        public Vector3 targetScale = new(0.8f, 0.8f, 0.8f);
         public float clickInterval = 0.2f;
         private float lastClickTime = 0;
         public string audioName;

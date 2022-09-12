@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace XFrame {
     public interface IResManifest {
+        void Init();
         string GetBundleNameByAssetName(string assetName);
         string[] GetDependenciesByBundleName(string bundleName);
     }

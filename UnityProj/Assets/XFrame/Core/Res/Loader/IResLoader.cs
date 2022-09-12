@@ -1,6 +1,4 @@
 using System;
-using UnityEngine;
-
 namespace XFrame {
     public interface IResLoader {
         void Init();
@@ -12,6 +10,7 @@ namespace XFrame {
         void UnLoadAsset(string assetName);
 
         void LoadScene(string assetName);
+
         void LoadSceneAsync(string assetName, Action onComplete);
 
         void UnLoadScene(string assetName);

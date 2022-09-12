@@ -83,6 +83,7 @@ namespace XFrame {
                 FileUtil.Save(fileInfo.savePath, data);
                 Status = WebFileStatus.Success;
                 onComplete?.Invoke(this);
+
             } catch (IOException e) {
                 Status = WebFileStatus.SaveError;
                 Error();

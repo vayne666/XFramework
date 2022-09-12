@@ -41,14 +41,14 @@ namespace XEditor {
             return null;
         }
 
-        public static byte[] GetOldFileVerData(string channel, bool isRebuild, bool isForce) {
+        public static byte[] GetOldPatchData(string channel, bool isRebuild, bool isForce) {
             var curVer = GetVersionCode(channel);
             if (curVer.version != 0) {
                 //上一个是个大版本，找上个大版本最后一个小版本
                 if (curVer.SmallValue == 0) {
 
                 } else {
-                    return GetFileVerData(channel, (curVer.version - 1).ToString());
+                    return GetPatchData(channel, (curVer.version - 1).ToString());
                 }
             }
 
@@ -56,9 +56,9 @@ namespace XEditor {
 
         }
 
-        public static byte[] GetFileVerData(string channel, string ver) {
+        public static byte[] GetPatchData(string channel, string ver) {
 
-            string path = EditorUtil.AssetParentPath + EditorConst.UpdatepDirectory + channel + "/" + ver + AppConst.FileVerData;
+            string path = EditorUtil.AssetParentPath + EditorConst.UpdatepDirectory + channel + "/" + ver + AppConst.PatchData;
             if (File.Exists(path)) return File.ReadAllBytes(path);
             return null;
         }

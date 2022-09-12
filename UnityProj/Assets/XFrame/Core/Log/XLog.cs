@@ -15,8 +15,6 @@ namespace XFrame {
     /// </summary>
     public static class XLog {
         private const string ColorLogStr = "<color={0}>{1}</color>";
-        private const string InfoLogStr = "<color=lime>[{0}]==> {1}</color>";
-        private const string ModuleLogStr = "[{0}]==> {1}";
         private static LogLevel logLevel = LogLevel.Error;
 
         public static LogLevel LogLevel {
@@ -25,18 +23,6 @@ namespace XFrame {
                 logLevel = value;
                 UnityEngine.Debug.unityLogger.logEnabled = (value != LogLevel.None);
             }
-        }
-
-        public static void LogInfo(this ILog log, string msg) {
-            if (logLevel >= LogLevel.Info) Debug.Log(string.Format(InfoLogStr, log.Tag, msg));
-        }
-
-        public static void LogWarning(this ILog log, string msg) {
-            if (logLevel >= LogLevel.Warning) Debug.LogWarningFormat(ModuleLogStr, log.Tag, msg);
-        }
-
-        public static void LogError(this ILog log, string msg) {
-            if (logLevel >= LogLevel.Error) Debug.LogErrorFormat(ModuleLogStr, log.Tag, msg);
         }
 
         public static void Log(string msg) {
@@ -76,5 +62,21 @@ namespace XFrame {
         // }
 
 #endif
+    }
+
+    static class LogEx {
+        private const string InfoLogStr = "<color=lime>[{0}]==> {1}</color>";
+        private const string ModuleLogStr = "[{0}]==> {1}";
+        public static void LogInfo(this ILog log, string msg) {
+            XLog.Log(string.Format(InfoLogStr, log.Tag, msg));
+        }
+
+        public static void LogWarning(this ILog log, string msg) {
+            XLog.LogWarning(string.Format(ModuleLogStr, log.Tag, msg));
+        }
+
+        public static void LogError(this ILog log, string msg) {
+            XLog.LogError(string.Format(ModuleLogStr, log.Tag, msg));
+        }
     }
 }

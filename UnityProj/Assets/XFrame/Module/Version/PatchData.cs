@@ -1,6 +1,6 @@
 ﻿
 namespace XFrame {
-    public class FileVerData {
+    public class PatchData {
         public string name;
         public string md5;
         public int version;
