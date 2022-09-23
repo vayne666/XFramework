@@ -4,18 +4,17 @@ using UnityEngine;
 using XFrame;
 
 namespace XEditor {
-    [CustomEditor(typeof(XImage))]
-    public class XImageEditor : ImageEditor {
-        private SerializedProperty isExport;
-        protected override void OnEnable() {
-            base.OnEnable();
-            isExport = serializedObject.FindProperty("isExport");
-        }
+    //[CustomEditor(typeof(XImage))]
+    //public class XImageEditor : ImageEditor {
 
-        public override void OnInspectorGUI() {
-            base.OnInspectorGUI();
-            EditorGUILayout.PropertyField(isExport);
-            serializedObject.ApplyModifiedProperties();
-        }
-    }
+    //    protected override void OnEnable() {
+    //        base.OnEnable();
+
+    //    }
+
+    //    public override void OnInspectorGUI() {
+    //        base.OnInspectorGUI();
+    //        serializedObject.ApplyModifiedProperties();
+    //    }
+    //}
 }

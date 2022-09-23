@@ -5,9 +5,6 @@ using UnityEngine.UI;
 
 namespace XFrame {
     public class XButton : Button {
-#if UNITY_EDITOR
-        public bool isExport;
-#endif
         //private static string defAudio = string.Empty;
         //public static Action<string> OnPlayAudio;
 
@@ -44,8 +41,7 @@ namespace XFrame {
                     OnClick(eventData);
                     lastClickTime = currentTime;
                 }
-            }
-            else {
+            } else {
                 OnClick(eventData);
             }
         }
@@ -57,6 +53,9 @@ namespace XFrame {
 
         private void OnClick(PointerEventData eventData) {
             base.OnPointerClick(eventData);
+            if (string.IsNullOrEmpty(audioName)) {
+                Debug.Log("");  
+            }
         }
     }
 }

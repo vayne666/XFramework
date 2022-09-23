@@ -3,19 +3,18 @@ using UnityEditor;
 using UnityEditor.UI;
 
 namespace XEditor {
-    [CustomEditor(typeof(XRawImage))]
-    public class XRawImageEditor : RawImageEditor {
-        private SerializedProperty isExport;
+    //[CustomEditor(typeof(XRawImage))]
+    //public class XRawImageEditor : RawImageEditor {
+        
 
-        protected override void OnEnable() {
-            base.OnEnable();
-            isExport = serializedObject.FindProperty("isExport");
-        }
+    //    protected override void OnEnable() {
+    //        base.OnEnable();
+        
+    //    }
 
-        public override void OnInspectorGUI() {
-            base.OnInspectorGUI();
-            EditorGUILayout.PropertyField(isExport);
-            serializedObject.ApplyModifiedProperties();
-        }
-    }
+    //    public override void OnInspectorGUI() {
+    //        base.OnInspectorGUI();
+    //        serializedObject.ApplyModifiedProperties();
+    //    }
+    //}
 }
