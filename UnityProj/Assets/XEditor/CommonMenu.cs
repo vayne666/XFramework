@@ -2,7 +2,7 @@
 using System.Reflection;
 using UnityEditor;
 using UnityEngine;
-
+using XFrame;
 namespace XEditor {
     internal static class CommonMenu {
         private const string MenuRoot = EditorConst.EdortMenuRoot;
@@ -60,12 +60,20 @@ namespace XEditor {
 
 
 
+
+
         [MenuItem(MenuRoot + "Com Test")]
         private static void Test() {
-            var qaq = XFrame.FileUtil.SysPathToUnityPath("Assets/Abc/qaq.min");
-            var qaq1 = XFrame.FileUtil.SysPathToUnityPath(@"D:\SelfProj\XFramework\UnityProj\Assets\Art");
-            Debug.Log((new BuildBundleParam() as UnityEditor.Build.Pipeline.Interfaces.IContextObject).GetType().IsInterface);
-            Debug.Log(typeof(RawAssetsList).IsInterface);
+            XLog.Debug("调试日志");
+            XLog.Info("普通日志");
+            XLog.Info("变色普通日志", LogColor.gray);
+            XLog.Warn("警告日志");
+            XLog.Error("错误日志");
+            XLog.Fatal("重大错误");
+            //var qaq = XFrame.FileUtil.SysPathToUnityPath("Assets/Abc/qaq.min");
+            //var qaq1 = XFrame.FileUtil.SysPathToUnityPath(@"D:\SelfProj\XFramework\UnityProj\Assets\Art");
+            //Debug.Log((new BuildBundleParam() as UnityEditor.Build.Pipeline.Interfaces.IContextObject).GetType().IsInterface);
+            //Debug.Log(typeof(RawAssetsList).IsInterface);
 
         }
 
@@ -83,5 +91,8 @@ namespace XEditor {
             }
 
         }
+
+
+       
     }
 }

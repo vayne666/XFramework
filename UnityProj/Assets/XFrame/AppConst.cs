@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace XFrame {
@@ -14,7 +12,20 @@ namespace XFrame {
         public const string PdbPath = "Code/XHotfix.pdb.bytes";
 
 
-        public static string CachePath = Application.persistentDataPath + "/";
-        public static string StreamingAssetsPath = Application.streamingAssetsPath + "/";
+        private static string cachePath = string.Empty;
+        public static string CachePath {
+            get {
+                if (string.IsNullOrEmpty(cachePath)) cachePath = Application.persistentDataPath + "/";
+                return cachePath;
+            }
+        }
+
+        private static string streamingAssetsPath = string.Empty;
+        public static string StreamingAssetsPath {
+            get {
+                if (string.IsNullOrEmpty(streamingAssetsPath)) streamingAssetsPath = Application.streamingAssetsPath + "/";
+                return streamingAssetsPath;
+            }
+        }
     }
 }

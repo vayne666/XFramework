@@ -1,6 +1,4 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 
@@ -19,6 +17,11 @@ namespace XFrame {
             mainThreadContext = SynchronizationContext.Current;
             XLog.LogLevel = GameConfig.Instance.logLevel;
             ResLoader = ResManager.Init();
+        }
+
+
+        private void InitModule() {
+
         }
 
         private void Update() {

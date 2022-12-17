@@ -70,7 +70,7 @@ namespace XFrame {
 
         private void CheckAppInfo() {
             string url = cdnUrl + GameConfig.Instance.buildTime;
-            this.LogInfo($"CheckAppInfo url:{url}");
+            this.Info($"CheckAppInfo url:{url}");
             CreateRequest(url);
             ChangeStatus(UpdateStatus.CheckAppInfo);
         }
@@ -166,7 +166,7 @@ namespace XFrame {
         }
 
         private void UpdateError(UpdateErrorType errorType, string msg) {
-            this.LogError($"Update Error: error type:{errorType},msg:{msg}");
+            this.Error($"Update Error: error type:{errorType},msg:{msg}");
             if (request != null) {
                 request.Dispose();
                 request = null;

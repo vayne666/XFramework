@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
-
 namespace XFrame {
     public class AssetManager : IResLoader, ILog {
         public string Tag => "AssetManager";
@@ -190,7 +189,7 @@ namespace XFrame {
         private Bundle LoadBundle(string assetName) {
             var bundleName = manifest.GetBundleNameByAssetName(assetName);
             if (string.IsNullOrEmpty(bundleName)) {
-                XLog.LogError("不存在该AB=>>" + bundleName);
+                XLog.Error("不存在该AB=>>" + bundleName);
                 return null;
             }
 

@@ -6,41 +6,58 @@ using System.Collections;
 namespace XEditor {
     public class TextureSetting : ImportSetting {
 
-        public bool isSrpite;
-        public bool isMinMap;
-        public bool isReadable;
+
+        public bool isNeedImporterType;
+        [ShowIf("isNeedImporterType")]
+        public TextureImporterType importerType;
+
+        public WarpBool isMinMap;
+        public WarpBool isReadable;
+
+        public bool isNeedNpotScale;
+        [ShowIf("isNeedNpotScale")]
+        public TextureImporterNPOTScale npotScale;
+
+        public bool isNeedWrapMode;
+        [ShowIf("isNeedWrapMode")]
         public TextureWrapMode wrapMode = TextureWrapMode.Clamp;
+
+        public bool isNeedFilterMode;
+        [ShowIf("isNeedFilterMode")]
         public FilterMode filterMode = FilterMode.Bilinear;
 
-        [TabGroup("Android")]
+        //[TabGroup("Android")]
+        [TabGroup(nameof(PlatformName.Android))]
         [HideLabel]
         public TexturePlatformSetting android;
-        [TabGroup("IOS")]
+        [TabGroup(nameof(PlatformName.iPhone))]
         [HideLabel]
-        public TexturePlatformSetting ios;
-        [TabGroup("Windows")]
+        public TexturePlatformSetting iPhone;
+        [TabGroup(nameof(PlatformName.Standalone))]
         [HideLabel]
-        public TexturePlatformSetting windows;
+        public TexturePlatformSetting standalone;
 
-        public override void OnImport(string path) {
-            OnImport(GetImporter(path));
-        }
+        [TabGroup(nameof(PlatformName.WebGL))]
+        [HideLabel]
+        public TexturePlatformSetting webGL;
+
+      
 
         public override void OnImport(AssetImporter assetImporter) {
             if (assetImporter == null) return;
             TextureImporter importer = assetImporter as TextureImporter;
             if (importer == null) return;
-            if (isSrpite) {
-                importer.textureType = TextureImporterType.Sprite;
-            }
-            importer.mipmapEnabled = isMinMap;
-            importer.isReadable = isReadable;
+            if (isNeedImporterType) importer.textureType = importerType;
+            if (isMinMap != WarpBool.None) importer.mipmapEnabled = GetBoolValue(isMinMap);
+            if (isReadable != WarpBool.None) importer.isReadable = GetBoolValue(isReadable);
             importer.alphaIsTransparency = importer.DoesSourceTextureHaveAlpha();
-            importer.wrapMode = wrapMode;
-            importer.filterMode = filterMode;
-            SetPlatformTextureSetting(importer, AssetImportConst.Standalone, windows);
-            SetPlatformTextureSetting(importer, AssetImportConst.Android, android);
-            SetPlatformTextureSetting(importer, AssetImportConst.IPhone, ios);
+            if (isNeedWrapMode) importer.wrapMode = wrapMode;
+            if (isNeedFilterMode) importer.filterMode = filterMode;
+            if (isNeedNpotScale) importer.npotScale = npotScale;
+            SetPlatformTextureSetting(importer, nameof(PlatformName.Standalone), standalone);
+            SetPlatformTextureSetting(importer, nameof(PlatformName.Android), android);
+            SetPlatformTextureSetting(importer, nameof(PlatformName.iPhone), iPhone);
+            SetPlatformTextureSetting(importer, nameof(PlatformName.WebGL), webGL);
         }
 
 
@@ -54,14 +71,14 @@ namespace XEditor {
         }
 
         private static void SetPlatformTextureSetting(TextureImporter importer, string name, TexturePlatformSetting setting) {
-            TextureImporterPlatformSettings importSetting = new TextureImporterPlatformSettings();
+            TextureImporterPlatformSettings importSetting = importer.GetPlatformTextureSettings(name);
             importSetting.overridden = setting.overridden;
             if (importSetting.overridden) {
                 importSetting.format = setting.format;
                 importSetting.maxTextureSize = setting.maxTextureSize;
                 importSetting.name = name;
-                importer.SetPlatformTextureSettings(importSetting);
             }
+            importer.SetPlatformTextureSettings(importSetting);
         }
 
     }
@@ -69,8 +86,13 @@ namespace XEditor {
     [System.Serializable]
     public class TexturePlatformSetting {
 
+        [LabelText("是否启用")]
         public bool overridden = false;
+
+        [LabelText("压缩方式")]
         public TextureImporterFormat format = TextureImporterFormat.ASTC_6x6;
+
+        [LabelText("最大尺寸")]
         [ValueDropdown("textureSizes")]
         public int maxTextureSize = 2048;
 

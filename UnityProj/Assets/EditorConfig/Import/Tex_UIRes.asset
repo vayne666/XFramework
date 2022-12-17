@@ -12,20 +12,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 540d2fcdb94d91b44a0260a1cacb1dcf, type: 3}
   m_Name: Tex_UIRes
   m_EditorClassIdentifier: Assembly-CSharp::TextureSetting
-  isSrpite: 1
-  isMinMap: 0
-  isReadable: 0
+  isNeedImporterType: 1
+  importerType: 8
+  isMinMap: 2
+  isReadable: 2
+  isNeedNpotScale: 1
+  npotScale: 0
+  isNeedWrapMode: 1
   wrapMode: 1
+  isNeedFilterMode: 1
   filterMode: 1
   android:
     overridden: 0
     format: 4
     maxTextureSize: 2048
-  ios:
+  iPhone:
     overridden: 0
     format: 4
     maxTextureSize: 2048
-  windows:
+  standalone:
     overridden: 0
     format: 4
+    maxTextureSize: 2048
+  webGL:
+    overridden: 0
+    format: 29
     maxTextureSize: 2048

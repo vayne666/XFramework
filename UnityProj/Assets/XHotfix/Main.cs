@@ -5,7 +5,7 @@ using XFrame;
 namespace XHotfix {
     public static class Main {
         public static void Init() {
-            XLog.Log("Init Hotfix Main");
+            XLog.Info("Init Hotfix Main");
             InitAppSetting();
         }
 

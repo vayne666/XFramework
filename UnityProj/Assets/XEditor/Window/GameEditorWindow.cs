@@ -11,12 +11,12 @@ namespace XEditor {
         [MenuItem(EditorConst.EdortMenuRoot + "GameWindow %#W", false, 0)]
         private static void OpenWindow() {
             var window = GetWindow<GameEditorWindow>();
-            window.position = GUIHelper.GetEditorWindowRect().AlignCenter(1200, 600);
+            window.position = GUIHelper.GetEditorWindowRect().AlignCenter(800, 600);
         }
 
         protected override OdinMenuTree BuildMenuTree() {
             OdinMenuTree tree = new OdinMenuTree(supportsMultiSelect: true) {
-                { "GameWindow", this }, // Draws the 
+               // { "GameWindow", this }, // Draws the 
             };
             tree.Add("编辑器配置", GameEditorConfig.Instance);
             tree.Add("运行时配置", GameConfig.Instance);

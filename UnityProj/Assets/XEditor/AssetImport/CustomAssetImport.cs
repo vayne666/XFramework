@@ -30,13 +30,13 @@ namespace XEditor {
 
             var importer = AssetImporter.GetAtPath(path);
             if (AssetImportConst.IsFirstImportByFlag(importer)) {
-                AssetImportManager.FormatAsset(importer, AssetType.Atlas);
+                AssetImportManager.FormatAsset(importer, AssetType.SpriteAtlas);
                 importer.userData = AssetImportConst.FirstFlag;
             }
         }
         public void OnPreprocessAudio() {
             if (!assetImporter.importSettingsMissing) return;
-            AssetImportManager.FormatAsset(assetImporter, AssetType.Audio);
+            AssetImportManager.FormatAsset(assetImporter, AssetType.AudioClip);
         }
 
         //音频导入之后

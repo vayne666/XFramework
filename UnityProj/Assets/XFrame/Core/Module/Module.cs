@@ -1,12 +1,13 @@
-﻿namespace XFrame {
-    public abstract class Module<T> : ILog where T : class, new() {
+﻿
+namespace XFrame {
+    public abstract class Module<T> where T : Module<T>, ILog, new() {
         private static T _instance;
 
-        public static T Instance {
+        public static T Ins {
             get {
                 if (_instance == null) {
                     _instance = new T();
-                    XLog.LogError($"{typeof(T)} not create");
+                    _instance.Init();
                 }
 
                 return _instance;
@@ -15,9 +16,18 @@
 
         public abstract string Tag { get; }
 
-        //protected Module() {
-        //    _instance = this as T;
-        //}
+
+        public abstract void Init();
+        public abstract void UnInit();
+
 
     }
+
+
+
+
+
+
+
+    
 }

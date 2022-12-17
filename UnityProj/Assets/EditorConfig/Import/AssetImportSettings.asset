@@ -17,12 +17,28 @@ MonoBehaviour:
   - path: Assets/UITex
     assetType: 1
     settingName: Tex_UITex
+    isUseRule: 1
   - path: Assets/UIRes
     assetType: 1
     settingName: Tex_UIRes
+    isUseRule: 1
+  - path: Assets/Res/Texture
+    assetType: 1
+    settingName: Tex_Res
+    isUseRule: 1
+  - path: Assets
+    assetType: 1
+    settingName: Tex_Com
+    isUseRule: 1
+  - path: Assets/Res/Atlas
+    assetType: 2
+    settingName: Atlas_Com
+    isUseRule: 1
   - path: Assets/Res/Sound/UI
     assetType: 3
     settingName: Audio_UI
+    isUseRule: 1
   - path: Assets/Res/Sound/Bgm
     assetType: 3
     settingName: Audio_Bgm
+    isUseRule: 1

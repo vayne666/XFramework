@@ -9,23 +9,32 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 540d2fcdb94d91b44a0260a1cacb1dcf, type: 3}
-  m_Name: TextureSetting
+  m_Script: {fileID: 11500000, guid: 987f45f09f1fd5644986066cb3be7920, type: 3}
+  m_Name: Atlas_Com
   m_EditorClassIdentifier: 
-  isSrpite: 0
-  isMinMap: 0
-  isReadable: 0
-  wrapMode: 1
+  isIncludeInBuild: 1
+  allowRotation: 1
+  tightPacking: 1
+  padding: 4
+  isReadable: 2
+  isMipmap: 2
+  isSrgp: 1
+  isNeedFilterMode: 1
   filterMode: 1
+  rootPath: Assets/UIRes
   android:
-    overridden: 0
+    overridden: 1
     format: 50
     maxTextureSize: 2048
-  ios:
-    overridden: 0
+  iPhone:
+    overridden: 1
     format: 50
     maxTextureSize: 2048
-  windows:
+  standalone:
+    overridden: 1
+    format: 4
+    maxTextureSize: 2048
+  webGL:
     overridden: 0
     format: 50
     maxTextureSize: 2048

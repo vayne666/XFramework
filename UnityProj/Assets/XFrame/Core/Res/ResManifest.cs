@@ -23,7 +23,7 @@ namespace XFrame {
             if (data == null) {
                 var text = Resources.Load<TextAsset>(AppConst.Manifest);
                 if (text == null) {
-                    XLog.LogError("Not Find ResManifest");
+                    XLog.Error("Not Find ResManifest");
                     return;
                 }
                 data = text.bytes;

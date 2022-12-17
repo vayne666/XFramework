@@ -75,9 +75,9 @@ namespace XEditor {
             buildBundleParam.isEncrypt = isEncrypt;
             buildBundleParam.buildCompression = buildCompression;
             buildBundleParam.bundleConfig = BundleConfig.Instance;
-            XLog.Log("====>start build");
+            XLog.Info("====>start build");
             BuildBundle.Build(buildBundleParam);
-            XLog.Log("====>end build");
+            XLog.Info("====>end build");
 
         }
 

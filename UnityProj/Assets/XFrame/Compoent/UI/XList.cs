@@ -93,7 +93,7 @@ namespace XFrame {
 
         private bool Check() {
             if (item != null) return true;
-            XLog.LogError("list param error");
+            XLog.Error("list param error");
             return false;
         }
 

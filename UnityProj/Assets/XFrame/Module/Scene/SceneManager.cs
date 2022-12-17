@@ -1,21 +1,25 @@
-using System.Collections;
-using System.Collections.Generic;
+using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
-namespace XFrame
-{
-    public class SceneManager : MonoBehaviour
-    {
-        // Start is called before the first frame update
-        void Start()
-        {
-        
+namespace XFrame {
+    internal class SceneInfo {
+        string sceneName;
+        Action<float> onProgress;
+        Action onComplete;
+        LoadSceneMode LoadSceneMode;
+    }
+
+    public class SceneManager : MonoBehaviour {
+
+        public void LoadScene(string name, LoadSceneMode loadSceneMode) {
+            if (GameConfig.Instance.isEditorAsset) {
+
+            }
         }
 
-        // Update is called once per frame
-        void Update()
-        {
-        
+        public void LoadSceneAsync(string name, LoadSceneMode loadSceneMode, Action<float> onProgress, Action onComplete) {
+
         }
     }
 }

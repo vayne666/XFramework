@@ -6,14 +6,15 @@ using Sirenix.OdinInspector;
 using Sirenix.Utilities;
 
 namespace XEditor {
-    //[CreateAssetMenu(fileName = "AssetImportSettings", menuName = "Vayne/Import/AssetImportSettings", order = 0)]
     [GlobalConfig(AssetImportConst.AssetImportSettingsPath)]
     public class AssetImportSettings : GlobalConfig<AssetImportSettings> {
 
+        [LabelText("配置所在路径")]
         [FolderPath]
         [OnValueChanged("ConfigPathValueChange")]
         public string configPath;
 
+        [InfoBox("资源导入时从上向下匹配,只匹配一个规则后退出")]
         public List<AssetImportSettingItem> assetImportSettingItems;
 
         private void OnValidate() {
@@ -44,8 +45,15 @@ namespace XEditor {
 
         [OnInspectorGUI]
         private void OnInspectorGUI() {
+            EditorGUILayout.Space(10);
+            using (new EditorGUILayout.HorizontalScope()) {
+                EditorGUILayout.LabelField("创建规则：");
+                if (GUILayout.Button("查看规则")) {
+                    SelectConfigPath();
+                }
+            }
+            EditorGUILayout.Space(10);
             using (new EditorGUILayout.VerticalScope()) {
-                EditorGUILayout.LabelField("Create Setting");
                 if (importSettings == null) return;
                 foreach (var item in importSettings) {
                     if (GUILayout.Button(item.Name)) {
@@ -60,20 +68,42 @@ namespace XEditor {
         private void RefreshSettings() {
             AssetImportManager.RefreshSettings(configPath);
         }
+
+        private void SelectConfigPath() {
+            var obj = AssetDatabase.LoadAssetAtPath(configPath, typeof(DefaultAsset));
+            if (obj != null) Selection.activeObject = obj;
+        }
     }
     [Serializable]
     public class AssetImportSettingItem {
+
+        [LabelText("路径")]
         [FolderPath]
         public string path;
+
+        [LabelText("资源类型")]
         [OnValueChanged("AssetTypeValueChange")]
         public AssetType assetType;
+
+        [LabelText("使用规则")]
         [ValueDropdown("settingNames")]
         public string settingName;
+
+        [LabelText("导入时是否启用规则")]
+        public bool isUseRule;
 
         private List<string> settingNames => AssetImportManager.GetSettingsByType(assetType);
 
         private void AssetTypeValueChange() {
             settingName = String.Empty;
+        }
+
+        [GUIColor(0, 1, 0)]
+        [Button("执行此规则", ButtonSizes.Medium)]
+        public void Execute() {
+            if (EditorUtility.DisplayDialog("tips", "执行此规则?", "ok", "cancel")) {
+                AssetImportManager.FormatBySetting(this);
+            }
         }
     }
 

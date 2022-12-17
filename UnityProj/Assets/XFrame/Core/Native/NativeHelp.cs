@@ -12,5 +12,19 @@ namespace XFrame {
 
         }
 
+
+        public static void CopyStr(string str) {
+
+        }
+
+
+        public static bool CheckPermission(string permission) {
+
+            return false;
+        }
+
+        public static void GetPermission(string permission) {
+        }
+
     }
 }

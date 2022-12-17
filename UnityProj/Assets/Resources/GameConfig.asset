@@ -15,7 +15,7 @@ MonoBehaviour:
   resRootPath: Assets/Res/
   isEditorAsset: 1
   isHotUpdate: 0
-  logLevel: 3
+  logLevel: 5
   webUrl: 
   cdn: 
   buildTime: 

@@ -39,7 +39,7 @@ namespace XEditor {
 
         [Button("Build", ButtonSizes.Large)]
         public void Build() {
-            XLog.Log("build");
+            XLog.Info("build");
         }
     }
 }

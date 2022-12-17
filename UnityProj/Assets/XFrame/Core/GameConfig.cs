@@ -1,5 +1,4 @@
 using UnityEngine;
-
 namespace XFrame {
     public class GameConfig : ScriptableObject {
         private static GameConfig instance;

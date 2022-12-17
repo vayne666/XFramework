@@ -1,21 +1,24 @@
-﻿
+﻿using System.Collections.Generic;
 using UnityEngine;
-
 namespace XFrame {
     public class AppMain : MonoBehaviour, ILog {
         public string Tag => "AppMain";
 
 
         private void Awake() {
-            this.LogInfo("Init Game");
+            this.Info("Init Game");
             DontDestroyOnLoad(this);
             gameObject.AddComponent<XEngine>();
         }
 
         private void Start() {
-            this.LogInfo(GameConfig.Instance.isHotUpdate ? "Start Update" : "Not Update");
-            var go = XEngine.ResLoader.LoadAsset("Main/LoadingPanel.prefab");
-            GameObject.Instantiate(go, UIRoot.RootCanvas.transform);
+            //this.Info(GameConfig.Instance.isHotUpdate ? "Start Update" : "Not Update");
+            //var go = XEngine.ResLoader.LoadAsset("Main/LoadingPanel.prefab");
+            //GameObject.Instantiate(go, UIRoot.RootCanvas.transform);
+        }
+
+        void Update() {
+
             Test();
         }
 
@@ -27,25 +30,20 @@ namespace XFrame {
             //GO TO LOGIC
         }
 
-        private System.Action onLog;
-        private XEvent onLog1;
+
 
         private void Test() {
-            //var ab = AssetBundle.LoadFromFile(Application.streamingAssetsPath + "/cube1.bundle");
-            //var go = ab.LoadAsset<GameObject>("Prefab/Cube1");
-            //GameObject.Instantiate(go).name = "11111";
-            Debug.Log($"start load:{Time.frameCount}");
-            AssetBundleCreateRequest req = AssetBundle.LoadFromFileAsync(Application.streamingAssetsPath + "/cube1.bundle");
-            req.completed += Req_completed;
-            var ab = req.assetBundle;
-
+            //UnityEngine.Profiling.Profiler.BeginSample("dic");
+            Dictionary<TestEnum, int> datas = new Dictionary<TestEnum, int>(2);
+            datas.Add(TestEnum.None, 2);
+            datas.Add(TestEnum.None1, 2);
+            //UnityEngine.Profiling.Profiler.EndSample();
         }
+    }
 
-        private void Req_completed(AsyncOperation obj) {
-            Debug.Log($"end load:{Time.frameCount}");
-            AssetBundleCreateRequest req = obj as AssetBundleCreateRequest;
-            var go = req.assetBundle.LoadAsset<GameObject>("Prefab/Cube1");
-            GameObject.Instantiate(go).name = "11111";
-        }
+    public enum TestEnum {
+        None,
+        None1,
+        None2,
     }
 }

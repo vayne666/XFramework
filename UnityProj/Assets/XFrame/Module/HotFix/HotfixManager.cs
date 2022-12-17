@@ -1,13 +1,11 @@
-using System.Collections;
-using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using ILRuntime.Runtime;
 using UnityEngine;
 
 namespace XFrame {
-    public class HotfixManager : Module<HotfixManager> {
-        public override string Tag => "HotfixManager";
+    public class HotfixManager : Singleton<HotfixManager>, ILog {
+        public string Tag => "HotfixManager";
 
         private const string HotfixEntryClass = "XHotfix.Main";
 
@@ -18,7 +16,7 @@ namespace XFrame {
         public void EnterHotfix() {
             TextAsset dll = XEngine.ResLoader.LoadAsset(AppConst.DllPath) as TextAsset;
             if (dll == null) {
-                this.LogError("load dll error");
+                this.Error("load dll error");
                 return;
             }
             byte[] bytes = dll.bytes;
@@ -31,14 +29,14 @@ namespace XFrame {
         }
 
         private void StartByMono(byte[] dll) {
-            this.LogInfo("start mode: ==== Mono ====");
+            this.Info("start mode: ==== Mono ====");
             var assembly = Assembly.Load(dll, LoadPdb());
             var methodInfo = assembly.GetType(HotfixEntryClass).GetMethod(HotfixEntryMethod);
             methodInfo?.Invoke(null, new object[methodInfo.GetParameters().Length]);
         }
 
         private void StartByIlRuntime(byte[] dll) {
-            this.LogInfo("start mode: ==== ILRuntime ====");
+            this.Info("start mode: ==== ILRuntime ====");
 
             var dllStream = new MemoryStream(dll);
             var pdbStream = isDebug ? new MemoryStream(LoadPdb()) : null;
@@ -65,5 +63,8 @@ namespace XFrame {
             return pdbBytes;
         }
 
+        public override void Init() {
+            
+        }
     }
 }

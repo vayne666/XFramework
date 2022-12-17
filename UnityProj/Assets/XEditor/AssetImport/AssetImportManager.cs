@@ -3,16 +3,24 @@ using UnityEditor;
 using UnityEngine;
 namespace XEditor {
     public enum AssetType {
-        Def,
+        DefaultAsset,
         Texture,
-        Atlas,
-        Audio,
+        SpriteAtlas,
+        AudioClip,
         Model,
+        Material,
+        VideoClip,
+        Font,
     }
 
     public class AssetImportManager {
         static readonly Dictionary<AssetType, List<string>> Type2Settings = new Dictionary<AssetType, List<string>>();
         static readonly Dictionary<string, ImportSetting> Name2Setting = new Dictionary<string, ImportSetting>();
+
+        static readonly Dictionary<AssetType, string> typeNames = new Dictionary<AssetType, string>() {
+            //{AssetType.SpriteAtlas,"Texture" }
+        };
+
 
         [InitializeOnLoadMethod]
         private static void Init() {
@@ -22,14 +30,51 @@ namespace XEditor {
         public static void FormatAsset(string path, AssetType assetType) {
             FormatAsset(AssetImporter.GetAtPath(path), assetType);
         }
+
+
+        /// <summary>
+        /// 只匹配第一个符合的规则
+        /// </summary>
+        /// <param name="importer"></param>
+        /// <param name="assetType"></param>
         public static void FormatAsset(AssetImporter importer, AssetType assetType) {
             if (importer == null) return;
             AssetImportSettings assetImportSettings = AssetImportSettings.Instance;
             foreach (var item in assetImportSettings.assetImportSettingItems) {
-                if (item.assetType == assetType && importer.assetPath.StartsWith(item.path)) {
+                var path = item.path + "/";
+                if (item.assetType == assetType && item.isUseRule && importer.assetPath.StartsWith(path)) {
                     Format(item.settingName, importer);
+                    break;
                 }
             }
+        }
+
+
+        public static void FormatBySetting(AssetImportSettingItem setting) {
+            var typeName = typeNames.ContainsKey(setting.assetType)
+                ? typeNames[setting.assetType] : setting.assetType.ToString();
+            //Debug.Log($"type name:{typeName}");
+            var assets = AssetDatabase.FindAssets($"t:{typeName}", new string[] { setting.path });
+            if (assets == null || assets.Length < 1) return;
+            var max = assets.Length;
+            if (max > 200) {
+                if (!EditorUtility.DisplayDialog("tips", $"format total:{max}", "ok", "cancel")) {
+                    return;
+                }
+            }
+            var format = GetSettingsByName(setting.settingName);
+            if (format == null) return;
+
+            for (int i = 0; i < max; i++) {
+                var path = AssetDatabase.GUIDToAssetPath(assets[i]);
+                if (EditorUtility.DisplayCancelableProgressBar("format", path, i / max)) {
+                    break;
+                }
+                format.OnImport(path);
+            }
+            EditorUtility.ClearProgressBar();
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
         }
 
         private static void Format(string settingName, AssetImporter importer) {
@@ -54,14 +99,14 @@ namespace XEditor {
                 Name2Setting.Add(obj.name, obj as ImportSetting);
                 switch (obj) {
                     case TextureSetting:
-                        AddSetting(AssetType.Texture, setting);
-                        break;
+                    AddSetting(AssetType.Texture, setting);
+                    break;
                     case AtlasSetting:
-                        AddSetting(AssetType.Atlas, setting);
-                        break;
+                    AddSetting(AssetType.SpriteAtlas, setting);
+                    break;
                     case AudioSetting:
-                        AddSetting(AssetType.Audio, setting);
-                        break;
+                    AddSetting(AssetType.AudioClip, setting);
+                    break;
                 }
             }
         }
@@ -79,6 +124,12 @@ namespace XEditor {
         public static List<string> GetSettingsByType(AssetType assetType) {
             Type2Settings.TryGetValue(assetType, out var names);
             return names;
+        }
+
+        private static ImportSetting GetSettingsByName(string name) {
+            Name2Setting.TryGetValue(name, out var setting);
+            return setting;
+
         }
     }
 }

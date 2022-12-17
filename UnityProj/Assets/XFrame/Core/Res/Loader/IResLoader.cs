@@ -8,7 +8,6 @@ namespace XFrame {
         void LoadAssetAsync(string assetName, Action<UnityEngine.Object> onComplete);
         void LoadAssetAsync<T>(string assetName, Action<T> onComplete) where T : UnityEngine.Object;
         void UnLoadAsset(string assetName);
-
         void LoadScene(string assetName);
 
         void LoadSceneAsync(string assetName, Action onComplete);

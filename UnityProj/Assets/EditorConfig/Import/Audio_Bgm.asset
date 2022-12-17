@@ -15,6 +15,15 @@ MonoBehaviour:
   forceToMono: 1
   loadInBackGround: 1
   ambisonic: 0
+  preloadAudioData: 0
+  def:
+    overridden: 1
+    loadType: 2
+    preloadAudioData: 1
+    compressionFormat: 1
+    quality: 80
+    rateSetting: 2
+    sampleRateOverride: 22050
   android:
     overridden: 1
     loadType: 2
@@ -22,17 +31,28 @@ MonoBehaviour:
     compressionFormat: 2
     quality: 100
     rateSetting: 0
-  ios:
-    overridden: 1
-    loadType: 2
-    preloadAudioData: 0
-    compressionFormat: 1
-    quality: 100
-    rateSetting: 0
-  windows:
+    sampleRateOverride: 0
+  iPhone:
     overridden: 0
     loadType: 0
     preloadAudioData: 0
     compressionFormat: 0
     quality: 0
     rateSetting: 0
+    sampleRateOverride: 0
+  standalone:
+    overridden: 0
+    loadType: 0
+    preloadAudioData: 0
+    compressionFormat: 0
+    quality: 0
+    rateSetting: 0
+    sampleRateOverride: 0
+  webGL:
+    overridden: 0
+    loadType: 0
+    preloadAudioData: 0
+    compressionFormat: 0
+    quality: 0
+    rateSetting: 0
+    sampleRateOverride: 0

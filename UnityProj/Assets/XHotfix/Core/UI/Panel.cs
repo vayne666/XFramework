@@ -1,17 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace XHotfix {
     public class Panel {
         public Transform transform;
         public GameObject gameObject;
-
-
-
-
-
-
 
         #region virtual
 
@@ -25,12 +17,6 @@ namespace XHotfix {
         public virtual void InitComponent() {
         }
 
-        /// <summary>
-        /// 每次显示时执行一次
-        /// </summary>
-        public virtual void OnOpen() {
-            SubscribeEvent();
-        }
 
         public virtual void OnOpen(object param) {
             SubscribeEvent();
@@ -65,7 +51,10 @@ namespace XHotfix {
         public virtual void UnSubscribeEvent() {
 
         }
+
         #endregion
+
+
 
 
 
@@ -85,5 +74,7 @@ namespace XHotfix {
             var trs = this.transform.Find(path);
             return trs;
         }
+
+
     }
 }

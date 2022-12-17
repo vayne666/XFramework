@@ -20,9 +20,12 @@ namespace XEditor {
         //TODO 多个后缀的文件搜索
 
         public static bool Build(BuildBundleParam bundleParam) {
+
             if (!BuildCheck(bundleParam)) {
                 return false;
             }
+            System.Diagnostics.Stopwatch stopwatch = new();
+            stopwatch.Start();
             var channelCfg = GameEditorConfig.Instance.GetChannelByName(bundleParam.channel);
             var path = EditorUtil.AssetParentPath + EditorConst.BundleDirectory + bundleParam.channel;
             if (!Directory.Exists(path)) Directory.CreateDirectory(path);
@@ -40,7 +43,8 @@ namespace XEditor {
             IRawAssetsList rawAssetsList = new RawAssetsList();
             IBundleBuildResults results;
             ReturnCode exitCode = ContentPipeline.BuildAssetBundles(parameters, content, out results, tasks, bundleParam, rawAssetsList);
-            Debug.Log("build complete:" + exitCode.ToString());
+            stopwatch.Stop();
+            Debug.Log($"build complete status:{exitCode.ToString()},time:{stopwatch.ElapsedMilliseconds / 1000}s");
             return exitCode >= ReturnCode.Success;
         }
 
@@ -48,20 +52,20 @@ namespace XEditor {
         private static bool BuildCheck(BuildBundleParam bundleParam) {
             var ins = BundleConfig.Instance;
             if (ins == null || ins.items == null || ins.items.Count == 0) {
-                XLog.LogError("bundleConfig is null");
+                XLog.Error("bundleConfig is null");
                 return false;
             }
             if (bundleParam == null) {
-                XLog.LogError("bundleParam is null");
+                XLog.Error("bundleParam is null");
                 return false;
             }
             var channelCfg = GameEditorConfig.Instance.GetChannelByName(bundleParam.channel);
             if (channelCfg == null) {
-                XLog.LogError("not find channel:" + bundleParam.channel);
+                XLog.Error("not find channel:" + bundleParam.channel);
                 return false;
             }
             if (bundleParam.bundleConfig == null) {
-                XLog.LogError("bundleConfig is null");
+                XLog.Error("bundleConfig is null");
                 return false;
             }
             return true;
@@ -234,7 +238,7 @@ namespace XEditor {
 
         }
 
-       
+
         private static string[] GetAddressableNames(string[] names) {
             var addrNames = new string[names.Length];
             for (int i = 0; i < names.Length; i++) {

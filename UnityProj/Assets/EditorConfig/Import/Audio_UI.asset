@@ -13,26 +13,46 @@ MonoBehaviour:
   m_Name: Audio_UI
   m_EditorClassIdentifier: 
   forceToMono: 1
-  loadInBackGround: 0
-  ambisonic: 0
+  loadInBackGround: 2
+  ambisonic: 2
+  preloadAudioData: 2
+  def:
+    overridden: 1
+    loadType: 0
+    preloadAudioData: 0
+    compressionFormat: 1
+    quality: 80
+    rateSetting: 2
+    sampleRateOverride: 22050
   android:
-    overridden: 1
-    loadType: 0
-    preloadAudioData: 0
-    compressionFormat: 1
-    quality: 100
-    rateSetting: 0
-  ios:
-    overridden: 1
-    loadType: 0
-    preloadAudioData: 0
-    compressionFormat: 1
-    quality: 100
-    rateSetting: 0
-  windows:
     overridden: 0
     loadType: 0
     preloadAudioData: 0
     compressionFormat: 1
-    quality: 100
+    quality: 80
+    rateSetting: 2
+    sampleRateOverride: 0
+  iPhone:
+    overridden: 0
+    loadType: 0
+    preloadAudioData: 0
+    compressionFormat: 0
+    quality: 0
     rateSetting: 0
+    sampleRateOverride: 0
+  standalone:
+    overridden: 0
+    loadType: 0
+    preloadAudioData: 0
+    compressionFormat: 0
+    quality: 0
+    rateSetting: 0
+    sampleRateOverride: 0
+  webGL:
+    overridden: 0
+    loadType: 0
+    preloadAudioData: 0
+    compressionFormat: 0
+    quality: 0
+    rateSetting: 0
+    sampleRateOverride: 0
