@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text;
+
 namespace XFrame {
     public class FileUtil {
 
@@ -59,11 +61,23 @@ namespace XFrame {
             return true;
         }
 
+        public static bool Move(string sourceFilePath, string targetFilePath) {
+            if (!File.Exists(sourceFilePath)) return false;
+            CreateDirectory(targetFilePath);
+            File.Move(sourceFilePath, targetFilePath);
+            return true;
+        }
 
+        public static bool Move(string sourceFilePath, string targetFilePath, bool isOverwrite) {
+            if (!File.Exists(sourceFilePath)) return false;
+            CreateDirectory(targetFilePath);
+            if (isOverwrite) {
+                DeleteFile(targetFilePath);
+            }
 
-
-
-
+            File.Move(sourceFilePath, targetFilePath);
+            return true;
+        }
 
 
         public static string[] GetFiles(string path, string searchType, SearchOption searchOption) {

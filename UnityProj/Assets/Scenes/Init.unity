@@ -312,7 +312,7 @@ GameObject:
   - component: {fileID: 1965706494}
   - component: {fileID: 1965706495}
   m_Layer: 0
-  m_Name: AppMain
+  m_Name: Launch
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

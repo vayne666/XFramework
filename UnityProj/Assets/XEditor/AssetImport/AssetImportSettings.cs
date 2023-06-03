@@ -15,6 +15,7 @@ namespace XEditor {
         public string configPath;
 
         [InfoBox("资源导入时从上向下匹配,只匹配一个规则后退出")]
+        [TableList(ShowIndexLabels = true)]
         public List<AssetImportSettingItem> assetImportSettingItems;
 
         private void OnValidate() {
@@ -77,19 +78,19 @@ namespace XEditor {
     [Serializable]
     public class AssetImportSettingItem {
 
-        [LabelText("路径")]
+        //[LabelText("路径")]
         [FolderPath]
         public string path;
 
-        [LabelText("资源类型")]
+        //[LabelText("资源类型")]
         [OnValueChanged("AssetTypeValueChange")]
         public AssetType assetType;
 
-        [LabelText("使用规则")]
+        //[LabelText("使用规则")]
         [ValueDropdown("settingNames")]
         public string settingName;
 
-        [LabelText("导入时是否启用规则")]
+        // [LabelText("导入时是否启用规则")]
         public bool isUseRule;
 
         private List<string> settingNames => AssetImportManager.GetSettingsByType(assetType);

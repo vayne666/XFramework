@@ -1,9 +1,4 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
-
 namespace XFrame {
     public class UIRoot : MonoBehaviour {
         public static Camera UICamera;
@@ -16,6 +11,7 @@ namespace XFrame {
         private void Awake() {
             UICamera = uiCamera;
             RootCanvas = rootCanvas;
+            DontDestroyOnLoad(gameObject);
         }
     }
 }

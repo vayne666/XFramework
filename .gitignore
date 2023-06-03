@@ -13,9 +13,14 @@ UnityProj/[Bb]undle/
 UnityProj/[Uu]pdate/
 UnityProj/[Uu]pdateTemp/
 UnityProj/Assets/[Ss]treamingAssets/
+UnityProj/cache/
 # MemoryCaptures can get excessive in size.
 # They also could contain extremely sensitive data
 /[Mm]emoryCaptures/
+
+ToolsProj/[Oo]bj/
+ToolsProj/Xlog/[Bb]in/
+ToolsProj/XLog/[Oo]bj/
 
 # Recordings can get excessive in size
 /[Rr]ecordings/

@@ -3,11 +3,11 @@ using UnityEngine;
 namespace XFrame {
     public class ResManifest : IResManifest {
 
-        Dictionary<string, string> assetName2BundleName = new Dictionary<string, string>();
-        Dictionary<string, string[]> bundleDependencies = new Dictionary<string, string[]>();
+        Dictionary<string,string> assetName2BundleName = new Dictionary<string,string>();
+        Dictionary<string,string[]> bundleDependencies = new Dictionary<string,string[]>();
 
         public string GetBundleNameByAssetName(string assetName) {
-            if (assetName2BundleName.TryGetValue(assetName, out var bundleName)) {
+            if (assetName2BundleName.TryGetValue(assetName,out var bundleName)) {
                 return bundleName;
             }
             return null;
@@ -30,38 +30,33 @@ namespace XFrame {
             }
             DeserializableData(data);
         }
-
         private void DeserializableData(byte[] data) {
-            assetName2BundleName.Clear();
-            bundleDependencies.Clear();
             using (ByteBuff buff = new(data)) {
                 var len = buff.ReadInt();
-                BundleInfo[] bundleInfos = new BundleInfo[len];
                 for (int i = 0; i < len; i++) {
-                    bundleInfos[i] = new BundleInfo();
-                    bundleInfos[i].Deserializable(buff);
+                    string bundleName = buff.ReadString();
+                    string[] assetNames = buff.ReadStringArray();
+                    string[] deps = buff.ReadStringArray();
+
+                    if (deps != null) {
+                        bundleDependencies[bundleName] = deps;
+                    }
+
+                    if (assetNames != null) {
+                        foreach (var item in assetNames) {
+                            assetName2BundleName[item] = bundleName;
+                        }
+                    }
+
                 }
             }
         }
 
-    }
-
-    public class BundleInfo {
-        public string bundleName;
-        public string[] assetNames;
-        public string[] bundleDependencies;
-
-        public void Serializable(ByteBuff byteBuff) {
-            byteBuff.WriteString(bundleName);
-            byteBuff.WriteStringArray(assetNames);
-            byteBuff.WriteStringArray(bundleDependencies);
-        }
-        public void Deserializable(ByteBuff byteBuff) {
-            bundleName = byteBuff.ReadString();
-            assetNames = byteBuff.ReadStringArray();
-            bundleDependencies = byteBuff.ReadStringArray();
+        public bool IsInAppSource(string path) {
+            return false;
         }
 
     }
+
 
 }

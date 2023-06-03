@@ -1,6 +1,6 @@
 using System.IO;
 using System.Reflection;
-using ILRuntime.Runtime;
+//using ILRuntime.Runtime;
 using UnityEngine;
 
 namespace XFrame {
@@ -12,7 +12,7 @@ namespace XFrame {
         private const string HotfixEntryMethod = "Init";
 
         private bool isDebug;
-        private ILRuntime.Runtime.Enviorment.AppDomain appDomain;
+        //private ILRuntime.Runtime.Enviorment.AppDomain appDomain;
         public void EnterHotfix() {
             TextAsset dll = XEngine.ResLoader.LoadAsset(AppConst.DllPath) as TextAsset;
             if (dll == null) {
@@ -36,22 +36,22 @@ namespace XFrame {
         }
 
         private void StartByIlRuntime(byte[] dll) {
-            this.Info("start mode: ==== ILRuntime ====");
+//            this.Info("start mode: ==== ILRuntime ====");
 
-            var dllStream = new MemoryStream(dll);
-            var pdbStream = isDebug ? new MemoryStream(LoadPdb()) : null;
-            appDomain = new ILRuntime.Runtime.Enviorment.AppDomain(ILRuntimeJITFlags.JITOnDemand);
-            this.appDomain.LoadAssembly(dllStream, pdbStream, new ILRuntime.Mono.Cecil.Pdb.PdbReaderProvider());
-#if DEBUG && (UNITY_EDITOR || UNITY_ANDROID || UNITY_IPHONE)
-            //由于Unity的Profiler接口只允许在主线程使用，为了避免出异常，需要告诉ILRuntime主线程的线程ID才能正确将函数运行耗时报告给Profiler
-            appDomain.UnityMainThreadID = System.Threading.Thread.CurrentThread.ManagedThreadId;
-#endif
-            //ILHelper.InitILRuntime(appDomain);
-            var methodInfo = appDomain.GetType(HotfixEntryClass).GetMethod(HotfixEntryMethod, 0);
-            this.appDomain.Invoke(methodInfo, null, null);
-            if (isDebug) {
-                appDomain.DebugService.StartDebugService(56000);
-            }
+//            var dllStream = new MemoryStream(dll);
+//            var pdbStream = isDebug ? new MemoryStream(LoadPdb()) : null;
+//            appDomain = new ILRuntime.Runtime.Enviorment.AppDomain(ILRuntimeJITFlags.JITOnDemand);
+//            this.appDomain.LoadAssembly(dllStream, pdbStream, new ILRuntime.Mono.Cecil.Pdb.PdbReaderProvider());
+//#if DEBUG && (UNITY_EDITOR || UNITY_ANDROID || UNITY_IPHONE)
+//            //由于Unity的Profiler接口只允许在主线程使用，为了避免出异常，需要告诉ILRuntime主线程的线程ID才能正确将函数运行耗时报告给Profiler
+//            appDomain.UnityMainThreadID = System.Threading.Thread.CurrentThread.ManagedThreadId;
+//#endif
+//            //ILHelper.InitILRuntime(appDomain);
+//            var methodInfo = appDomain.GetType(HotfixEntryClass).GetMethod(HotfixEntryMethod, 0);
+//            this.appDomain.Invoke(methodInfo, null, null);
+//            if (isDebug) {
+//                appDomain.DebugService.StartDebugService(56000);
+//            }
 
         }
 

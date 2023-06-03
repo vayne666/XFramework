@@ -1,0 +1,13 @@
+﻿using UnityEngine;
+using XFrame;
+
+namespace XHotfix {
+    public class AppSetting {
+        public static void Init() {
+            XLog.Info("AppSetting Init");
+            QualitySettings.vSyncCount = 0;
+            Application.targetFrameRate = 45;
+            Screen.sleepTimeout = SleepTimeout.NeverSleep;
+        }
+    }
+}

@@ -10,36 +10,61 @@ using System.Linq;
 namespace XEditor {
     public class BuildAppWindow : BuildWindow {
 
-        [LabelText("是否开启调试")]
-        public bool isDebug;
 
-        [LabelText("是否拷贝渠道SDK")]
-        public bool isCopySdk;
+        [OnValueChanged("OnTargetChannelChange")]
+        [ValueDropdown("channels")]
+        [LabelText("发布渠道")]
+        public string targetChannel;
+
+
 
         [LabelText("是否包含全部资源")]
         public bool isAllAssets;
-
-        [LabelText("是否提审包")]
-        public bool isCheck;
 
 
         [LabelText("首包文件列表")]
         public string appAssetsFilePath;
 
+
+        [LabelText("是否开启调试")]
+        public bool isDebug;
+
+        [LabelText("APP保存路径")]
+        [ReadOnly]
+        public string appPath;
+
+        public bool isDev;
+
+        public bool isProfiler;
+
+        public bool isDeepProfiler;
+
         protected override void OnEnable() {
             base.OnEnable();
+            if (channels.Count > 0) {
+                targetChannel = channels[0];
+            }
         }
 
-        public override void OnChannelChange() {
-            base.OnChannelChange();
-            buildPath = EditorUtil.AssetParentPath + "Build/" + channel;
+        public void OnTargetChannelChange() {
+            appPath = EditorUtil.ProjPath + EditorConst.BuildPath + targetChannel;
         }
 
 
 
-        [Button("Build", ButtonSizes.Large)]
+        [Button("Build",ButtonSizes.Large)]
         public void Build() {
-            XLog.Info("build");
+            BuildAppParam buildAppParam = BuildAppParam.GetByChannel(channelConfig);
+
+            buildAppParam.isDebug = isDebug;
+            buildAppParam.isDev = isDev;
+            buildAppParam.isProfiler = isProfiler;
+            buildAppParam.isDeepProfilr = isDeepProfiler;
+            if (versionData == null) {
+                versionData = new VersionData();
+            }
+            buildAppParam.versiondata = versionData;
+            BuildApp.Build(buildAppParam);
         }
     }
 }

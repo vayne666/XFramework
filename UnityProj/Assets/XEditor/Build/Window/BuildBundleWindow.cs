@@ -10,10 +10,6 @@ using UnityEngine;
 
 namespace XEditor {
     public class BuildBundleWindow : BuildWindow {
-        //[HorizontalGroup]
-        //[ReadOnly]
-        //[LabelText("当前版本:")]
-        //public string curVersionStr;
         [HorizontalGroup]
         [ReadOnly]
         [LabelText("目标版本")]
@@ -29,30 +25,32 @@ namespace XEditor {
         public bool isForceInstall;
 
         [LabelText("压缩方式")]
-        BuildCompression buildCompression;
+        public BuildCompression buildCompression = BuildCompression.LZ4;
 
-        [LabelText("")]
 
 
 
         private VersionData nextVersionData;
+
+
+
 
         protected override void OnEnable() {
             base.OnEnable();
         }
 
 
-        public override void OnChannelChange() {
-            base.OnChannelChange();
+        public override void OnAssetChannelChange() {
+            base.OnAssetChannelChange();
             nextVersionData = new VersionData();
             if (versionData != null) {
+                nextVersionData.appBaseVersion = versionData.appBaseVersion;
                 nextVersionData.appVersion = versionData.appVersion;
                 nextVersionData.resVersion = versionData.resVersion + 1;
                 UpdateVersion();
             } else {
                 nextVersionStr = nextVersionData.ToString();
             }
-            buildPath = EditorUtil.AssetParentPath + EditorConst.BundleDirectory + channel;
         }
 
 
@@ -60,26 +58,52 @@ namespace XEditor {
         private void UpdateVersion() {
             if (versionData == null) return;
             nextVersionData.resVersion = isRebuildCurVersion ? versionData.resVersion : versionData.resVersion + 1;
-            nextVersionData.appVersion = isForceInstall ? versionData.appVersion + 1 : versionData.appVersion;
             nextVersionStr = nextVersionData.ToString();
         }
 
 
 
-        [Button("Build", ButtonSizes.Medium)]
+        [Button("Build",ButtonSizes.Medium)]
         public void Build() {
-            BuildBundleParam buildBundleParam = new BuildBundleParam();
-            buildBundleParam.channel = channel;
-            buildBundleParam.isRebuildCurVersion = isRebuildCurVersion;
-            buildBundleParam.isForceInstall = isForceInstall;
-            buildBundleParam.isEncrypt = isEncrypt;
-            buildBundleParam.buildCompression = buildCompression;
-            buildBundleParam.bundleConfig = BundleConfig.Instance;
-            XLog.Info("====>start build");
+            BuildBundleParam buildBundleParam = GetBuildBundleParam();
+            buildBundleParam.buildType = BuildType.Standard;
             BuildBundle.Build(buildBundleParam);
-            XLog.Info("====>end build");
-
         }
+
+
+        [HorizontalGroup("Build")]
+        [Button("Build Bundle Only",ButtonSizes.Medium)]
+        public void BuildBundleOnly() {
+            BuildBundleParam buildBundleParam = GetBuildBundleParam();
+            buildBundleParam.buildType = BuildType.Bundle;
+            BuildBundle.Build(buildBundleParam);
+        }
+
+
+
+        [HorizontalGroup("Build")]
+        [Button("Build Version Only",ButtonSizes.Medium)]
+        public void BuildVersionOnly() {
+            BuildBundleParam buildBundleParam = GetBuildBundleParam();
+            buildBundleParam.buildType = BuildType.Version;
+            BuildBundle.Build(buildBundleParam);
+        }
+
+
+
+
+        private BuildBundleParam GetBuildBundleParam() {
+            BuildBundleParam buildBundleParam = new() {
+                version = nextVersionData.resVersion,
+                bundleLayout = new BundleLayout(BundleConfig.Instance.items),
+                path = BuildTools.GetBundlePath(assetChannel),
+                updatePath = BuildTools.GetUpdatePath(assetChannel),
+                compression = buildCompression,
+                target = BuildTarget.Android,
+            };
+            return buildBundleParam;
+        }
+
 
     }
 }

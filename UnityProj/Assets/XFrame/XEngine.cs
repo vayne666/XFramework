@@ -6,7 +6,6 @@ namespace XFrame {
     public class XEngine : MonoBehaviour, ILog {
         public string Tag => "XEngine";
         public static IResLoader ResLoader { get; private set; }
-
         private static SynchronizationContext mainThreadContext;
 
         private void Awake() {

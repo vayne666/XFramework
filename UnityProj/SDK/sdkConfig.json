@@ -1,0 +1,35 @@
+{
+	"projTestAnd": {
+		"name": "projTestAnd",
+		"appName": "安卓测试",
+		"appDisplayName": "安卓测试",
+		"appIdentifier": "com.xstupid.projtestand",
+		"splashPath": "Assets/App/Splash/splash.png",
+		"iconPath": "Assets/App/Icon/icon.png",
+		"sdkPath" : "projTestAnd"
+	},
+	"projReleaseAnd": {
+		"name": "projReleaseAnd",
+		"appName": "And外网",
+		"appDisplayName": "And外网",
+		"appIdentifier": "com.xstupid.projreleaseand",
+		"splashPath": "Assets/App/Splash/splash.png",
+		"iconPath": "Assets/App/Icon/icon.png"
+	},
+	"projReleaseIos": {
+		"name": "projReleaseIos",
+		"appName": "IOS外网",
+		"appDisplayName": "IOS外网",
+		"appIdentifier": "com.xstupid.projreleaseios",
+		"splashPath": "Assets/App/Splash/splash.png",
+		"iconPath": "Assets/App/Icon/icon.png"
+	},
+	"projReleaseWin": {
+		"name": "projReleaseWin",
+		"appName": "Win外网",
+		"appDisplayName": "Win外网",
+		"appIdentifier": "com.xstupid.projreleasewin",
+		"splashPath": "Assets/App/Splash/splash.png",
+		"iconPath": "Assets/App/Icon/icon.png"
+	}
+}

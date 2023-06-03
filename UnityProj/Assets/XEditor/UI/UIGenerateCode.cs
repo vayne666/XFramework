@@ -8,7 +8,7 @@ using UnityEditor;
 namespace XEditor {
     public class UIGenerateCode {
 
-        static string template = @"/// <summary>
+        static readonly string template = @"/// <summary>
 /// =======================工具生成代码，不要修改======================= 
 /// </summary>
 public partial class [NAME] {

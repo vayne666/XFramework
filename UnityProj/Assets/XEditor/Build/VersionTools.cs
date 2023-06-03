@@ -9,7 +9,7 @@ using XFrame;
 namespace XEditor {
     public class VersionTools {
         public static VersionCode GetVersionCode(string channel) {
-            string path = EditorUtil.AssetParentPath + EditorConst.UpdatepDirectory + channel + "/" + AppConst.VersionName;
+            string path = EditorUtil.ProjPath + EditorConst.UpdatepPath + channel + "/" + AppConst.VersionName;
             var text = FileUtil.ReadAllText(path);
             if (string.IsNullOrEmpty(text)) {
                 return default;

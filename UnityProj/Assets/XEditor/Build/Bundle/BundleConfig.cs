@@ -3,6 +3,7 @@ using System.IO;
 using Sirenix.Utilities;
 using Sirenix.OdinInspector;
 using UnityEditor;
+using UnityEngine;
 
 namespace XEditor {
     public enum PackType {
@@ -13,39 +14,59 @@ namespace XEditor {
 
     [GlobalConfig("Assets/EditorConfig/Bundle/")]
     public class BundleConfig : GlobalConfig<BundleConfig> {
+        [TableList(AlwaysExpanded = true)]
         public List<BundleConfigItem> items;
 
 
-        [Button("Test")]
-        public void Test() {
-            List<string> files = new List<string>();
-            GetAssetBundleBuilds(out files);
+        [Button("Print Layout")]
+        public void PrintLayOut() {
+            BundleLayout gen = new BundleLayout(items);
+            var str = gen.GetAllAssetInfo();
+            UnityEngine.Debug.Log(str);
+
         }
 
-        public AssetBundleBuild[] GetAssetBundleBuilds(out List<string> rawFiles) {
-            List<AssetBundleBuild> bundles = new List<AssetBundleBuild>();
-            if (items != null) {
-                foreach (BundleConfigItem item in items) {
-                    switch (item.packType) {
-                        case PackType.Single:
-                            GetBuildBySingle(item, bundles);
-                            break;
-                        case PackType.Folder:
-                            break;
-                        case PackType.FolderRecursively:
-                            break;
-                        default:
-                            break;
-                    }
-                }
-            }
+        [Button("Test Build")]
+        public void TestBuild() {
 
-            rawFiles = null;
-            return null;
+            BuildBundleParam buildBundleParam1 = new BuildBundleParam();
+            buildBundleParam1.isAppendHash = false;
+            buildBundleParam1.isUseCache = true;
+            buildBundleParam1.target = BuildTarget.Android;
+            buildBundleParam1.compression = BuildCompression.LZ4;
+            buildBundleParam1.bundleLayout = new BundleLayout(items);
+            buildBundleParam1.path = @"D:\\SelfProj\\XFramework\\UnityProj\\Bundle\\and\\";
+            buildBundleParam1.version = 1;
+            buildBundleParam1.updatePath = @"D:\\SelfProj\\XFramework\\UnityProj\\Update\\and\\";
+            BuildBundle.Build(buildBundleParam1);
+            //BundleLayout gen = new BundleLayout(items);
+            //var str = gen.GetAllAssetInfo();
+            //UnityEngine.Debug.Log(str);
+
         }
 
-        private void GetBuildBySingle(BundleConfigItem item, List<AssetBundleBuild> builds) {
-            var files = XFrame.FileUtil.GetFiles(item.path, item.searchType, SearchOption.AllDirectories);
+        [Button("Test Build2")]
+        public void TestBuild2() {
+
+            BuildBundleParam buildBundleParam1 = new BuildBundleParam();
+            buildBundleParam1.isAppendHash = false;
+            buildBundleParam1.isUseCache = true;
+            buildBundleParam1.target = BuildTarget.Android;
+            buildBundleParam1.compression = BuildCompression.LZ4;
+            buildBundleParam1.bundleLayout = new BundleLayout(items);
+            buildBundleParam1.path = @"D:\\SelfProj\\XFramework\\UnityProj\\Bundle\\and\\";
+            buildBundleParam1.version = 2;
+            buildBundleParam1.updatePath = @"D:\\SelfProj\\XFramework\\UnityProj\\Update\\and\\";
+            BuildBundle.Build(buildBundleParam1);
+            //BundleLayout gen = new BundleLayout(items);
+            //var str = gen.GetAllAssetInfo();
+            //UnityEngine.Debug.Log(str);
+
+        }
+
+
+        private void GetBuildBySingle(BundleConfigItem item,List<AssetBundleBuild> builds) {
+            var files = XFrame.FileUtil.GetFiles(item.path,item.searchType,SearchOption.AllDirectories);
             foreach (var file in files) {
                 UnityEngine.Debug.Log($"file:{file}");
                 var path = FileUtil.GetLogicalPath(file);
@@ -58,8 +79,13 @@ namespace XEditor {
     [System.Serializable]
     public class BundleConfigItem {
         [FolderPath] public string path;
+
+        [TableColumnWidth(100,Resizable = false)]
         public PackType packType;
-        public bool isRawAssets;
+        [TableColumnWidth(100,Resizable = false)]
+        public bool isRaw;
+        [TableColumnWidth(100,Resizable = false)]
+        public bool isAddress;
         public string searchType;
     }
 }

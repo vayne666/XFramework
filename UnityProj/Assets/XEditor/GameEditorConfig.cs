@@ -15,25 +15,10 @@ namespace XEditor {
         [LabelText("是否使用Hash命名Bundle")]
         public bool isBundleHashName;
 
-        public List<Channel> channels;
-
-
-        public Channel GetChannelByName(string name) {
-            if (channels != null) {
-                foreach (Channel channel in channels) {
-                    if (channel.name == name) return channel;
-                }
-            }
-            return null;
-        }
+        //public List<Channel> channels
     }
 
 
-    [Serializable]
-    public class Channel {
-        public string name;
-        public BuildTarget buildTarget;
-    }
 
 
 }

@@ -1,9 +1,20 @@
+using System;
 using UnityEngine;
+using UnityEngine.Events;
+using XFrame;
 
 namespace XHotfix {
     public class Panel {
+        public Action OnOpenComplete;
         public Transform transform;
         public GameObject gameObject;
+        public int order;
+        public int layer;
+        public bool IsOpen {
+            get { return isOpen; }
+        }
+        private bool isOpen;
+
 
         #region virtual
 
@@ -17,9 +28,22 @@ namespace XHotfix {
         public virtual void InitComponent() {
         }
 
-
         public virtual void OnOpen(object param) {
-            SubscribeEvent();
+            if (isOpen) {
+                OnRefresh(param);
+            } else {
+                SubscribeEvent();
+                isOpen = true;
+            }
+        }
+
+
+        /// <summary>
+        /// 比如已经是Open状态，则调用此函数
+        /// </summary>
+        /// <param name="param"></param>
+        public virtual void OnRefresh(object param) {
+
         }
 
         /// <summary>
@@ -27,13 +51,14 @@ namespace XHotfix {
         /// </summary>
         public virtual void OnHide() {
             UnSubscribeEvent();
+            isOpen = false;
         }
 
         /// <summary>
         /// 删除时执行，同时也会销毁资源，只执行一次
         /// </summary>
         public virtual void OnDestroy() {
-
+            UnSubscribeEvent();
         }
 
 
@@ -73,6 +98,10 @@ namespace XHotfix {
         protected Transform FindChild(string path) {
             var trs = this.transform.Find(path);
             return trs;
+        }
+
+        protected void AddBtnListener(string path,UnityAction onClick) {
+            FindChild<XButton>(path).onClick.AddListener(onClick);
         }
 
 

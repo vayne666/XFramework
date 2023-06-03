@@ -2,10 +2,6 @@
 using UnityEditor;
 namespace XEditor {
     public static class AssetImportConst {
-        public const string Android = "Android";
-        public const string IPhone = "iPhone";
-        public const string Standalone = "Standalone";
-
         public const string FirstFlag = "F";
         public const string AtlasExt = ".spriteatlasv2";
         public const string AssetImportSettingsPath = "Assets/EditorConfig/Import/";

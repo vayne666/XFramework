@@ -2,23 +2,19 @@ using System;
 using System.IO;
 using UnityEngine;
 using UnityEditor;
-using System.Reflection;
 using System.Text;
 
 namespace XEditor {
     public static class EditorUtil {
-        private static string assetParentPath = string.Empty;
+        private static string projPath = string.Empty;
 
-        public static string AssetParentPath {
+        public static string ProjPath {
             get {
-                if (assetParentPath == string.Empty) {
+                if (projPath == string.Empty) {
                     DirectoryInfo directoryInfo = new(Application.dataPath);
-                    assetParentPath = directoryInfo.Parent.FullName + "\\";
-                    //var path = Application.dataPath;
-                    //assetParentPath = path[0..^6];
+                    projPath = directoryInfo.Parent.FullName + "\\";
                 }
-
-                return assetParentPath;
+                return projPath;
             }
         }
 

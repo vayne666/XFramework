@@ -20,5 +20,12 @@ namespace XFrame {
             }
             return path;
         }
+
+        private static unsafe ushort GetBudnleVersion(string path) {
+            FileStream file = new(path,FileMode.Open);
+            Span<byte> bytes = stackalloc byte[2];
+            file.Read(bytes);
+            return BitConverter.ToUInt16(bytes);
+        }
     }
 }

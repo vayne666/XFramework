@@ -5,16 +5,10 @@ using XFrame;
 namespace XHotfix {
     public static class Main {
         public static void Init() {
-            XLog.Info("Init Hotfix Main");
-            InitAppSetting();
+            XLog.Info("Hotfix Main Init");
+            AppSetting.Init();
         }
 
-
-        private static void InitAppSetting() {
-            QualitySettings.vSyncCount = 0;
-            Application.targetFrameRate = 45;
-            Screen.sleepTimeout = SleepTimeout.NeverSleep;
-        }
 
         private static void InitOther() {
             //VButton.SetDefaultAudio("uibutton.wav");

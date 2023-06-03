@@ -6,6 +6,8 @@ using Sirenix.Utilities.Editor;
 using UnityEditor;
 using XFrame;
 using System.Linq;
+using UnityEngine;
+using System.Xml;
 
 namespace XEditor {
     public class BuildWindow : OdinEditorWindow {
@@ -16,13 +18,15 @@ namespace XEditor {
         [LabelText("是否上传到测试地址")]
         public bool isUpload;
 
-        [LabelText("是否加密Bundle")]
-        public bool isEncrypt;
 
-        [OnValueChanged("OnChannelChange")]
+
+        [OnValueChanged("OnAssetChannelChange")]
         [ValueDropdown("channels")]
-        public string channel;
-        private List<string> channels;
+        [LabelText("资源渠道")]
+        public string assetChannel;
+
+
+        protected List<string> channels;
 
         [LabelText("当前版本")]
         [ReadOnly]
@@ -30,26 +34,28 @@ namespace XEditor {
 
 
         protected VersionData versionData;
-
+        protected Channel channelConfig;
 
         protected override void OnEnable() {
             base.OnEnable();
             channels = new List<string>();
-            GameEditorConfig.Instance.channels.ForEach(c => channels.Add(c.name));
+            channelConfig = ChannelConfig.Ins.Current;
+            ChannelConfig.Ins.channels.ForEach(c => channels.Add(c.channelName));
             if (channels.Count > 0) {
-                channel = channels[0];
-                OnChannelChange();
+                assetChannel = channels[0];
+                OnAssetChannelChange();
             }
 
         }
 
-        public virtual void OnChannelChange() {
-            versionData = BuildTools.GetVersionData(channel);
+        public virtual void OnAssetChannelChange() {
+            versionData = BuildTools.GetVersionData(assetChannel);
             if (versionData == null) {
                 curVersion = "first";
             } else {
                 curVersion = versionData.ToString();
             }
+            buildPath = EditorUtil.ProjPath + EditorConst.BundlePath + assetChannel;
         }
 
     }

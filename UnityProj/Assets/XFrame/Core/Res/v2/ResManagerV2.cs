@@ -18,23 +18,23 @@ namespace XFrame {
             throw new NotImplementedException();
         }
 
-        public void LoadAssetAsync(string assetName, Action<UnityEngine.Object> onComplete) {
+        public void LoadAssetAsync(string assetName,Action<UnityEngine.Object> onComplete) {
             throw new NotImplementedException();
         }
 
-        public void LoadAssetAsync<T>(string assetName, Action<T> onComplete) where T : UnityEngine.Object {
+        public void LoadAssetAsync<T>(string assetName,Action<T> onComplete) where T : UnityEngine.Object {
             throw new NotImplementedException();
         }
 
         public byte[] LoadRawAssets(string assetName) {
-            throw new NotImplementedException();
+            return FileUtil.ReadAllBytes(assetName);
         }
 
         public void LoadScene(string assetName) {
             throw new NotImplementedException();
         }
 
-        public void LoadSceneAsync(string assetName, Action onComplete) {
+        public void LoadSceneAsync(string assetName,Action onComplete) {
             throw new NotImplementedException();
         }
 
@@ -55,13 +55,13 @@ namespace XFrame {
 
 
 
-        Dictionary<string, BundleV2> bundles;
+        Dictionary<string,BundleV2> bundles;
         List<BundleV2> unLoadBundles;
 
         public int FrameUnLoadMax = 1;
 
         private BundleV2 GetBundle(string bundleName) {
-            if (bundles.TryGetValue(bundleName, out BundleV2 bundle)) {
+            if (bundles.TryGetValue(bundleName,out BundleV2 bundle)) {
                 if (bundle.ResStatus != ResStatusV2.Loaded) {
                     bundle.LoadBundle();
                 }
@@ -84,7 +84,7 @@ namespace XFrame {
             return bundle;
         }
 
-        private BundleV2 GetBundleAsync(string bundleName, ResHandler loadComp) {
+        private BundleV2 GetBundleAsync(string bundleName,ResHandler loadComp) {
             return null;
             //存在AB
             //直接增加引用计数返回

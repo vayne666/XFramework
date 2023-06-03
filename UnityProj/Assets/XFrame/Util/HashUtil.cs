@@ -12,7 +12,7 @@ namespace XFrame {
         }
 
         public static string Md5(string data) {
-            return Md5(Encoding.UTF8.GetBytes(data));
+            return Md5(GetUtf8Data(data));
         }
 
         public static string Md5(byte[] data) {
@@ -27,7 +27,7 @@ namespace XFrame {
         }
 
         public static string Sha1(string data) {
-            return Sha1(Encoding.UTF8.GetBytes(data));
+            return Sha1(GetUtf8Data(data));
         }
 
         public static string Sha1(byte[] data) {
@@ -49,19 +49,30 @@ namespace XFrame {
             return string.Empty;
         }
 
+        public static string SpookyHashFile(string filePath) {
+            if (!File.Exists(filePath)) return string.Empty;
+            var data = File.ReadAllBytes(filePath);
+            return SpookyHash(data);
+        }
+
         public static string SpookyHash(string data) {
-            return SpookyHash(Encoding.UTF8.GetBytes(data));
+            return SpookyHash(GetUtf8Data(data));
         }
 
         public static string SpookyHash(byte[] data) {
-            Hash128 hash128 = new Hash128();
-            HashUtilities.ComputeHash128(data, ref hash128);
+            Hash128 hash128 = new();
+            HashUtilities.ComputeHash128(data,ref hash128);
             return hash128.ToString();
+        }
+
+
+        private static byte[] GetUtf8Data(string data) {
+            return Encoding.UTF8.GetBytes(data);
         }
 
         private static string ToString(byte[] hashBytes) {
             string result = BitConverter.ToString(hashBytes);
-            result = result.Replace("-", "");
+            result = result.Replace("-","");
             return result.ToLower();
         }
     }
