@@ -28,7 +28,9 @@ namespace XEditor {
 
         public const string SdkConfigPath = "SDK/sdkConfig.json";
 
+        public const string BundleInfoName = "bundleInfo{0}.txt";
 
+        public const string BundleExt = ".bundle";
 
         public static string SdkDirectory {
             get {

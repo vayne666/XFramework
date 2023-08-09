@@ -13,7 +13,7 @@ namespace XFrame {
     public class SceneManager : MonoBehaviour {
 
         public void LoadScene(string name, LoadSceneMode loadSceneMode) {
-            if (GameConfig.Instance.isEditorAsset) {
+            if (GameConfig.Ins.isEditorAsset) {
 
             }
         }

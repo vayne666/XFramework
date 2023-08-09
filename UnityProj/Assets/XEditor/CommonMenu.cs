@@ -64,74 +64,63 @@ namespace XEditor {
         #endregion
 
 
+        [MenuItem(MenuRoot + "复制热更DLL")]
+        private static void CopyHotfixDll() {
+            var tag = EditorUserBuildSettings.activeBuildTarget.ToString();
+            string path = EditorUtil.ProjPath + "HybridCLRData\\HotUpdateDlls\\" + tag + "\\XHotfix.dll";
+            string targetPath = AppConst.ResRootPath + AppConst.DllPath;
+            XFrame.FileUtil.Copy(path,targetPath);
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+            XLog.Info($"CopyHotfixDll: sourceFilePath:{path} targetFilePath:{targetPath}");
+        }
 
 
 
         [MenuItem(MenuRoot + "Com Test")]
         private static void Test() {
-            string path = "D:\\Resource\\Art\\test.rar";
-            var data = File.ReadAllBytes(path);
-            Stopwatch stopwatch = new Stopwatch();
-            stopwatch.Restart();
-            HashUtil.Md5(data);
-            UnityEngine.Debug.Log($"md5:{stopwatch.ElapsedMilliseconds.ToString()}");
-            stopwatch.Restart();
-            HashUtil.SpookyHash(data);
-            UnityEngine.Debug.Log($"128:{stopwatch.ElapsedMilliseconds.ToString()}");
-
+            string path = "Assets/StreamingAssets/46fd69b616ccd96df64ea1da9cf30fc9";
+            var bundle = AssetBundle.LoadFromFile(path);
+            UnityEngine.Debug.Log($"LoadFromFile：{bundle == null}");
+            var obj = bundle.LoadAsset("LoginWindow");
+            UnityEngine.Debug.Log($"LoginWindow：{obj == null}");
+            obj = bundle.LoadAsset("LoginWindow.prefab");
+            UnityEngine.Debug.Log($"LoginWindow.prefab：{obj == null}");
+            obj = bundle.LoadAsset("Assets/Res/UI/Login/LoginWindow.prefab");
+            UnityEngine.Debug.Log($"Assets/Res/UI/Login/LoginWindow.prefab：{obj == null}");
+            bundle.Unload(true);
         }
 
         [MenuItem(MenuRoot + "Com Test1")]
         private static void Test1() {
-            string path = "D:\\Resource\\Unity插件\\demo\\uRPG - Singleplayer RPG.unitypackage";
-            var data = File.ReadAllBytes(path);
-            Stopwatch stopwatch = new Stopwatch();
-            stopwatch.Restart();
-            HashUtil.SpookyHash(data);
-            UnityEngine.Debug.Log($"128:{stopwatch.ElapsedMilliseconds.ToString()}");
-            stopwatch.Restart();
-            HashUtil.Md5(data);
-            UnityEngine.Debug.Log($"md5:{stopwatch.ElapsedMilliseconds.ToString()}");
-
+            GameConfig.Ins.buildTime = "11111111111111";
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
         }
 
-        [MenuItem(MenuRoot + "Build Test")]
-        private static void BuildTest() {
-            var builds = BuildBundle.CreateAssetBundleBuild(BundleConfig.Instance.items);
-            string str = string.Empty;
-            foreach (var build in builds) {
-                str = string.Empty;
-                str += build.assetBundleName + "___";
-                foreach (var name in build.assetNames) {
-                    str += name + "|";
-                }
-                UnityEngine.Debug.Log(str);
-            }
 
-        }
+        //[MenuItem(MenuRoot + "Version Test")]
+        //private static void VersionTest() {
+        //    string path = "C:\\Users\\Vayne\\Desktop\\a.txt";
+        //    ushort version = 6;
+        //    byte[] bytes = BitConverter.GetBytes(version);
+        //    byte[] content;
+        //    bool isOvl = true;
+        //    using FileStream fs = new(path,FileMode.OpenOrCreate);
+        //    using BinaryReader reader = new(fs);
+        //    using BinaryWriter writer = new BinaryWriter(fs);
+        //    content = reader.ReadBytes((int)fs.Length);
+        //    fs.Position = 0;
+        //    writer.Write(bytes);
+        //    var start = isOvl ? 2 : 0;
+        //    var count = isOvl ? content.Length - 2 : content.Length;
+        //    writer.Write(content,start,count);
+        //}
 
-        [MenuItem(MenuRoot + "Version Test")]
-        private static void VersionTest() {
-            string path = "C:\\Users\\Vayne\\Desktop\\a.txt";
-            ushort version = 6;
-            byte[] bytes = BitConverter.GetBytes(version);
-            byte[] content;
-            bool isOvl = true;
-            using FileStream fs = new(path,FileMode.OpenOrCreate);
-            using BinaryReader reader = new(fs);
-            using BinaryWriter writer = new BinaryWriter(fs);
-            content = reader.ReadBytes((int)fs.Length);
-            fs.Position = 0;
-            writer.Write(bytes);
-            var start = isOvl ? 2 : 0;
-            var count = isOvl ? content.Length - 2 : content.Length;
-            writer.Write(content,start,count);
-        }
-
-        [MenuItem(MenuRoot + "Version Test1")]
-        private static void VersionTest1() {
-            BuildTools.GetFileDicByDir(@"D:\\SelfProj\\XFramework\\UnityProj\\Bundle\\projTestAnd","*.bundle");
-        }
+        //[MenuItem(MenuRoot + "Version Test1")]
+        //private static void VersionTest1() {
+        //    BuildTools.GetFileDicByDir(@"D:\\SelfProj\\XFramework\\UnityProj\\Bundle\\projTestAnd","*.bundle");
+        //}
 
 
 

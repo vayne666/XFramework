@@ -66,5 +66,18 @@ namespace XEditor {
             buildAppParam.versiondata = versionData;
             BuildApp.Build(buildAppParam);
         }
+
+        [Button("复制文件到首包",ButtonSizes.Large)]
+        public void CopyAppSource() {
+            if (isAllAssets) {
+                if (EditorUtility.DisplayDialog("提示","是否复制全部文件进首包","确认")) {
+                    //BuildTools.CopyAllFile2Streaming(assetChannel);
+                }
+            } else {
+
+            }
+        }
+
+
     }
 }

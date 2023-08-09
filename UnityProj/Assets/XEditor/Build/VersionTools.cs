@@ -8,15 +8,6 @@ using XFrame;
 
 namespace XEditor {
     public class VersionTools {
-        public static VersionCode GetVersionCode(string channel) {
-            string path = EditorUtil.ProjPath + EditorConst.UpdatepPath + channel + "/" + AppConst.VersionName;
-            var text = FileUtil.ReadAllText(path);
-            if (string.IsNullOrEmpty(text)) {
-                return default;
-            } else {
-                int num = int.Parse(text);
-                return new VersionCode(num);
-            }
-        }
+        
     }
 }

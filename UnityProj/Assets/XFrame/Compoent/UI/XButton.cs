@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -5,21 +6,12 @@ using UnityEngine.UI;
 
 namespace XFrame {
     public class XButton : Button {
-        //private static string defAudio = string.Empty;
-        //public static Action<string> OnPlayAudio;
-
+        public static Action<string> OnPlayAudio;
         public bool isScale = true;
-        public Vector3 targetScale = new(0.8f, 0.8f, 0.8f);
+        public Vector3 targetScale = new(0.8f,0.8f,0.8f);
         public float clickInterval = 0.2f;
         private float lastClickTime = 0;
         public string audioName;
-
-
-        //public static void SetDefaultAudio(string audioName) {
-        //    defAudio = audioName;
-        //}
-
-
         public override void OnPointerDown(PointerEventData eventData) {
             base.OnPointerDown(eventData);
             if (isScale) {
@@ -53,9 +45,7 @@ namespace XFrame {
 
         private void OnClick(PointerEventData eventData) {
             base.OnPointerClick(eventData);
-            if (string.IsNullOrEmpty(audioName)) {
-                Debug.Log("");  
-            }
+            OnPlayAudio?.Invoke(audioName);
         }
     }
 }

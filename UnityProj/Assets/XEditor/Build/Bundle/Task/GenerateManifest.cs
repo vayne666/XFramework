@@ -10,6 +10,7 @@ using XFrame;
 using LogLevel = UnityEditor.Build.Pipeline.Interfaces.LogLevel;
 using static UnityEditor.Progress;
 using System.IO;
+using System.Drawing.Drawing2D;
 
 namespace XEditor {
     internal class GenerateManifest : IBuildTask {
@@ -20,19 +21,25 @@ namespace XEditor {
         [InjectContext(ContextUsage.In)] BuildBundleParam m_BuildBundleParam;
         [InjectContext(ContextUsage.In)] IAssetInfos m_AssetInfos;
         public ReturnCode Run() {
+            var patchPath = m_BuildBundleParam.GetBundleInfoPath(m_BuildBundleParam.version);
+            PatchData patchData = JsonUtil.ToObject<PatchData>(File.ReadAllText(patchPath));
+
             List<BundleInfo> bundleInfos = new List<BundleInfo>();
+            Dictionary<string,string> rawFiles = new Dictionary<string,string>();
             ByteBuff buff = new ByteBuff(new System.IO.MemoryStream());
             var len = m_BuildBundleParam.bundleLayout.prefixPath.Length;
             foreach (var item in m_BuildResults.BundleInfos) {
                 if (m_BuildBundleParam.bundleLayout.addressBuilds.TryGetValue(item.Key,out var build)) {
                     BundleInfo info = new() {
-                        bundleName = GetBundleName(item.Key),
+                        //bundleName = GetBundleName(item.Key),
+                        bundleName = patchData.GetFileInfoByName(item.Key).hash,
                     };
                     if (item.Value.Dependencies != null) {
 
                         info.bundleDependencies = new string[item.Value.Dependencies.Length];
                         for (int i = 0; i < item.Value.Dependencies.Length; i++) {
-                            info.bundleDependencies[i] = GetBundleName(item.Value.Dependencies[i]);
+                            //info.bundleDependencies[i] = GetBundleName(item.Value.Dependencies[i]);
+                            info.bundleDependencies[i] = patchData.GetFileInfoByName(item.Value.Dependencies[i]).hash;
                         }
                     }
                     if (build.assetNames != null) {
@@ -62,6 +69,8 @@ namespace XEditor {
             m_AssetInfos.assets.TryGetValue(name,out var asset);
             return asset?.hash;
         }
+
+        //private void Init()
     }
 
     internal class BundleInfo {
@@ -79,6 +88,11 @@ namespace XEditor {
             assetNames = byteBuff.ReadStringArray();
             bundleDependencies = byteBuff.ReadStringArray();
         }
+
+    }
+
+    internal class Test {
+        List<BundleInfo> bundleinfo;
 
     }
 

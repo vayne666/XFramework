@@ -130,14 +130,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 7876200137983615724, guid: bedc66bccc9cda048ac19c4cdcbd043f, type: 3}
-      propertyPath: m_BlockingMask.m_Bits
-      value: 32
-      objectReference: {fileID: 0}
-    - target: {fileID: 7876200137983615730, guid: bedc66bccc9cda048ac19c4cdcbd043f, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7876200138744887346, guid: bedc66bccc9cda048ac19c4cdcbd043f, type: 3}
       propertyPath: m_Name
       value: UIRoot
@@ -188,35 +180,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bedc66bccc9cda048ac19c4cdcbd043f, type: 3}
---- !u!20 &407266123 stripped
-Camera:
-  m_CorrespondingSourceObject: {fileID: 7876200138572503441, guid: bedc66bccc9cda048ac19c4cdcbd043f, type: 3}
-  m_PrefabInstance: {fileID: 245949690}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &451548212 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7876200138744887346, guid: bedc66bccc9cda048ac19c4cdcbd043f, type: 3}
-  m_PrefabInstance: {fileID: 245949690}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &451548214
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 451548212}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ff526ad0b11d4c4690964a5a6b713c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  uiCamera: {fileID: 407266123}
-  rootCanvas: {fileID: 896465879}
---- !u!223 &896465879 stripped
-Canvas:
-  m_CorrespondingSourceObject: {fileID: 7876200137983615730, guid: bedc66bccc9cda048ac19c4cdcbd043f, type: 3}
-  m_PrefabInstance: {fileID: 245949690}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &963194225
 GameObject:
   m_ObjectHideFlags: 0
@@ -345,3 +308,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f024c30f7524ebd8b629f1af83fc706, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  LogPanel: {fileID: 132536, guid: 67117722a812a2e46ab8cb8eafbf5f5e, type: 3}

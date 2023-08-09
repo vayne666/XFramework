@@ -18,10 +18,12 @@ MonoBehaviour:
     appName: XSTUPID_RELEASE
     appDisplayName: "\u6D4B\u8BD5APK"
     appIdentifier: com.xstupid.testand
-    splashPath: 
-    iconPath: 
+    splashPath: Assets/App/Splash/splash.png
+    iconPath: Assets/App/Icon/icon.png
     sdkPath: 
-    buildTarget: 13
+    cdnUrl: http://192.168.2.1:8000/test/
+    webUrl: 
+    logUrl: 
   - channelName: win
     appName: XSTUPID_RELEASE
     appDisplayName: "\u6D4B\u8BD5EXE"
@@ -29,7 +31,9 @@ MonoBehaviour:
     splashPath: 
     iconPath: 
     sdkPath: 
-    buildTarget: 19
+    cdnUrl: 
+    webUrl: 
+    logUrl: 
   - channelName: ios
     appName: XSTUPID_RELEASE
     appDisplayName: "\u6D4B\u8BD5IPA"
@@ -37,4 +41,6 @@ MonoBehaviour:
     splashPath: 
     iconPath: 
     sdkPath: 
-    buildTarget: 9
+    cdnUrl: 
+    webUrl: 
+    logUrl: 

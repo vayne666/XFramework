@@ -8,27 +8,29 @@ using XFrame;
 
 namespace XEditor {
     class GameEditorWindow : OdinMenuEditorWindow {
-        [MenuItem(EditorConst.EdortMenuRoot + "GameWindow %#W", false, 0)]
+        [MenuItem(EditorConst.EdortMenuRoot + "GameWindow %#W",false,0)]
         private static void OpenWindow() {
             var window = GetWindow<GameEditorWindow>();
-            window.position = GUIHelper.GetEditorWindowRect().AlignCenter(800, 600);
+            window.position = GUIHelper.GetEditorWindowRect().AlignCenter(800,600);
         }
 
         protected override OdinMenuTree BuildMenuTree() {
             OdinMenuTree tree = new OdinMenuTree(supportsMultiSelect: true) {
-               // { "GameWindow", this }, // Draws the 
+                // { "GameWindow", this }, // Draws the 
             };
-            tree.Add("编辑器配置", GameEditorConfig.Instance);
-            tree.Add("运行时配置", GameConfig.Instance);
+            tree.Add("编辑器配置",GameEditorConfig.Instance);
             //tree.AddAssetAtPath("E AB预览", EditorDefin.BundleConfigPath);
             //tree.AddAssetAtPath("B 游戏编辑器设置", EditorDefin.GameEditorSettingPath);
             //tree.Add("B 游戏编辑器设置", GameEditorSetting.Instance);
-            tree.Add("打包规则设置", BundleConfig.Instance);
+            tree.Add("打包规则设置",BundleConfig.Instance);
             //tree.Add("D AssetBundle", BundleBuildSetting.Instance);
             //tree.Add("E 游戏发布设置", PlatformBuildSetting.Instance);
-            tree.Add("资源导入设置", AssetImportSettings.Instance);
-            tree.Add("打包Bundle", ScriptableObject.CreateInstance<BuildBundleWindow>());
-            tree.Add("打包App", ScriptableObject.CreateInstance<BuildAppWindow>());
+            tree.Add("资源导入设置",AssetImportSettings.Instance);
+            tree.Add("打包Bundle",ScriptableObject.CreateInstance<BuildBundleWindow>());
+            tree.Add("打包App",ScriptableObject.CreateInstance<BuildAppWindow>());
+            tree.Add("生成首包文件",new AppSourceWindow());
+            tree.Add("运行时配置/基础配置",GameConfig.Ins);
+            tree.Add("运行时配置/渠道配置",ChannelConfig.Ins);
             //tree.SortMenuItemsByName();
             return tree;
         }

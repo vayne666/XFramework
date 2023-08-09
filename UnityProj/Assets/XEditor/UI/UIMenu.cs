@@ -16,7 +16,7 @@ namespace XEditor {
 
         [MenuItem(MenuRoot + "Text", priority = 11)]
         public static void CreateText() {
-            var component = CreateNode<XText>("text");
+            var component = CreateNode<XTextMesh>("text");
             SetTextDefaultValue(component);
         }
 
@@ -47,7 +47,7 @@ namespace XEditor {
             var btn = component.gameObject.AddComponent<XButton>();
             btn.transition = Selectable.Transition.None;
             SetSizeDelta(component, 160, 30);
-            var txt = CreateNode<XText>("text", component.gameObject);
+            var txt = CreateNode<XTextMesh>("text", component.gameObject);
             var rect = txt.GetComponent<RectTransform>();
             rect.anchorMin = Vector2.zero;
             rect.anchorMax = Vector2.one;
@@ -58,6 +58,14 @@ namespace XEditor {
 
         [MenuItem(MenuRoot + "Slider", priority = 16)]
         public static void CreateSlider() { }
+
+
+        [MenuItem(MenuRoot + "InputField",priority = 17)]
+        public static void CreateInputField() {
+            //Undo.IncrementCurrentGroup();
+            //var c
+        }
+
 
 
         public static T CreateNode<T>(string name, GameObject parent = null) where T : Component {
@@ -80,7 +88,7 @@ namespace XEditor {
             }
         }
 
-        private static void SetTextDefaultValue(XText text) {
+        private static void SetTextDefaultValue(XTextMesh text) {
             if (text != null) {
                 text.alignment = TextAlignmentOptions.Center;
                 text.fontSize = 22;

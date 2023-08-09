@@ -7,6 +7,8 @@ using UnityEditor.Build.Pipeline;
 using UnityEditor.Build.Pipeline.Injector;
 using UnityEditor.Build.Pipeline.Interfaces;
 using XFrame;
+using System.Globalization;
+using System.Drawing.Drawing2D;
 
 namespace XEditor {
     internal class GenerateAssetInfo : IBuildTask {
@@ -22,7 +24,7 @@ namespace XEditor {
         public ReturnCode Run() {
             var root = m_BuildBundleParam.path;
             var files = FileUtil.GetFiles(root,"*.*",System.IO.SearchOption.AllDirectories);
-
+            List<PathchFileInfo> fileinfos = new List<PathchFileInfo>();
             StringBuilder builder = new StringBuilder();
             var max = files.Length - 1;
             for (int i = 0; i < files.Length; i++) {
@@ -30,21 +32,23 @@ namespace XEditor {
                 var name = Path.GetFileName(fullPath);
                 if (blacklist.Contains(name)) continue;
                 name = Path.GetRelativePath(root,fullPath).Replace(@"\","/"); ;
-                AssetInfo info = new AssetInfo();
-                info.path = name;
-                info.hash = HashUtil.Md5ByFile(fullPath);
-                info.size = FileUtil.GetFileSize(fullPath);
-
-                if (i != max) {
-                    builder.AppendLine($"{name}={info.hash}");
-                } else {
-                    builder.Append($"{name}={info.hash}");
-                }
-                m_AssetInfos.assets.Add(name,info);
+                //AssetInfo info = new AssetInfo();
+                //info.path = name;
+                //info.hash = HashUtil.Md5ByFile(fullPath);
+                //info.size = FileUtil.GetFileSize(fullPath);
+                fileinfos.Add(new PathchFileInfo(name,HashUtil.Md5ByFile(fullPath),FileUtil.GetFileSize(fullPath)));
+                //if (i != max) {
+                //    builder.AppendLine($"{name}={info.hash}");
+                //} else {
+                //    builder.Append($"{name}={info.hash}");
+                //}
+                //m_AssetInfos.assets.Add(name,info);
             }
+            PatchData pathData = new PatchData(fileinfos);
+            var json = JsonUtil.ToJson(pathData);
 
             var savePath = m_BuildBundleParam.GetBundleInfoPath(m_BuildBundleParam.version);
-            FileUtil.Save(savePath,builder.ToString());
+            FileUtil.Save(savePath,json);
 
             return ReturnCode.Success;
         }

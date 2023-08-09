@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using UnityEngine;
+﻿using UnityEngine;
 namespace XFrame {
     public class SystemUtil {
         public static NetworkReachability GetCurrentNetwork() {
@@ -20,5 +15,13 @@ namespace XFrame {
         public static void GC() {
             System.GC.Collect();
         }
+
+        public static bool IsEditor() {
+#if UNITY_EDITOR
+            return true;
+#endif
+            return false;
+        }
+
     }
 }

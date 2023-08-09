@@ -1,119 +1,99 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Reflection;
 using UnityEngine;
 using UnityEngine.UI;
 using XFrame;
 
 namespace XHotfix {
-    public class PanelManager {
-
+    public class PanelManager : Singleton<PanelManager> {
         public const int LayerSpace = 1000;
         public const int PanelSpace = 50;
         readonly Dictionary<Type,Panel> panels = new();
-        readonly Stack<Panel> panelStack = new();
         readonly Dictionary<Type,PanelConfigAttribute> panelConfigs = new();
+        readonly List<Panel> returnPanels = new();
         IResLoader resLoader;
         public Action OnExit;
-
-
-        public Transform UIRoot { get { return uiRoot; } }
         private Transform uiRoot;
 
-
+        public PanelManager() {
+            uiRoot = UIRoot.RootCanvas.transform;
+            resLoader = XEngine.ResLoader;
+        }
 
         public T Open<T>(Action onComplete = null,object param = null) where T : Panel {
             return (T)Open(typeof(T),onComplete,param);
         }
 
-
-        private Panel Open(Type type,Action onComplete = null,object param = null) {
-            if (panels.TryGetValue(type,out Panel panel)) {
-                return panel;
-            } else {
-                panel = GetPanelIns(type);
-                panel.OnOpenComplete += onComplete;
+        public void Hide<T>() {
+            var t = typeof(T);
+            if (panels.TryGetValue(t,out var panel)) {
+                if (panel.state == PanelState.Open) {
+                    panel.OnHide();
+                }
             }
-            return panel;
         }
-
 
         public void Destroy<T>() where T : Panel {
-        }
-
-        private void Destroy(Type type) {
-
+            var t = typeof(T);
+            Destroy(t);
         }
 
         public void Back() {
-            if (panelStack.Count > 0) {
-                var panel = panelStack.Pop();
-                Destroy(panel.GetType());
-
+            if (returnPanels.Count > 0) {
+                var panel = returnPanels[0];
+                if (panel.state >= PanelState.Loaded) {
+                    //returnPanels.RemoveAt(0);
+                    Destroy(panel.GetType());
+                }
             } else {
                 Exit();
             }
 
         }
-        private void Exit() {
-            if (OnExit != null) {
-                OnExit.Invoke();
-            } else {
-                XLog.Warn("Panel Exit");
-                Application.Quit();
+        private void Destroy(Type type) {
+            if (panels.TryGetValue(type,out var panel)) {
+                if (panel.state >= PanelState.Loaded) {
+                    panel.OnDestroy();
+                    var cfg = panelConfigs[type];
+                    if (cfg.isUsePool) {
+                        UobjectPool.Ins.Return(panel.gameObject);
+                    } else {
+                        GameObject.Destroy(panel.gameObject);
+                        resLoader.UnLoad(cfg.assetPath);
+                    }
+                    panels.Remove(type);
+                    returnPanels.Remove(panel);
+                }
             }
         }
 
 
-        private Panel GetPanelIns(Type type) {
-            Panel panel = null;
-            if (!panelConfigs.TryGetValue(type,out var panelConfig)) {
-                //panelConfig = type.GetAttribute<PanelConfigAttribute>();
-                panelConfigs[type] = panelConfig;
+        private Panel Open(Type type,Action onComplete = null,object param = null) {
+            if (panels.TryGetValue(type,out Panel panel)) {
+                if (panel.state >= PanelState.Loaded) {
+                    panel.OnOpen(param);
+                } else {
+                    panel.OnOpenComplete += onComplete;
+                }
+                return panel;
+            } else {
+                panel = CreatePanel(type);
+                panel.openParam = param;
+                panel.OnOpenComplete += onComplete;
             }
-            panel = (Panel)Activator.CreateInstance(type);
-            Debug.Assert(panel != null,$"Create Panel Faild Type:{type.FullName}");
-            panel.layer = (int)panelConfig.layer;
-            panel.order = GetPanelOrder(panel.layer);
-            CreateGameObject(panel,panelConfig,OnAssetLoad);
-            panels.Add(type,panel);
-            if (panelConfig.isBack) panelStack.Push(panel);
             return panel;
         }
-
-
-        private void OnAssetLoad(Panel panel,GameObject go) {
-            go.transform.parent = uiRoot;
-            go.transform.localPosition = Vector3.zero;
-            go.transform.localScale = Vector3.one;
-            panel.gameObject = go;
-            panel.transform = go.transform;
-            go.name = panel.GetType().Name;
-            CheckCanvas(go,panel.order);
-        }
-
-        private void CreateGameObject(Panel panel,PanelConfigAttribute config,Action<Panel,GameObject> onLoadComplete) {
-            if (config.isUsePool) {
-                UobjectPool.Ins.GetAsync(config.assetPath,(t) => {
-                    onLoadComplete?.Invoke(panel,t);
-                });
-            } else {
-                resLoader.LoadAssetAsync<GameObject>(config.assetPath,(t) => {
-                    if (t != null) {
-                        var go = GameObject.Instantiate(t);
-                        onLoadComplete?.Invoke(panel,go);
-                    }
-                });
-            }
-        }
-
 
         private Panel CreatePanel(Type type) {
             Panel panel = null;
             PanelConfigAttribute config = null;
             var name = type.FullName;
             if (!panelConfigs.TryGetValue(type,out config)) {
-                //config = type.GetAttribute<PanelConfigAttribute>();
-                panelConfigs[type] = config;
+                config = type.GetCustomAttribute<PanelConfigAttribute>();
+                if (config != null) {
+                    panelConfigs[type] = config;
+                }
             }
             panel = (Panel)Activator.CreateInstance(type);
             if (panel == null) {
@@ -124,60 +104,47 @@ namespace XHotfix {
             if (panel == null || config == null) {
                 throw new Exception("open UI faild");
             }
-
-            //UIConfig uiConfig = new UIConfig();
-            //uiConfig.assetPath = config.AssetPath;
-            //uiConfig.layer = config.UILayer;
-            //uiConfig.name = type.FullName;
-            //win.UIConfig = uiConfig;
+            var order = GetPanelOrder((int)config.layer);
+            panel.order = order;
+            panel.state = PanelState.Loading;
             if (config.isUsePool) {
                 UobjectPool.Ins.GetAsync(config.assetPath,(go) => CreatePanel(panel,go));
             } else {
-                //   resLoader.LoadAssetAsync()
+                resLoader.LoadAsync<GameObject>(config.assetPath,(t) => {
+                    CreatePanel(panel,GameObject.Instantiate(t));
+                });
             }
-            //GameObject go = CreateGameObj(config.assetPath);
-            //panel.gameObject = go;
-            //panel.transform = go.transform;
-            //panel.transform.SetParent(LevelRootTransform);
-            //go.transform.localPosition = Vector3.zero;
-            //go.transform.localScale = Vector3.one;
-            //go.name = type.Name;
-
-            //((RectTransform)go.transform).offsetMin = Vector2.zero;
-            //((RectTransform)go.transform).offsetMax = Vector2.zero;
-
-            //
-
-            //SetDepth(panel,GetDepthByLayer(config.UILayer));
-            //AddToDepthList(name,config);
-            //name2Win.Add(name,panel);
-            int depth = (int)config.layer * 1000 + 2 * 5;
+            panels[type] = panel;
+            if (config.isBack) {
+                returnPanels.Add(panel);
+            }
             return panel;
         }
         private void CreatePanel(Panel panel,GameObject go) {
-            //panel.gameObject = go;
-            //panel.transform = go.transform;
-            //panel.transform.localPosition = Vector3.zero;
-            //go.transform.localScale = Vector3.one;
-            //go.name = panel.GetType().Name;
-            //CheckCanvas(go);
+            go.transform.SetParent(uiRoot,false);
+            //go.transform.parent = uiRoot;
+            panel.gameObject = go;
+            panel.transform = go.transform;
+            panel.transform.localPosition = Vector3.zero;
+            go.transform.localScale = Vector3.one;
+            var rectTrs = go.GetComponent<RectTransform>();
+            rectTrs.anchorMin = Vector2.zero;
+            rectTrs.anchorMax = Vector2.one;
+            rectTrs.offsetMin = Vector2.zero;
+            rectTrs.offsetMax = Vector2.zero;
+            go.name = panel.GetType().Name;
+            CheckCanvas(go,panel.order);
+            panel.OnInit();
+            panel.OnOpen(panel.openParam);
         }
 
 
-        private void CheckCanvas(GameObject go) {
-            //go.GetOrAddComponent<GraphicRaycaster>();
-            //var canvas = go.GetOrAddComponent<Canvas>();
-            ////canvas.renderMode = RenderMode.ScreenSpaceCamera;
-            //canvas.overrideSorting = true;
-        }
         private void CheckCanvas(GameObject go,int order) {
             go.GetOrAddComponent<GraphicRaycaster>();
             var canvas = go.GetOrAddComponent<Canvas>();
             canvas.overrideSorting = true;
             canvas.sortingOrder = order;
         }
-
-
         private int GetPanelOrder(int layer) {
             int order = layer * LayerSpace;
             foreach (var item in panels) {
@@ -187,6 +154,15 @@ namespace XHotfix {
             }
             return order;
 
+        }
+
+        private void Exit() {
+            if (OnExit != null) {
+                OnExit.Invoke();
+            } else {
+                XLog.Warn("Panel Exit");
+                Application.Quit();
+            }
         }
     }
 }

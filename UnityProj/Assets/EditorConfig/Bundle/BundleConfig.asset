@@ -33,7 +33,7 @@ MonoBehaviour:
     isRaw: 0
     isAddress: 1
     searchType: .prefab
-  - path: Assets/Res/Dll
+  - path: Assets/Res/Code
     packType: 0
     isRaw: 0
     isAddress: 1
@@ -43,8 +43,23 @@ MonoBehaviour:
     isRaw: 0
     isAddress: 1
     searchType: .mp3,.wav
-  - path: Assets/Res/Raw
+  - path: Assets/Res/Init
     packType: 0
-    isRaw: 1
+    isRaw: 0
     isAddress: 1
-    searchType: .bin
+    searchType: .prefab
+  - path: Assets/Res/Font
+    packType: 0
+    isRaw: 0
+    isAddress: 1
+    searchType: .asset
+  - path: Assets/Res/UI
+    packType: 0
+    isRaw: 0
+    isAddress: 1
+    searchType: .prefab
+  - path: Assets/Res/Lang
+    packType: 0
+    isRaw: 0
+    isAddress: 1
+    searchType: .txt

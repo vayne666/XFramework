@@ -1,0 +1,8 @@
+Init_Init Initializing
+Common_Tips Tips
+Common_Confirm Confirm
+Common_Cancel Cancel
+Common_Exit Exit
+Version_Init Checking For Updates
+Version_Force Detected a new version of the app, go to the app store to download it
+Version_Update We have detected a new version of the app and need to download {0} M. Do you want to continue?

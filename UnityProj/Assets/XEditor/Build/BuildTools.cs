@@ -5,6 +5,9 @@ using UnityEditor;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Text;
+using Unity.VisualScripting.YamlDotNet.Core;
+using static UnityEditor.Progress;
+using System.Linq;
 
 namespace XEditor {
     public class BuildTools {
@@ -42,7 +45,11 @@ namespace XEditor {
             return Path.Combine(EditorUtil.ProjPath,EditorConst.BundlePath,channel);
         }
 
+        public static byte[] GetManifestData(string channel) {
+            var path = Path.Combine(GetUpdatePath(channel),AppConst.Manifest);
+            return File.ReadAllBytes(path);
 
+        }
 
 
         public static string GetBuildPath(string channel) {
@@ -68,41 +75,6 @@ namespace XEditor {
 
             return appName;
         }
-        [MenuItem("BuildTools/Test")]
-        public static void Test() {
-            BuildApp.SetAppIcon("",BuildTarget.StandaloneWindows);
-            //BuildApp.SetSplash("Assets/App/Splash/Splash.png");
-
-            AssetDatabase.Refresh();
-        }
-
-
-        /// <summary>
-        /// 向文件写入两个字节版本号
-        /// </summary>
-        /// <param name="filePath"></param>
-        /// <param name="version"></param>
-        /// <param name="isOverwrite"></param>
-        /// <returns></returns>
-        public static bool WriteVersion(string filePath,ushort version,bool isOverwrite) {
-            if (File.Exists(filePath)) {
-                var bytes = BitConverter.GetBytes(version);
-                using FileStream fs = new(filePath,FileMode.Open);
-                using BinaryReader reader = new(fs);
-                using BinaryWriter writer = new(fs);
-                var content = reader.ReadBytes((int)fs.Length);
-                fs.Position = 0;
-                writer.Write(bytes);
-                var start = isOverwrite ? 2 : 0;
-                var count = isOverwrite ? content.Length - 2 : content.Length;
-                writer.Write(content,start,count);
-                return true;
-            }
-            return false;
-        }
-
-
-
 
 
         public static Dictionary<string,string> GetFileDicByDir(string directory,string searchPattern) {
@@ -148,5 +120,130 @@ namespace XEditor {
             XFrame.FileUtil.Save(filePath,stringBuilder.ToString());
         }
 
+
+        public static void CopyAllFile2Streaming(string channel) {
+            XFrame.FileUtil.DeleteDirectoryAllFile(Application.streamingAssetsPath);
+            var path = GetUpdatePath(channel);
+            VersionData versionData = BuildTools.GetVersionData(channel);
+            var bundlePath = GetBundlePath(channel);
+            string infoPath = Path.Combine(path,string.Format(EditorConst.BundleInfoName,versionData.resVersion));
+            var files = GetBundleInfosName2Hash(infoPath);
+            var targetRoot = Application.streamingAssetsPath + "\\";
+            List<string> appFiles = new List<string>();
+            foreach (var file in files) {
+                var s = Path.Combine(bundlePath,file.Key);
+                var t = Path.Combine(targetRoot,file.Value);
+                Debug.Log($"CopyFile s:{s} t:{t}");
+                XFrame.FileUtil.Copy(s,t);
+                appFiles.Add(file.Value);
+            }
+            AssetDatabase.Refresh();
+            SaveAppSourceFiles(appFiles);
+
+        }
+
+        public static void CopyFile2StreamingByFiles(string sourcePath,List<string> files) {
+            var targetRoot = Application.streamingAssetsPath + "\\";
+            foreach (var item in files) {
+                XFrame.FileUtil.Copy(sourcePath + item,targetRoot + item);
+            }
+            AssetDatabase.Refresh();
+        }
+
+        private static Dictionary<string,string> GetBundleInfosHash2Name(string channel) {
+            var path = GetUpdatePath(channel);
+            VersionData versionData = BuildTools.GetVersionData(channel);
+            string infoPath = Path.Combine(path,string.Format(EditorConst.BundleInfoName,versionData.resVersion));
+            if (File.Exists(infoPath)) {
+                var lines = File.ReadLines(infoPath);
+                Dictionary<string,string> files = new Dictionary<string,string>();
+                foreach (var line in lines) {
+                    var strs = line.Split('=');
+                    files[strs[1]] = strs[0];
+                }
+                return files;
+            }
+            return null;
+        }
+
+        private static Dictionary<string,string> GetBundleInfosName2Hash(string channel) {
+            var path = GetUpdatePath(channel);
+            VersionData versionData = BuildTools.GetVersionData(channel);
+            string infoPath = Path.Combine(path,string.Format(EditorConst.BundleInfoName,versionData.resVersion));
+            if (File.Exists(infoPath)) {
+                var lines = File.ReadLines(infoPath);
+                Dictionary<string,string> files = new Dictionary<string,string>();
+                foreach (var line in lines) {
+                    var strs = line.Split('=');
+                    files[strs[0]] = strs[1];
+                }
+                return files;
+            }
+            return null;
+        }
+
+        public static void SaveAppSourceFiles(List<string> files) {
+            var path = Application.dataPath + "\\Resources\\" + AppConst.AppSource;
+            StringBuilder builder = new();
+            foreach (var item in files) {
+                builder.Append(item);
+                builder.Append("\n");
+            }
+            XFrame.FileUtil.Save(path,builder.ToString());
+            AssetDatabase.Refresh();
+        }
+
+
+        public static void GenAppSourceFileListAll(string channel) {
+            var bundleInfos = GetBundleInfosName2Hash(channel);
+            List<string> sourceFiles = new List<string>();
+            var bundlePath = GetBundlePath(channel) + "\\";
+            var targetRoot = Application.streamingAssetsPath + "\\";
+            foreach (var bundleInfo in bundleInfos) {
+                if (Path.GetExtension(bundleInfo.Key) == EditorConst.BundleExt) {
+                    XFrame.FileUtil.Copy(bundlePath + bundleInfo.Key,targetRoot + bundleInfo.Value);
+                    sourceFiles.Add(bundleInfo.Value);
+                }
+            }
+            SaveAppSourceFiles(sourceFiles);
+        }
+
+        public static void GenAppSourceFileList(string channel,string filePath) {
+            if (!File.Exists(filePath)) return;
+            XFrame.FileUtil.DeleteDirectoryAllFile(Application.streamingAssetsPath);
+            var lines = File.ReadAllLines(filePath);
+            var bundlePath = GetBundlePath(channel) + "\\";
+            var bundleInfos = GetBundleInfosHash2Name(channel);
+            ResManifest resManifest = new ResManifest();
+            resManifest.DeserializableData(GetManifestData(channel));
+            var targetRoot = Application.streamingAssetsPath + "\\";
+            List<string> sourceFiles = new List<string>();
+            foreach (var line in lines) {
+                if (string.IsNullOrEmpty(line)) continue;
+                // ab 文件，原生文件
+                var bundle = resManifest.GetBundleName(line);
+                if (!string.IsNullOrEmpty(bundle)) {
+                    //ab 文件
+                    var fileName = bundleInfos[bundle];
+                    sourceFiles.Add(bundle);
+                    Debug.Log($"copy bundle: name{fileName} bundle:{bundle}");
+                    XFrame.FileUtil.Copy(bundlePath + fileName,targetRoot + bundle);
+                    var depends = resManifest.GetDependencies(bundle);
+                    if (depends != null) {
+                        foreach (var item in depends) {
+                            fileName = bundleInfos[item];
+                            if (string.IsNullOrEmpty(fileName)) continue;
+                            Debug.Log($"copy depend: name{fileName} bundle:{bundle}");
+                            XFrame.FileUtil.Copy(bundlePath + fileName,targetRoot + item);
+                        }
+                    }
+                }
+            }
+            SaveAppSourceFiles(sourceFiles.Distinct().ToList());
+        }
+
+        private static void CopyChannelConfig() {
+
+        }
     }
 }

@@ -1,10 +1,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace XFrame {
-    public class AudioManager : Manager<AudioManager>, ILog {
+    public class AudioManager : SingletonMono<AudioManager>, ILog {
         public const string SoundVolumeKey = "SoundVolumeKey";
         public const string MusicVolumeKey = "MusicVolumeKey";
         public string Tag => nameof(AudioManager);
@@ -18,59 +19,123 @@ namespace XFrame {
             get => soundVolume;
             set {
                 soundVolume = value <= 0 ? 0 : value;
-                //foreach (var item in useAudioItems) {
-                //    item.Volume = value;
-                //}
-
-                //PlayerPrefs.SetFloat(SoundVolumeKey, value);
+                foreach (var item in useItemList) {
+                    item.Volume = value;
+                }
+                PlayerPrefs.SetFloat(SoundVolumeKey,value);
             }
         }
         public float MusicVolume {
             get => musicVolume;
             set {
                 musicVolume = value <= 0 ? 0 : value;
-                //musicAudioItem.Volume = value;
-                PlayerPrefs.SetFloat(MusicVolumeKey, value);
+                musicItem.Volume = value;
+                PlayerPrefs.SetFloat(MusicVolumeKey,value);
             }
         }
 
         #endregion
 
+        private long audioGuid = 0;
+
+        private long AudioGuid {
+            get { return audioGuid++; }
+        }
+
 
         private GameObject root;
+        public int poolMaxCount = 5;   //缓存池最大缓存个数
+        Dictionary<int,Dictionary<string,AudioClip>> layerClips = new();    //原始资源
+        Dictionary<string,AudioClip> clips = new();
+        Queue<AudioItem> unUseAudioItems = new();   //缓存池子
+        List<AudioItem> useItemList = new();    //播放中
 
-        Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
-        Queue<AudioItem> unUseAudioItems = new Queue<AudioItem>();
-        public override void Init() {
+        string musicName;
+        AudioItem musicItem;
 
+        void Awake() {
+            root = gameObject;
+            resLoader = XEngine.ResLoader;
+            soundVolume = PlayerPrefs.HasKey(SoundVolumeKey) ? PlayerPrefs.GetFloat(SoundVolumeKey) : 50;
+            musicVolume = PlayerPrefs.HasKey(MusicVolumeKey) ? PlayerPrefs.GetFloat(MusicVolumeKey) : 50;
+            musicItem = new AudioItem(gameObject.AddComponent<AudioSource>());
         }
 
-        public override void UnInit() {
+        public long PlayAudio(string name,int layer = 0) {
+            if (soundVolume == 0) return -1;
+            var item = GetAudioItem();
+            item.layer = layer;
+            item.id = AudioGuid;
+            LoadClip(name,layer,(t) => {
+                item.Play(t,soundVolume);
+            });
+            useItemList.Add(item);
+            return item.id;
         }
 
-
-
-        public void PlayAudio(string assetName, int layer = 0) {
-            if (soundVolume == 0) return;
+        public void StopAudio(int id) {
+            foreach (var item in useItemList) {
+                if (item.id == id) {
+                    item.Stop();
+                }
+            }
         }
 
-        public void PlayAudio(string assetName, GameObject go, int layer = 0) {
-
+        public void StopLayer(int layer) {
+            foreach (var item in useItemList) {
+                if (item.layer == layer) {
+                    item.Stop();
+                }
+            }
         }
 
-        public void StopAudio(string assetName) {
-
-        }
-
-        public void PlayMusic(string assetName) {
-
+        public void PlayMusic(string name) {
+            resLoader.LoadAsync<AudioClip>(name,(t) => {
+                resLoader.UnLoad(musicName);
+                if (t != null) {
+                    musicItem.Play(t,musicVolume);
+                    musicName = name;
+                }
+            });
         }
 
         public void StopMusic() {
-
+            musicItem?.Stop();
         }
 
+        public void PlayFollowAudio(string name,GameObject go,int layer = 0) {
+            if (soundVolume == 0) return;
+            if (string.IsNullOrEmpty(name) || go == null) return;
+        }
 
+        /// <summary>
+        /// 清理资源
+        /// </summary>
+        /// <param name="layer"></param>
+        public void ClearLayer(int layer) {
+            if (layerClips.TryGetValue(layer,out Dictionary<string,AudioClip> layerDic)) {
+                foreach (var item in layerDic) {
+                    resLoader.UnLoad(item.Key);
+                }
+                layerDic.Clear();
+            }
+        }
+        float curtime = 0;
+        float maxTime = 1;  //限制遍历频率
+
+        private void Update() {
+            curtime += Time.deltaTime;
+            if (curtime < maxTime) return;
+            curtime = 0;
+            if (useItemList.Count > 0) {
+                for (int i = useItemList.Count - 1; i >= 0; i--) {
+                    if (useItemList[i].IsCompleted) {
+                        RemoveAudioItem(useItemList[i]);
+                        useItemList.RemoveAt(i);
+                    }
+                }
+            }
+        }
 
         private AudioItem GetAudioItem() {
             AudioItem item = null;
@@ -81,19 +146,44 @@ namespace XFrame {
             }
             return item;
         }
+        private void RemoveAudioItem(AudioItem item) {
+            item.Reset();
+            if (unUseAudioItems.Count >= poolMaxCount) {
+                item.Clear();
+            } else {
+                unUseAudioItems.Enqueue(item);
+            }
+        }
 
-
-        private void GetAudioClipAsync(string assetName, Action<AudioClip> onComplete) {
-            if (clips.TryGetValue(assetName, out var clip)) {
+        private void LoadClip(string name,int layer,Action<AudioClip> onComplete) {
+            Dictionary<string,AudioClip> layerDic;
+            if (!layerClips.TryGetValue(layer,out layerDic)) {
+                layerDic = new();
+                layerClips[layer] = layerDic;
+            }
+            if (layerDic.TryGetValue(name,out var clip)) {
                 onComplete?.Invoke(clip);
             } else {
-                resLoader.LoadAssetAsync<AudioClip>(assetName, (t) => {
-                    clips[assetName] = t;
+                resLoader.LoadAsync<AudioClip>(name,(t) => {
+                    layerDic[name] = t;
+                    onComplete?.Invoke(t);
+                });
+            }
+        }
+
+
+        private void GetAudioClipAsync(string name,Action<AudioClip> onComplete) {
+            if (clips.TryGetValue(name,out var clip)) {
+                onComplete?.Invoke(clip);
+            } else {
+                resLoader.LoadAsync<AudioClip>(name,(t) => {
+                    clips[name] = t;
                     onComplete?.Invoke(clip);
                 });
             }
-
         }
+
+
 
 
     }
@@ -105,18 +195,21 @@ namespace XFrame {
 
 
 
-
+    public class AudioInfo {
+        public string name;
+        public int layer;
+        public AudioClip audioClip;
+    }
 
 
     public class AudioItem {
 
-
-        public string assetName;
         public AudioSource audioSource;
-
-        public bool IsCompleted;
-
+        public long id;
+        public int layer;
+        private bool isLoaded = false;
         public bool IsPlaying => audioSource.isPlaying;
+        public bool IsCompleted => isLoaded && !audioSource.isPlaying;
 
         public float Volume {
             set {
@@ -139,10 +232,10 @@ namespace XFrame {
         }
 
 
-        public void Play(string assetName, AudioClip clip, float volume) {
-            this.assetName = assetName;
+        public void Play(AudioClip clip,float volume) {
             audioSource.clip = clip;
             Volume = volume;
+            isLoaded = true;
             audioSource.Play();
         }
 
@@ -158,7 +251,7 @@ namespace XFrame {
         }
 
         public void Reset() {
-            assetName = string.Empty;
+            isLoaded = false;
             audioSource.Stop();
             audioSource.clip = null;
         }
@@ -179,8 +272,8 @@ namespace XFrame {
         Vector3 offSet;
 
         public FollowAudioItem(Transform target) {
-            this.target  = target;
-            go = new GameObject(target.gameObject.name+"_audio");
+            this.target = target;
+            go = new GameObject(target.gameObject.name + "_audio");
             transform = go.transform;
             audioSource = go.AddComponent<AudioSource>();
         }

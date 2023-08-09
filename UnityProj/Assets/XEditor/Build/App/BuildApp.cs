@@ -62,7 +62,9 @@ namespace XEditor {
 #endif
 
             //
-            XFrame.FileUtil.Save(EditorConst.ResourcePath + AppConst.BuildTime,buildAppParam.buildTime);
+            //XFrame.FileUtil.Save(EditorConst.ResourcePath + AppConst.BuildTime,buildAppParam.buildTime);
+            GameConfig.Ins.buildTime = buildAppParam.buildTime;
+            AssetDatabase.SaveAssets();
             XFrame.FileUtil.Save(EditorConst.ResourcePath + AppConst.VersionName,buildAppParam.versiondata.ToString());
 
             AssetDatabase.Refresh();
@@ -86,7 +88,9 @@ namespace XEditor {
                     texs[i] = icon;
                 }
             }
-            PlayerSettings.SetIcons(nameBuild,texs,IconKind.Any);
+            if (texs != null) {
+                PlayerSettings.SetIcons(nameBuild,texs,IconKind.Any);
+            }
         }
 
         public static void SetSplash(string path) {

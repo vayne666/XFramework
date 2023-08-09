@@ -4,12 +4,23 @@ using UnityEngine.Events;
 using XFrame;
 
 namespace XHotfix {
+
+    public enum PanelState {
+        None = 0,
+        Loading,
+        Loaded,
+        Open,
+        Hide,
+    }
+
     public class Panel {
         public Action OnOpenComplete;
         public Transform transform;
         public GameObject gameObject;
         public int order;
         public int layer;
+        public PanelState state;
+        public object openParam;
         public bool IsOpen {
             get { return isOpen; }
         }
@@ -23,17 +34,19 @@ namespace XHotfix {
         /// </summary>
         public virtual void OnInit() {
             InitComponent();
+            OnOpenComplete?.Invoke();
+            OnOpenComplete = null;
         }
 
         public virtual void InitComponent() {
         }
 
         public virtual void OnOpen(object param) {
-            if (isOpen) {
+            if (state == PanelState.Open) {
                 OnRefresh(param);
             } else {
                 SubscribeEvent();
-                isOpen = true;
+                state = PanelState.Open;
             }
         }
 
@@ -51,7 +64,7 @@ namespace XHotfix {
         /// </summary>
         public virtual void OnHide() {
             UnSubscribeEvent();
-            isOpen = false;
+            state = PanelState.Hide;
         }
 
         /// <summary>
@@ -81,18 +94,9 @@ namespace XHotfix {
 
 
 
-
-
-
-
-
-
-
-
-
         protected T FindChild<T>(string path) where T : Component {
             var trs = this.transform.Find(path);
-            return trs.GetComponent<T>();
+            return trs != null ? trs.GetComponent<T>() : null;
         }
 
         protected Transform FindChild(string path) {
@@ -100,8 +104,14 @@ namespace XHotfix {
             return trs;
         }
 
-        protected void AddBtnListener(string path,UnityAction onClick) {
-            FindChild<XButton>(path).onClick.AddListener(onClick);
+        protected void AddBtnListener(string path,UnityAction handler) {
+            var comp = FindChild<XButton>(path);
+            if (comp != null) comp.onClick.AddListener(handler);
+        }
+
+        protected void AddTogListener(string path,UnityAction<bool> handler) {
+            var comp = FindChild<XToggle>(path);
+            if (comp != null) comp.onValueChanged.AddListener(handler);
         }
 
 

@@ -1,29 +1,53 @@
+using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace XFrame {
     public class LoadingPanel : MonoBehaviour {
 
-
-
-
         private Slider sldPro;
-        private Text txtMsg;
+        private XTextMesh txtMsg;
+        private float fakerTime;
+        private float curTime;
+        private Action onLoadingComplete;
 
         private void Awake() {
-            sldPro = transform.Find("Canvas/BG/Slider").GetComponent<Slider>();
-            txtMsg = transform.Find("Canvas/BG/txtMsg").GetComponent<Text>();
+            fakerTime = GameConfig.Ins.fakerLoading;
+            sldPro = transform.Find("sldPro").GetComponent<Slider>();
+            txtMsg = transform.Find("txtMsg").GetComponent<XTextMesh>();
         }
 
-
-        public void SetMsg(string msg) {
-            txtMsg.text = msg;
+        public void SetMessage(string message) {
+            txtMsg.text = message;
         }
-        public void SetCurrenProgress(float progress) {
+        public void SetProgress(float progress) {
             sldPro.value = progress;
         }
 
-        
+        public void Show() {
+            sldPro.value = 0;
+            txtMsg.text = "";
+            gameObject.SetActive(true);
+        }
+
+        public void Hide() {
+            gameObject.SetActive(false);
+        }
+
+        public void ShowFakerLoading(Action onComplete) {
+            StartCoroutine(FakerLoading());
+            onLoadingComplete = onComplete;
+        }
+        IEnumerator FakerLoading() {
+            while (curTime < fakerTime) {
+                curTime += Time.deltaTime;
+                SetProgress(curTime / fakerTime);
+                yield return null;
+            }
+            onLoadingComplete?.Invoke();
+            XLog.Info("onLoadingComplete");
+        }
 
     }
 }

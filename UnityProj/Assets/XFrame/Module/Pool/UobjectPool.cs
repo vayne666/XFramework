@@ -8,9 +8,7 @@ namespace XFrame {
         public string Tag => nameof(UobjectPool);
 
 
-        public override void Init() {
-
-        }
+     
         public GameObject Get(string assetName) {
             return null;
         }
@@ -38,9 +36,7 @@ namespace XFrame {
 
         }
 
-        public override void UnInit() {
-            throw new NotImplementedException();
-        }
+      
 
         public void Tick() {
             throw new NotImplementedException();

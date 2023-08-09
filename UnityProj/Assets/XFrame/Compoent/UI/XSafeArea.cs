@@ -12,6 +12,7 @@ namespace XFrame {
         }
 
 
+
         RectTransform rectTransform;
 
         private void Awake() {

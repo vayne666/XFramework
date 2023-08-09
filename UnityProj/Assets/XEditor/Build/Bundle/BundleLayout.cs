@@ -126,6 +126,7 @@ namespace XEditor {
             var bundleName = GetBundleName(path);
             AssetBundleBuild build = new() {
                 assetNames = files.Select(t => XFrame.FileUtil.SysPathToUnityPath(t)).ToArray(),
+                addressableNames = files.Select(t => GetAddressableName(XFrame.FileUtil.SysPathToUnityPath(t))).ToArray(),
                 assetBundleName = bundleName
             };
             builds.Add(build);
@@ -134,9 +135,12 @@ namespace XEditor {
 
         private void AddFile(string file,bool isAddress = true) {
             var asset = XFrame.FileUtil.SysPathToUnityPath(file);
+            var addressName = GetAddressableName(asset);
+            Debug.Log(addressName);
             var bundleName = GetBundleName(asset);
             AssetBundleBuild build = new() {
                 assetNames = new string[] { asset },
+                addressableNames = new string[] { addressName },
                 assetBundleName = bundleName,
             };
             builds.Add(build);
@@ -160,6 +164,10 @@ namespace XEditor {
                 name = (name + "/" + Path.GetFileNameWithoutExtension(name) + bundleExt).ToLower();
             }
             return name;
+        }
+
+        private string GetAddressableName(string path) {
+            return path.Replace(AppConst.ResRootPath,"");
         }
 
     }

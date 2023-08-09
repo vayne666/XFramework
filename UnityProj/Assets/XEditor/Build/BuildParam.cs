@@ -1,5 +1,5 @@
-using Sirenix.OdinInspector;
 using System;
+using Sirenix.OdinInspector;
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
@@ -114,6 +114,7 @@ namespace XEditor {
         public BuildTarget target;
         public BundleLayout bundleLayout;
         public BuildType buildType;
+        public bool forceReBuild;
         public int version;
         public string updatePath;
 

@@ -25,7 +25,10 @@ namespace XEditor {
         public bool isForceInstall;
 
         [LabelText("压缩方式")]
-        public BuildCompression buildCompression = BuildCompression.LZ4;
+        public CompressionType buildCompression = CompressionType.Lz4HC;
+
+        [LabelText("是否强制重新构建")]
+        public bool isForceReBuild;
 
 
 
@@ -93,17 +96,26 @@ namespace XEditor {
 
 
         private BuildBundleParam GetBuildBundleParam() {
+            BuildCompression compression = buildCompression switch {
+                CompressionType.Lz4 => BuildCompression.LZ4Runtime,
+                CompressionType.None => BuildCompression.Uncompressed,
+                CompressionType.Lzma => BuildCompression.LZMA,
+                CompressionType.Lz4HC => BuildCompression.LZ4,
+                _ => BuildCompression.LZ4,
+            };
             BuildBundleParam buildBundleParam = new() {
                 version = nextVersionData.resVersion,
                 bundleLayout = new BundleLayout(BundleConfig.Instance.items),
                 path = BuildTools.GetBundlePath(assetChannel),
                 updatePath = BuildTools.GetUpdatePath(assetChannel),
-                compression = buildCompression,
-                target = BuildTarget.Android,
-            };
+                compression = compression,
+                target = EditorUserBuildSettings.activeBuildTarget,
+                forceReBuild = isForceReBuild,
+        };
+
             return buildBundleParam;
         }
 
 
-    }
+}
 }
