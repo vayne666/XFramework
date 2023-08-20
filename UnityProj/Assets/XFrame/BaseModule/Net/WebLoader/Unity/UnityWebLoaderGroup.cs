@@ -53,6 +53,7 @@ namespace XFrame {
             }
             SizeChange(currentSize + completeSize);
             currentSize = 0;
+            
         }
 
         private UnityWebRangeLoader CreateWebLoader(WebFileInfo webFileInfo) {

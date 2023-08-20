@@ -1,12 +1,10 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
+using System.Security.Policy;
 using UnityEngine;
 
 namespace XFrame {
     public enum ListLayout {
-        SingleHorizontal,
-        SingleVertical,
         Horizontal,
         Vertical,
     }
@@ -18,98 +16,155 @@ namespace XFrame {
         Bottom,
     }
 
+    public enum EnableType {
+        Active,
+        Pos,
+        Scale,
+    }
 
+
+    [RequireComponent(typeof(RectTransform))]
     public class XList : MonoBehaviour {
-        public GameObject item;
+        [HideInInspector]
+        public static Vector3 hidePos = new(20000,20000,20000);
+        public RectTransform item;
+        public Vector2 size;
         public Vector2 space;
+        [Header("水平代表固定行,垂直代表固定列")]
         public int row;
-        public int column;
         public ListLayout layout;
-
-        private List<GameObject> objs;
-
-        private Vector3 startPos;
-        public Action<int, GameObject> onRefreshItem;
-
+        public EnableType enableType;
+        public bool isReSize;
+        [HideInInspector]
+        public Action<int,GameObject> onRefreshItem;
+        private List<RectTransform> objs;
         private int realRow, realColumn;
+        private RectTransform rectTransform;
         private void Awake() {
             if (!Check()) return;
-            item.transform.localScale = Vector3.zero;
-            objs = new List<GameObject>();
-            startPos = item.transform.localPosition;
+            rectTransform = GetComponent<RectTransform>();
+            InitItem();
+            objs = new List<RectTransform>();
         }
 
         public void Build(int count) {
+            BuildInternal(count);
+        }
+
+        public void Build(int row,int count) {
+            this.row = row;
+            BuildInternal(count);
+        }
+
+        public void Build(int row,ListLayout layout,int count) {
+            this.row = row;
+            this.layout = layout;
+            BuildInternal(count);
+        }
+
+
+        private void BuildInternal(int count) {
             if (!Check()) return;
-            CreateObj(count);
-            realRow = layout == ListLayout.Horizontal ? row : Mathf.CeilToInt((float)count / column);
-            realColumn = layout == ListLayout.Horizontal ? Mathf.CeilToInt((float)count / row) : column;
+            realRow = layout == ListLayout.Horizontal ? row : Mathf.CeilToInt((float)count / row);
+            realColumn = layout == ListLayout.Horizontal ? Mathf.CeilToInt((float)count / row) : row;
             //Debug.Log($"real row:{realRow}  col:{realColumn}");
-            for (var i = 0; i < count; i++) {
-                GameObject obj = objs[i];
-                float posX = 0;
-                float posY = 0;
-                switch (layout) {
-                    case ListLayout.SingleHorizontal:
-                        posX = startPos.x + i * space.x;
-                        posY = startPos.y;
-                        break;
-                    case ListLayout.SingleVertical:
-                        posX = startPos.x;
-                        posY = startPos.y + i * space.y;
-                        break;
-                    case ListLayout.Horizontal:
-                    case ListLayout.Vertical:
-                        //行固定，自动列
-                        var curRow = i / realColumn;
-                        var curCl = i % realColumn;
-                        posX = layout == ListLayout.Horizontal ? startPos.x + curCl * space.x : startPos.y + curCl * space.y;
-                        posY = layout == ListLayout.Horizontal ? startPos.y + curRow * space.y : startPos.x + curRow * space.x;
-                        break;
-                }
+            if (isReSize) ReSize();
+            CreateObj(count);
+            for (int i = 0; i < count; i++) {
+                var curRow = i / realColumn;
+                var curCl = i % realColumn;
+                //Debug.Log($"row:{curRow}, col:{curCl}");
+                var posX = curCl * (size.x + space.x);
+                var posY = curRow * (size.y + space.y);
+                var rect = objs[i];
+                EnableItem(rect,true);
+                rect.transform.localScale = Vector3.one;
+                rect.anchoredPosition = new Vector2(posX,-posY);
 #if UNITY_EDITOR
-                obj.name = i.ToString();
+                rect.name = i.ToString();
 #endif
-                obj.transform.localScale = Vector3.one;
-                obj.transform.localPosition = new Vector3(posX, posY, 0);
+                onRefreshItem?.Invoke(i,rect.gameObject);
             }
             if (objs.Count > count) {
+                int start = objs.Count;
                 for (int i = count; i < objs.Count; i++) {
-                    var obj = objs[i];
-                    obj.transform.localScale = Vector3.zero;
+                    EnableItem(objs[i],false);
                 }
             }
+        }
+
+        public GameObject GetItemByIndex(int index) {
+            if (index < 0 || index >= objs.Count) return null;
+            return objs[index].gameObject;
+        }
+
+        private void InitItem() {
+            item.anchorMax = Vector2.up;
+            item.anchorMin = Vector2.up;
+            item.pivot = Vector2.up;
+            item.anchoredPosition = Vector2.zero;
+            if (size == Vector2.zero) {
+                size = item.sizeDelta;
+            }
+            EnableItem(item,false);
         }
 
         private void CreateObj(int count) {
             if (count > objs.Count) {
                 int start = objs.Count;
                 for (int i = start; i < count; i++) {
-                    objs.Add(GameObject.Instantiate(item, transform));
+                    objs.Add(GameObject.Instantiate(item,transform));
+
                 }
             }
 
         }
 
         private bool Check() {
-            if (item != null) return true;
-            XLog.Error("list param error");
-            return false;
+            if (item == null || row == 0) {
+                Debug.LogError("list param error");
+                return false;
+            }
+            return true;
         }
 
+        private void EnableItem(RectTransform item,bool isShow) {
+            switch (enableType) {
+                case EnableType.Active:
+                    item.gameObject.SetActive(isShow);
+                    break;
+                case EnableType.Pos:
+                    var pos = isShow ? Vector3.zero : hidePos;
+                    item.anchoredPosition = pos;
+                    break;
+                case EnableType.Scale:
+                    var scale = isShow ? 1f : 0f;
+                    item.localScale = new Vector3(scale,scale,scale);
+                    break;
+            }
+        }
+
+        private void ReSize() {
+            var maxX = realColumn * size.x + (realColumn - 1) * space.x;
+            var maxY = realRow * size.y + (realRow - 1) * space.y;
+            rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,maxX);
+            rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,maxY);
+        }
+
+
 #if UNITY_EDITOR
-        [ContextMenu("Test")]
-        private void Test() {
+        [ContextMenu("Build50")]
+        private void Build50() {
             if (Application.isPlaying) Build(50);
         }
-#endif
-
-#if UNITY_EDITOR
-        [ContextMenu("Test1")]
-        private void Test1() {
+        [ContextMenu("Build20")]
+        private void Build20() {
             if (Application.isPlaying) Build(20);
         }
+        [ContextMenu("Build10")]
+        private void Build10() {
+            if (Application.isPlaying) Build(10);
+        }
 #endif
-
     }
 }

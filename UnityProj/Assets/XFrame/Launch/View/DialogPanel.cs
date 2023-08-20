@@ -5,7 +5,7 @@ using UnityEngine.UI;
 namespace XFrame {
     public class DialogPanel : MonoBehaviour {
         private XButton btnOk, btnCanel;
-        private XTextMesh txtContent;
+        private XTextTmp txtContent;
         private Action okHandler;
         private Action cancelHandler;
         private Vector3 defPos;
@@ -13,7 +13,7 @@ namespace XFrame {
         private void Awake() {
             btnOk = transform.Find("btnOk").GetComponent<XButton>();
             btnCanel = transform.Find("btnCancel").GetComponent<XButton>();
-            txtContent = transform.Find("txtContent").GetComponent<XTextMesh>();
+            txtContent = transform.Find("txtContent").GetComponent<XTextTmp>();
             btnOk.onClick.AddListener(OkOnClick);
             btnCanel.onClick.AddListener(CanelOnClick);
             defPos = btnOk.transform.localPosition;

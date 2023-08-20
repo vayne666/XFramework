@@ -356,6 +356,7 @@ GameObject:
   - component: {fileID: 635354303}
   - component: {fileID: 635354302}
   - component: {fileID: 635354301}
+  - component: {fileID: 715260808}
   m_Layer: 5
   m_Name: iptPwd
   m_TagString: Untagged
@@ -520,6 +521,20 @@ MonoBehaviour:
   m_isRichTextEditingAllowed: 0
   m_LineLimit: 0
   m_InputValidator: {fileID: 0}
+--- !u!114 &715260808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 635354299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f28c58fc8a4a29f42b093e00f8268a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  type: 10
+  isBindEvent: 1
 --- !u!1 &915603841
 GameObject:
   m_ObjectHideFlags: 0
@@ -667,6 +682,7 @@ GameObject:
   - component: {fileID: 1041735880}
   - component: {fileID: 1041735879}
   - component: {fileID: 1041735878}
+  - component: {fileID: 715260810}
   m_Layer: 5
   m_Name: btnLogin
   m_TagString: Untagged
@@ -781,6 +797,20 @@ MonoBehaviour:
   targetScale: {x: 0.8, y: 0.8, z: 0.8}
   clickInterval: 0.2
   audioName: 
+--- !u!114 &715260810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1041735876}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f28c58fc8a4a29f42b093e00f8268a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  type: 4
+  isBindEvent: 1
 --- !u!1 &1451327055
 GameObject:
   m_ObjectHideFlags: 0
@@ -793,6 +823,7 @@ GameObject:
   - component: {fileID: 1451327059}
   - component: {fileID: 1451327058}
   - component: {fileID: 1451327057}
+  - component: {fileID: 715260809}
   m_Layer: 5
   m_Name: iptName
   m_TagString: Untagged
@@ -957,6 +988,20 @@ MonoBehaviour:
   m_isRichTextEditingAllowed: 0
   m_LineLimit: 0
   m_InputValidator: {fileID: 0}
+--- !u!114 &715260809
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1451327055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f28c58fc8a4a29f42b093e00f8268a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  type: 10
+  isBindEvent: 1
 --- !u!1 &1742682533
 GameObject:
   m_ObjectHideFlags: 0
@@ -1311,8 +1356,9 @@ GameObject:
   m_Component:
   - component: {fileID: 553985855115358646}
   - component: {fileID: 553985855115358644}
+  - component: {fileID: 715260811}
   m_Layer: 5
-  m_Name: LoginWindow
+  m_Name: LoginPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1349,3 +1395,15 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 553985855115358647}
   m_CullTransparentMesh: 1
+--- !u!114 &715260811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 553985855115358647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9319b3815ec093740a2c43978b2193fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

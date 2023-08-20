@@ -38,9 +38,13 @@ namespace XFrame {
             }
         }
 
-        public void SetOnClickEvent(UnityAction callBack) {
+        public void SetOnClickEvent(UnityAction call) {
             onClick.RemoveAllListeners();
-            onClick.AddListener(callBack);
+            onClick.AddListener(call);
+        }
+
+        public void AddOnClickEvent(UnityAction call) {
+            onClick.AddListener(call);
         }
 
         private void OnClick(PointerEventData eventData) {

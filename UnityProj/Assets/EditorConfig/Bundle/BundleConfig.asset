@@ -63,3 +63,8 @@ MonoBehaviour:
     isRaw: 0
     isAddress: 1
     searchType: .txt
+  - path: Assets/Res/Raw
+    packType: 0
+    isRaw: 1
+    isAddress: 1
+    searchType: .bin

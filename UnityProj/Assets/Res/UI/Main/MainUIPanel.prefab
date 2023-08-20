@@ -87,8 +87,9 @@ GameObject:
   - component: {fileID: 2363903505421972483}
   - component: {fileID: 70191176168715267}
   - component: {fileID: 1632456628242770063}
+  - component: {fileID: 386909546949951180}
   m_Layer: 5
-  m_Name: MainWindow
+  m_Name: MainUIPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -146,6 +147,18 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &386909546949951180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 818318898164478979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9319b3815ec093740a2c43978b2193fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2652209766900397021
 GameObject:
   m_ObjectHideFlags: 0
@@ -158,6 +171,7 @@ GameObject:
   - component: {fileID: 6759121623590296753}
   - component: {fileID: 5987250028759130497}
   - component: {fileID: 6742436967436753637}
+  - component: {fileID: 9034267162195326893}
   m_Layer: 5
   m_Name: btnStart
   m_TagString: Untagged
@@ -271,6 +285,20 @@ MonoBehaviour:
   targetScale: {x: 0.8, y: 0.8, z: 0.8}
   clickInterval: 0.2
   audioName: 
+--- !u!114 &9034267162195326893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2652209766900397021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f28c58fc8a4a29f42b093e00f8268a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  type: 4
+  isBindEvent: 1
 --- !u!1 &8943653624640966166
 GameObject:
   m_ObjectHideFlags: 0

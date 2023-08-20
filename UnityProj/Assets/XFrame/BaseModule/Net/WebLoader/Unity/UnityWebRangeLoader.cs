@@ -81,10 +81,11 @@ namespace XFrame {
         private string TextData => req.downloadHandler.text;
 
         public void DownloadComplete() {
+            Status = WebFileStatus.DownLoaded;
             SaveFile();
             req.Dispose();
             FileUtil.Move(tempPath,fileInfo.savePath,true);
-            Status = WebFileStatus.DownLoaded;
+            Status = WebFileStatus.Success;
             OnComplete?.Invoke(this);
         }
 

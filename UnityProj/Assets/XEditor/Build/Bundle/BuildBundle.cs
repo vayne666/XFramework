@@ -162,8 +162,8 @@ namespace XEditor {
         private static IList<IBuildTask> CreateBuildTaskByVersionOnly() {
             List<IBuildTask> list = new List<IBuildTask>() {
                 new GenerateAssetInfo(),   //Custom 生成所有文件的信息 name hash size
-                new GenerateUpdate(),   //Custom 移动本次更新的文件
                 new GenerateManifest(), //Custom 生成bundle manifest
+                new GenerateUpdate(),   //Custom 移动本次更新的文件
                 new GenerateVersionData(), //Custom 生成版本文件
                 new CopyUpdateToTemp(), //Custom 拷贝更新文件到临时目录
             };

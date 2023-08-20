@@ -23,7 +23,7 @@ namespace XEditor {
         public ReturnCode Run() {
             var patchPath = m_BuildBundleParam.GetBundleInfoPath(m_BuildBundleParam.version);
             PatchData patchData = JsonUtil.ToObject<PatchData>(File.ReadAllText(patchPath));
-
+            
             List<BundleInfo> bundleInfos = new List<BundleInfo>();
             Dictionary<string,string> rawFiles = new Dictionary<string,string>();
             ByteBuff buff = new ByteBuff(new System.IO.MemoryStream());
@@ -73,6 +73,16 @@ namespace XEditor {
         //private void Init()
     }
 
+    internal class Manifest {
+        public Dictionary<string,string> rawAssets;
+        public List<BundleInfo> bundleInfos;
+        public Manifest() { }
+        public Manifest(Dictionary<string,string> rawAssets,List<BundleInfo> bundleInfos) {
+            this.rawAssets = rawAssets;
+            this.bundleInfos = bundleInfos;
+        }
+    }
+
     internal class BundleInfo {
         public string bundleName;
         public string[] assetNames;
@@ -90,10 +100,4 @@ namespace XEditor {
         }
 
     }
-
-    internal class Test {
-        List<BundleInfo> bundleinfo;
-
-    }
-
 }

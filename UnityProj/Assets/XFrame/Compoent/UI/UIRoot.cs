@@ -3,8 +3,6 @@ namespace XFrame {
     public class UIRoot : MonoBehaviour {
         public static Camera UICamera;
         public static Canvas RootCanvas;
-
-
         [SerializeField] private Camera uiCamera;
         [SerializeField] private Canvas rootCanvas;
 
