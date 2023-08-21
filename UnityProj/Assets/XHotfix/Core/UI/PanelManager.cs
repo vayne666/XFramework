@@ -43,7 +43,6 @@ namespace XHotfix {
             if (returnPanels.Count > 0) {
                 var panel = returnPanels[0];
                 if (panel.state >= PanelState.Loaded) {
-                    //returnPanels.RemoveAt(0);
                     Destroy(panel.GetType());
                 }
             } else {
@@ -51,7 +50,7 @@ namespace XHotfix {
             }
 
         }
-        private void Destroy(Type type) {
+        public void Destroy(Type type) {
             if (panels.TryGetValue(type,out var panel)) {
                 if (panel.state >= PanelState.Loaded) {
                     panel.OnDestroy();
@@ -104,9 +103,11 @@ namespace XHotfix {
             if (panel == null || config == null) {
                 throw new Exception("open UI faild");
             }
-            var order = GetPanelOrder((int)config.layer);
-            panel.order = order;
+            var layer = (int)config.layer;
+            //var order = GetPanelOrder(layer);
+            //panel.order = order;
             panel.state = PanelState.Loading;
+            panel.layer = layer;
             if (config.isUsePool) {
                 UobjectPool.Ins.GetAsync(config.assetPath,(go) => CreatePanel(panel,go));
             } else {
@@ -133,18 +134,22 @@ namespace XHotfix {
             rectTrs.offsetMin = Vector2.zero;
             rectTrs.offsetMax = Vector2.zero;
             go.name = panel.GetType().Name;
-            CheckCanvas(go,panel.order);
+            var canvas = CheckCanvas(go);
+            panel.canvas = canvas;
+            RefreshDepth(panel.layer);
             panel.OnInit();
             panel.OnOpen(panel.openParam);
         }
 
 
-        private void CheckCanvas(GameObject go,int order) {
+        private Canvas CheckCanvas(GameObject go) {
             go.GetOrAddComponent<GraphicRaycaster>();
             var canvas = go.GetOrAddComponent<Canvas>();
             canvas.overrideSorting = true;
-            canvas.sortingOrder = order;
+            //canvas.sortingOrder = order;
+            return canvas;
         }
+
         private int GetPanelOrder(int layer) {
             int order = layer * LayerSpace;
             foreach (var item in panels) {
@@ -153,7 +158,16 @@ namespace XHotfix {
                 }
             }
             return order;
+        }
 
+        private void RefreshDepth(int layer) {
+            int order = layer * LayerSpace;
+            foreach (var item in panels) {
+                if (item.Value.layer == layer) {
+                    order += PanelSpace;
+                    item.Value.Order = order;
+                }
+            }
         }
 
         private void Exit() {

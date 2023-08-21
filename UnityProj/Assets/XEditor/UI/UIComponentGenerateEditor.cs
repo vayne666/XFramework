@@ -16,13 +16,23 @@ namespace XEditor {
 
         public override void OnInspectorGUI() {
             base.OnInspectorGUI();
-            if (GUILayout.Button("Generate Code File")) {
+
+            if (GUILayout.Button("Generate Panel Script")) {
+                UIGenerateCode.CreatePanelScript(generate);
+            }
+
+            GUILayout.BeginHorizontal();
+
+            if (GUILayout.Button("Generate Comp Copy")) {
+                UIGenerateCode.GenerateCode(generate);
+            }
+
+            if (GUILayout.Button("Generate Comp File")) {
                 UIGenerateCode.GenerateCode(generate,true);
             }
 
-            if (GUILayout.Button("Generate Code Copy")) {
-                UIGenerateCode.GenerateCode(generate);
-            }
+
+            GUILayout.EndHorizontal();
         }
     }
 }

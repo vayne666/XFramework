@@ -126,7 +126,8 @@ namespace XEditor {
 
         private static void AddUIComponent(Component component) {
             if (component != null) {
-                component.gameObject.AddComponent<UIComponent>();
+                var comp = component.gameObject.AddComponent<UIComponent>();
+                comp.CheckType();
             }
         }
 

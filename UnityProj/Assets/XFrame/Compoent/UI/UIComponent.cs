@@ -25,9 +25,40 @@ namespace XFrame {
     public class UIComponent : MonoBehaviour {
         public UIComponentType type;
         public bool isBindEvent = true;
+
+
+        public void CheckType() {
+
+            if (this.GetComponent<XText>() != null) {
+                type = UIComponentType.XText;
+            } else if (GetComponent<XTextTmp>() != null) {
+                type = UIComponentType.XTextTmp;
+            } else if (GetComponent<XButton>() != null) {
+                type = UIComponentType.XButton;
+            } else if (GetComponent<XImage>() != null) {
+                type = UIComponentType.XImage;
+            } else if (GetComponent<XRawImage>() != null) {
+                type = UIComponentType.XRawImage;
+            } else if (GetComponent<XToggle>() != null) {
+                type = UIComponentType.XToggle;
+            } else if (GetComponent<XEmpty>() != null) {
+                type = UIComponentType.XEmpty;
+            } else if (GetComponent<XList>() != null) {
+                type = UIComponentType.XList;
+            } else if (GetComponent<XInputField>() != null) {
+                type = UIComponentType.XInputField;
+            } else if (GetComponent<XInputFieldTmp>() != null) {
+                type = UIComponentType.XInputFieldTmp;
+            } else if (gameObject.name.StartsWith("trs")) {
+                type = UIComponentType.Transform;
+            } else {
+                type = UIComponentType.GameObject;
+            }
+
+        }
     }
 
-  
+
 
 }
 #endif

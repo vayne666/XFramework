@@ -14,13 +14,25 @@ namespace XHotfix {
     }
 
     public class Panel {
-        public Action OnOpenComplete;
         public Transform transform;
         public GameObject gameObject;
-        public int order;
+        public Canvas canvas;
+        public Action OnOpenComplete;
+
         public int layer;
         public PanelState state;
         public object openParam;
+        private int order;
+        public int Order {
+            get { return order; }
+            set {
+                if (order != value) {
+                    canvas.sortingOrder = value;
+                }
+                order = value;
+            }
+        }
+
         public bool IsOpen {
             get { return isOpen; }
         }
@@ -112,6 +124,20 @@ namespace XHotfix {
         protected void AddTogListener(string path,UnityAction<bool> handler) {
             var comp = FindChild<XToggle>(path);
             if (comp != null) comp.onValueChanged.AddListener(handler);
+        }
+
+        protected void SetText(string path,string content) {
+            var text = FindChild<XText>(path);
+            if (text != null) text.text = content;
+        }
+
+        protected void SetTextMesh(string path,string content) {
+            var text = FindChild<XTextTmp>(path);
+            if (text != null) text.text = content;
+        }
+
+        protected void DestroySelf() {
+            PanelManager.Ins.Destroy(GetType());
         }
 
 

@@ -8,6 +8,7 @@ using UnityEditor;
 namespace XEditor {
     public enum UISceneMenuOpt {
         CreateText,
+        CreateTextTmp,
         CreateImage,
         CreateRawImage,
         CreateButton,
@@ -19,6 +20,7 @@ namespace XEditor {
         CreateEmpty,
         SiblingAdd,
         SiblingReduce,
+        SiblingFirst,
         SiblingLast,
         Merge,
         LayoutTop,
@@ -35,26 +37,28 @@ namespace XEditor {
         [InitializeOnLoadMethod]
         private static void Init() {
             _menu = new GenericMenu();
-            _menu.AddItem(new GUIContent("Create/Text"), false, MenuClick, UISceneMenuOpt.CreateText);
-            _menu.AddItem(new GUIContent("Create/Image"), false, MenuClick, UISceneMenuOpt.CreateImage);
-            _menu.AddItem(new GUIContent("Create/RawImage"), false, MenuClick, UISceneMenuOpt.CreateRawImage);
-            _menu.AddItem(new GUIContent("Create/Button"), false, MenuClick, UISceneMenuOpt.CreateButton);
-            _menu.AddItem(new GUIContent("Create/ButtonText"), false, MenuClick, UISceneMenuOpt.CreateButtonAnText);
-            _menu.AddItem(new GUIContent("Create/Toggle"), false, MenuClick, UISceneMenuOpt.CreateToggle);
-            _menu.AddItem(new GUIContent("Create/ToggleGroup"), false, MenuClick, UISceneMenuOpt.CreateToggleGroup);
-            _menu.AddItem(new GUIContent("Create/InputField"), false, MenuClick, UISceneMenuOpt.CreateInputField);
-            _menu.AddItem(new GUIContent("Create/DropDown"), false, MenuClick, UISceneMenuOpt.CreateDropDown);
-            _menu.AddItem(new GUIContent("Create/Empty"), false, MenuClick, UISceneMenuOpt.CreateEmpty);
+            _menu.AddItem(new GUIContent("Create/Text"),false,MenuClick,UISceneMenuOpt.CreateText);
+            _menu.AddItem(new GUIContent("Create/TextTmp"),false,MenuClick,UISceneMenuOpt.CreateTextTmp);
+            _menu.AddItem(new GUIContent("Create/Image"),false,MenuClick,UISceneMenuOpt.CreateImage);
+            _menu.AddItem(new GUIContent("Create/RawImage"),false,MenuClick,UISceneMenuOpt.CreateRawImage);
+            _menu.AddItem(new GUIContent("Create/Button"),false,MenuClick,UISceneMenuOpt.CreateButton);
+            _menu.AddItem(new GUIContent("Create/ButtonText"),false,MenuClick,UISceneMenuOpt.CreateButtonAnText);
+            _menu.AddItem(new GUIContent("Create/Toggle"),false,MenuClick,UISceneMenuOpt.CreateToggle);
+            _menu.AddItem(new GUIContent("Create/ToggleGroup"),false,MenuClick,UISceneMenuOpt.CreateToggleGroup);
+            _menu.AddItem(new GUIContent("Create/InputField"),false,MenuClick,UISceneMenuOpt.CreateInputField);
+            _menu.AddItem(new GUIContent("Create/DropDown"),false,MenuClick,UISceneMenuOpt.CreateDropDown);
+            _menu.AddItem(new GUIContent("Create/Empty"),false,MenuClick,UISceneMenuOpt.CreateEmpty);
 
-            _menu.AddItem(new GUIContent("Sibling/+1"), false, MenuClick, UISceneMenuOpt.SiblingAdd);
-            _menu.AddItem(new GUIContent("Sibling/-1"), false, MenuClick, UISceneMenuOpt.SiblingReduce);
-            _menu.AddItem(new GUIContent("Sibling/Last"), false, MenuClick, UISceneMenuOpt.SiblingLast);
+            _menu.AddItem(new GUIContent("Sibling/+1"),false,MenuClick,UISceneMenuOpt.SiblingAdd);
+            _menu.AddItem(new GUIContent("Sibling/-1"),false,MenuClick,UISceneMenuOpt.SiblingReduce);
+            _menu.AddItem(new GUIContent("Sibling/First"),false,MenuClick,UISceneMenuOpt.SiblingFirst);
+            _menu.AddItem(new GUIContent("Sibling/Last"),false,MenuClick,UISceneMenuOpt.SiblingLast);
 
-            _menu.AddItem(new GUIContent("Layout/Top"), false, MenuClick, UISceneMenuOpt.LayoutTop);
-            _menu.AddItem(new GUIContent("Layout/Down"), false, MenuClick, UISceneMenuOpt.LayoutDown);
-            _menu.AddItem(new GUIContent("Layout/Left"), false, MenuClick, UISceneMenuOpt.LayoutLeft);
-            _menu.AddItem(new GUIContent("Layout/Right"), false, MenuClick, UISceneMenuOpt.LayoutRight);
-            _menu.AddItem(new GUIContent("Merge"), false, MenuClick, UISceneMenuOpt.Merge);
+            _menu.AddItem(new GUIContent("Layout/Top"),false,MenuClick,UISceneMenuOpt.LayoutTop);
+            _menu.AddItem(new GUIContent("Layout/Down"),false,MenuClick,UISceneMenuOpt.LayoutDown);
+            _menu.AddItem(new GUIContent("Layout/Left"),false,MenuClick,UISceneMenuOpt.LayoutLeft);
+            _menu.AddItem(new GUIContent("Layout/Right"),false,MenuClick,UISceneMenuOpt.LayoutRight);
+            _menu.AddItem(new GUIContent("Merge"),false,MenuClick,UISceneMenuOpt.Merge);
 
             SceneView.duringSceneGui += OnSceneGUI;
         }
@@ -74,6 +78,9 @@ namespace XEditor {
             switch (opt) {
                 case UISceneMenuOpt.CreateText:
                     UIMenu.CreateText();
+                    break;
+                case UISceneMenuOpt.CreateTextTmp:
+                    UIMenu.CreateTextMp();
                     break;
                 case UISceneMenuOpt.CreateImage:
                     UIMenu.CreateImage();
@@ -108,8 +115,11 @@ namespace XEditor {
                 case UISceneMenuOpt.SiblingReduce:
                     SetSelectSibling(-1);
                     break;
+                case UISceneMenuOpt.SiblingFirst:
+                    SetSelectSiblingFirst();
+                    break;
                 case UISceneMenuOpt.SiblingLast:
-                    SetSelectSibling(0, true);
+                    SetSelectSibling(0,true);
                     break;
                 case UISceneMenuOpt.Merge:
                     MergeSelect();
@@ -126,19 +136,25 @@ namespace XEditor {
         }
 
 
-        private static void SetSelectSibling(int offset, bool iSLast = false) {
+        private static void SetSelectSibling(int offset,bool iSLast = false) {
             if (Selection.objects.Length > 0) {
                 var obj = Selection.objects[0] as GameObject;
                 if (obj != null) {
                     if (iSLast) {
                         obj.transform.SetAsLastSibling();
-                    }
-                    else {
+                    } else {
                         var cur = obj.transform.GetSiblingIndex();
                         obj.transform.SetSiblingIndex(cur + offset);
                     }
                 }
             }
+        }
+
+        private static void SetSelectSiblingFirst() {
+            var obj = GetSelectObj();
+            if (obj == null) return;
+            GameObject go = obj as GameObject;
+            go.transform.SetAsFirstSibling();
         }
 
         private static void MergeSelect() {
@@ -153,10 +169,10 @@ namespace XEditor {
                 obj.layer = parent.gameObject.layer;
                 obj.AddComponent<RectTransform>();
                 obj.transform.localPosition = Vector3.zero;
-                Undo.RegisterCreatedObjectUndo(obj, "Merge Go");
+                Undo.RegisterCreatedObjectUndo(obj,"Merge Go");
                 foreach (var item in objs) {
                     var go = item as GameObject;
-                    if (go != null) Undo.SetTransformParent(go.transform, obj.transform, "Merge Trs");
+                    if (go != null) Undo.SetTransformParent(go.transform,obj.transform,"Merge Trs");
                 }
             }
         }
@@ -198,9 +214,17 @@ namespace XEditor {
                     pos.x = value;
                 else
                     pos.y = value;
-                Undo.RecordObject(go.transform, "Trs");
+                Undo.RecordObject(go.transform,"Trs");
                 go.transform.localPosition = pos;
             }
+        }
+
+        private static UnityEngine.Object GetSelectObj() {
+            if (Selection.objects.Length > 0) {
+                return Selection.objects[0];
+            }
+
+            return null;
         }
     }
 }

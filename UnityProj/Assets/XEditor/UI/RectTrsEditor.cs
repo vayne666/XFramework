@@ -33,7 +33,8 @@ namespace XEditor {
             if (GUILayout.Button("Mark UI")) {
                 if (rectTransform != null) {
                     var comp = rectTransform.GetOrAddComponent<UIComponent>();
-                    CheckType(comp);
+                    comp.CheckType();
+                    //CheckType(comp);
                 }
             }
         }

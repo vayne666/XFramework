@@ -23,5 +23,9 @@ namespace XHotfix {
         public override void OnDestroy() {
             base.OnDestroy();
         }
+
+        private void CanelOnClick() {
+
+        }
     }
 }

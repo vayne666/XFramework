@@ -6,27 +6,27 @@ using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEditor;
-using System.IO;
 using XFrame;
 
 namespace XEditor {
     public class UIGenerateCode {
 
-        const string PanelComponentTemplate = @"using UnityEngine.UI;
+        const string PanelComponentTemplate = @"using UnityEngine;
+using UnityEngine.UI;
 using XFrame;
-namespace XHotfix {{
+namespace XHotfix {
     /// <summary>
     /// =======================工具生成代码，不要修改======================= 
     /// </summary>
-    public partial class {0} {{
+    public partial class [NAME] {
 
-{1}
-        public override void InitComponent() {{
-{2}
-        }}
+[DEFINE]
+        public override void InitComponent() {
+[FIND]
+        }
 
-    }}
-}}";
+    }
+}";
 
         const string PanelTemplate = @"using UnityEngine;
 using UnityEngine.UI;
@@ -57,7 +57,7 @@ namespace XHotfix {
 }
 ";
 
-        const string PanelCsName = "{0}.cs";
+        const string PanelCsName = "{0}";
         const string PanelComponentCsName = "{0}.Component";
         const string FindFormat = "            {0} = FindChild<{1}>(\"{2}\");";
         const string DefineFormat = "            private {0} {1};";
@@ -145,18 +145,14 @@ namespace XHotfix {
 
 
             FindChild(generate.transform,"");
-
-            var compStr = string.Format(PanelComponentTemplate,name,defineBuilder.ToString(),findBuilder.ToString());
+            var compStr = PanelComponentTemplate.Replace("[NAME]",name);
+            compStr = compStr.Replace("[DEFINE]",defineBuilder.ToString());
+            compStr = compStr.Replace("[FIND]",findBuilder.ToString());
+            //var compStr = string.Format(PanelComponentTemplate,name,defineBuilder.ToString(),findBuilder.ToString());
             defineBuilder.Clear();
             findBuilder.Clear();
             return compStr;
 
-        }
-
-
-        public static string CreateFindComp(GameObject obj) {
-
-            return string.Empty;
         }
 
         private static void FindChild(Transform transform,string parentName) {
@@ -274,12 +270,26 @@ namespace XHotfix {
 
         }
 
+        public static void CreatePanelScript(UIComponentGenerate generate) {
+            if (!PrefabUtility.IsAnyPrefabInstanceRoot(generate.gameObject)) {
+                Debug.Log("not prefab");
+                return;
+            }
 
-        public static void CreatePanel(string module,string name,string path) {
+            var path = PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(generate.gameObject);
+            DirectoryInfo directory = new DirectoryInfo(path);
+            var moduleName = directory.Parent.Name;
+            var name = Path.GetFileNameWithoutExtension(path);
+            //string fileName = string.Format(PanelCsName,name);
+            path = string.Format(GenerateFilePath,moduleName,name);
+            Debug.Log(path);
+            CreatePanelScriptInternal(moduleName,generate.name,path);
+        }
+
+
+        public static void CreatePanelScriptInternal(string module,string name,string path) {
             var str = PanelTemplate.Replace("[Module]",module);
             str = str.Replace("[Name]",name);
-            path = Path.Combine(path,string.Format(PanelCsName,name));
-            Debug.Log($"CreatePanel path:{path}");
             if (File.Exists(path)) {
                 if (EditorUtility.DisplayDialog("tips","是否覆盖现有文件","yes","no")) {
                     File.WriteAllText(path,str);
