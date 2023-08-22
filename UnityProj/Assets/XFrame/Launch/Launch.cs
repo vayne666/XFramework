@@ -17,25 +17,27 @@ namespace XFrame {
         }
 
         private void Start() {
-            LaunchView.Ins.ShowLoading();
-            LaunchView.Ins.SetLoadingMessage("Init_Init");
-            this.Info($"Update Mode:{GameConfig.Ins.updateMode}");
-            switch (GameConfig.Ins.updateMode) {
-                case UpdateMode.None:
-                    if (GameConfig.Ins.fakerLoading > 0) {
-                        LaunchView.Ins.ShowFakerLoading(AfterUpdate);
-                    } else {
-                        AfterUpdate();
-                    }
-                    break;
-                case UpdateMode.Init:
-                    StartUpdate();
-                    break;
-                case UpdateMode.Play:
-                    break;
-                default:
-                    break;
-            }
+            TestTick();
+            //LaunchView.Ins.ShowLoading();
+            //LaunchView.Ins.SetLoadingMessage("Init_Init");
+            //this.Info($"Update Mode:{GameConfig.Ins.updateMode}");
+            //switch (GameConfig.Ins.updateMode) {
+            //    case UpdateMode.None:
+            //        if (GameConfig.Ins.fakerLoading > 0) {
+            //            LaunchView.Ins.ShowFakerLoading(AfterUpdate);
+            //        } else {
+            //            AfterUpdate();
+            //        }
+            //        break;
+            //    case UpdateMode.Init:
+            //        StartUpdate();
+            //        break;
+            //    case UpdateMode.Play:
+            //        break;
+            //    default:
+            //        break;
+            //}
+
         }
 
         private void OnDestroy() {
@@ -100,6 +102,29 @@ namespace XFrame {
 
         #endregion
 
+
+        public void TestTick() {
+            Debug.Log($"start Time.frameCount:{Time.frameCount}");
+            TimerManager.Ins.Wait(1,() => { Debug.Log(" wait 1"); },3);
+            TimerManager.Ins.Wait(2,() => { Debug.Log(" wait 2"); });
+            TimerManager.Ins.Wait(3,() => { Debug.Log(" wait 3"); });
+            TimerManager.Ins.Wait(-1,() => { Debug.Log($" wait 1 frame:{Time.frameCount}"); });
+
+            //XEngine.Tick.OnTick += Tick1;
+            //XEngine.Tick.OnTick5 += Tick5;
+            //XEngine.Tick.OnTick10 += Tick10;
+        }
+
+        private void Tick1() {
+            Debug.Log("Tick1");
+        }
+        private void Tick5() {
+            Debug.Log("Tick5");
+        }
+
+        private void Tick10() {
+            Debug.Log("Tick10");
+        }
     }
 
 

@@ -8,6 +8,7 @@ namespace XFrame {
     public class XEngine : MonoBehaviour, ILog {
         public string Tag => "XEngine";
         public static IResLoader ResLoader { get; private set; }
+        public static Tick Tick { get; private set; }
         private static SynchronizationContext mainThreadContext;
         private static readonly List<ITick> ticks = new List<ITick>();
 
@@ -19,6 +20,7 @@ namespace XFrame {
             this.Info("Init");
             mainThreadContext = SynchronizationContext.Current;
             XLog.LogType = GameConfig.Ins.logType;
+            Tick = new Tick();
             InitRes();
             InitModule();
         }
@@ -41,6 +43,7 @@ namespace XFrame {
 
         private void Update() {
             ResLoader.Tick();
+            Tick.Update();
             for (int i = 0; i < ticks.Count; i++) {
                 try {
                     ticks[i].Tick();
@@ -49,6 +52,10 @@ namespace XFrame {
                 }
 
             }
+        }
+
+        private void FixedUpdate() {
+            Tick.FixedUpdate();
         }
 
         public static void RegisterTick(ITick tick) {
@@ -76,6 +83,12 @@ namespace XFrame {
 
         #endregion
 
+
+        #region Event
+
+        #endregion
+
+
         private void OnApplicationFocus(bool focus) {
 
         }
@@ -84,4 +97,7 @@ namespace XFrame {
 
         }
     }
+
+
+
 }

@@ -16,6 +16,7 @@ namespace XFrame {
         }
 
         public void Add(Delegate handler) {
+            if (!CheckAdd(handler)) return;
             if (length + 1 > handlers.Length) {
                 Delegate[] listTemp;
                 listTemp = new Delegate[handlers.Length * 2];
@@ -46,7 +47,7 @@ namespace XFrame {
 
         private bool CheckAdd(Delegate handler) {
             for (int i = 0; i < length; i++) {
-                if (handlers[i] == handler) {
+                if (handlers[i] != null && handlers[i] == handler) {
                     return false;
                 }
             }
@@ -70,8 +71,9 @@ namespace XFrame {
 
     public class XEvent : XEventBase {
 
-        public XEvent(int capacity) : base(capacity) {
-        }
+        public XEvent() { }
+
+        public XEvent(int capacity) : base(capacity) { }
 
         public void Invoke() {
             for (var i = 0; i < length; i++) {
@@ -95,8 +97,10 @@ namespace XFrame {
     }
 
     public class XEvent<T> : XEventBase {
-        public XEvent(int capacity) : base(capacity) {
-        }
+        public XEvent() { }
+
+        public XEvent(int capacity) : base(capacity) { }
+
         public void Invoke(T arg) {
             for (var i = 0; i < length; i++) {
                 var item = handlers[i];
@@ -120,8 +124,10 @@ namespace XFrame {
     }
 
     public class XEvent<T, T1> : XEventBase {
-        public XEvent(int capacity) : base(capacity) {
-        }
+        public XEvent() { }
+
+        public XEvent(int capacity) : base(capacity) { }
+
         public void Invoke(T arg,T1 arg1) {
             for (var i = 0; i < length; i++) {
                 var item = handlers[i];
@@ -144,8 +150,10 @@ namespace XFrame {
     }
 
     public class XEvent<T, T1, T2> : XEventBase {
-        public XEvent(int capacity) : base(capacity) {
-        }
+        public XEvent() { }
+
+        public XEvent(int capacity) : base(capacity) { }
+
         public void Invoke(T arg,T1 arg1,T2 arg2) {
             for (var i = 0; i < length; i++) {
                 var item = handlers[i];
@@ -168,8 +176,10 @@ namespace XFrame {
     }
 
     public class XEvent<T, T1, T2, T3> : XEventBase {
-        public XEvent(int capacity) : base(capacity) {
-        }
+        public XEvent() { }
+
+        public XEvent(int capacity) : base(capacity) { }
+
         public void Invoke(T arg,T1 arg1,T2 arg2,T3 arg3) {
             for (var i = 0; i < length; i++) {
                 var item = handlers[i];
@@ -178,7 +188,6 @@ namespace XFrame {
                 action(arg,arg1,arg2,arg3);
             }
         }
-
 
         public static XEvent<T,T1,T2,T3> operator +(XEvent<T,T1,T2,T3> evn,Action<T,T1,T2,T3> handler) {
             evn.Add(handler);
