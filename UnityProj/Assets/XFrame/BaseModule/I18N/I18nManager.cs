@@ -3,11 +3,14 @@ using System.IO;
 using UnityEngine;
 
 namespace XFrame {
-    public class I18nManager : Singleton<I18nManager>, ILog {
+    [Manager]
+    public class I18nManager : Manager<I18nManager>, IManager, ILog {
         public const byte Flag = 32;
         readonly Dictionary<string,string> id2Text = new();
-        public string Tag => "I18nManager";
-        public void Init() {
+
+        public string Tag => nameof(I18nManager);
+
+        public void OnCreate() {
             //读取两份配置 先读resource, 再读cache，后者可以替换前者
             LoadInstallData();
         }
@@ -67,6 +70,7 @@ namespace XFrame {
             }
 
         }
+
 
     }
 }

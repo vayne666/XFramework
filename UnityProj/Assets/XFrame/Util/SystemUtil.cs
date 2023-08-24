@@ -19,8 +19,10 @@ namespace XFrame {
         public static bool IsEditor() {
 #if UNITY_EDITOR
             return true;
-#endif
+#else
             return false;
+#endif
+
         }
 
     }

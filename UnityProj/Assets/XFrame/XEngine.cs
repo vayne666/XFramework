@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Threading;
 using UnityEngine;
+using static UnityEditor.Progress;
 
 namespace XFrame {
     public class XEngine : MonoBehaviour, ILog {
@@ -10,10 +12,18 @@ namespace XFrame {
         public static IResLoader ResLoader { get; private set; }
         public static Tick Tick { get; private set; }
         private static SynchronizationContext mainThreadContext;
-        private static readonly List<ITick> ticks = new List<ITick>();
-
+        private static readonly Dictionary<string,IManager> managers = new();
         private void Awake() {
             Init();
+        }
+        private void Update() {
+            ResLoader.Tick();
+            Tick.Update();
+
+        }
+
+        private void FixedUpdate() {
+            Tick.FixedUpdate();
         }
 
         private void Init() {
@@ -22,7 +32,7 @@ namespace XFrame {
             XLog.LogType = GameConfig.Ins.logType;
             Tick = new Tick();
             InitRes();
-            InitModule();
+            InitManager();
         }
 
         private void InitRes() {
@@ -38,33 +48,41 @@ namespace XFrame {
             ResLoader.Init();
         }
 
-        private void InitModule() {
-        }
-
-        private void Update() {
-            ResLoader.Tick();
-            Tick.Update();
-            for (int i = 0; i < ticks.Count; i++) {
-                try {
-                    ticks[i].Tick();
-                } catch (Exception ex) {
-                    this.Error($"Tick Exception Tick:{ticks[i].GetType().FullName} Message:{ex.Message}");
+        private void InitManager() {
+            Type ins = typeof(IManager);
+            var types = ins.Assembly.GetTypes();
+            foreach (var item in types) {
+                if (ins.IsAssignableFrom(item) && item.GetCustomAttribute<ManagerAttribute>() != null) {
+                    IManager manager = (IManager)Activator.CreateInstance(item);
+                    manager.OnCreate();
+                    managers[item.FullName] = manager;
+                    this.Info($"Auto Create Manager:{item.Name}");
                 }
-
             }
         }
 
-        private void FixedUpdate() {
-            Tick.FixedUpdate();
+
+
+
+        public static T CreateManager<T>() where T : IManager, new() {
+            var name = typeof(T).FullName;
+            if (!managers.TryGetValue(name,out var manager)) {
+                manager = new T();
+                manager.OnCreate();
+                managers.Add(name,manager);
+
+            }
+            return (T)manager;
+        }
+        public static T GetManager<T>() where T : IManager, new() {
+            var name = typeof(T).FullName;
+            managers.TryGetValue(name,out var manager);
+            return (T)manager;
         }
 
-        public static void RegisterTick(ITick tick) {
-            ticks.Add(tick);
-        }
 
-        public static void RemoveTcik(ITick tick) {
-            ticks.Remove(tick);
-        }
+
+
 
 
         #region MainThred

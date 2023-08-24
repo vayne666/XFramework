@@ -1,20 +1,17 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 
 namespace XFrame {
-    public class TimerManager : Singleton<TimerManager>, ILog {
-        public string Tag => "TimerManager";
+    [Manager]
+    public class TimerManager : Manager<TimerManager>, IManager, ILog {
+        public string Tag => nameof(TimerManager);
         private static long allocUseId = 0;
-
-        public TimerManager() {
-            XEngine.Tick.OnTick += Tick;
-        }
 
         private static long AllocUseId => allocUseId++;
         public List<Timer> useTimer = new List<Timer>(128);
-
+        public void OnCreate() {
+            XEngine.Tick.OnTick += Tick;
+        }
 
         public long Wait(float duration,Action onComplete,int loop = 1,bool isUnscale = false,string group = null) {
             var timer = duration > 0 ? ObjectPool.Get<Timer>() : ObjectPool.Get<FrameTimer>();
@@ -41,7 +38,6 @@ namespace XFrame {
             }
         }
 
-
         public void RemoveTimerById(long id,bool isNeedCompleteCallback = false) {
             foreach (var item in useTimer) {
                 if (item.id == id) {
@@ -59,5 +55,7 @@ namespace XFrame {
                 }
             }
         }
+
+
     }
 }

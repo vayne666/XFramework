@@ -1,17 +1,20 @@
 using System.IO;
 using System.Linq;
 using System.Reflection;
-//using ILRuntime.Runtime;
 using UnityEngine;
 
 namespace XFrame {
-    public class HotfixManager : Singleton<HotfixManager>, ILog {
-        public string Tag => "HotfixManager";
+    [Manager]
+    public class HotfixManager : Manager<HotfixManager>, IManager, ILog {
+        public string Tag => nameof(HotfixManager);
 
         private const string HotfixEntryClass = "XHotfix.Main";
         private const string HotfixEntryMethod = "Init";
         private const string HotfixAssemblyName = "XHotfix";
         private bool isDebug;
+
+        public void OnCreate() {
+        }
         public void EnterHotfix() {
 
 #if UNITY_EDITOR

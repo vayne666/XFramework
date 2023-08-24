@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 namespace XFrame {
     public class Launch : MonoBehaviour, ILog {
-        public string Tag => "Launch";
+        public string Tag => nameof(Launch);
 
         public GameObject LogPanel;
 
@@ -12,31 +12,31 @@ namespace XFrame {
                 Instantiate(LogPanel);
             }
             gameObject.AddComponent<XEngine>();
-            I18nManager.Ins.Init();
+            //I18nManager.Ins.Init();
             LoadInitAsset();
         }
 
         private void Start() {
             TestTick();
-            //LaunchView.Ins.ShowLoading();
-            //LaunchView.Ins.SetLoadingMessage("Init_Init");
-            //this.Info($"Update Mode:{GameConfig.Ins.updateMode}");
-            //switch (GameConfig.Ins.updateMode) {
-            //    case UpdateMode.None:
-            //        if (GameConfig.Ins.fakerLoading > 0) {
-            //            LaunchView.Ins.ShowFakerLoading(AfterUpdate);
-            //        } else {
-            //            AfterUpdate();
-            //        }
-            //        break;
-            //    case UpdateMode.Init:
-            //        StartUpdate();
-            //        break;
-            //    case UpdateMode.Play:
-            //        break;
-            //    default:
-            //        break;
-            //}
+            LaunchView.Ins.ShowLoading();
+            LaunchView.Ins.SetLoadingMessage("Init_Init");
+            this.Info($"Update Mode:{GameConfig.Ins.updateMode}");
+            switch (GameConfig.Ins.updateMode) {
+                case UpdateMode.None:
+                    if (GameConfig.Ins.fakerLoading > 0) {
+                        LaunchView.Ins.ShowFakerLoading(AfterUpdate);
+                    } else {
+                        AfterUpdate();
+                    }
+                    break;
+                case UpdateMode.Init:
+                    StartUpdate();
+                    break;
+                case UpdateMode.Play:
+                    break;
+                default:
+                    break;
+            }
 
         }
 

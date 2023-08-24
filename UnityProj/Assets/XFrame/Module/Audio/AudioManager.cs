@@ -5,7 +5,8 @@ using System.Linq;
 using UnityEngine;
 
 namespace XFrame {
-    public class AudioManager : SingletonMono<AudioManager>, ILog {
+    [Manager]
+    public class AudioManager : Manager<AudioManager>, IManager, ILog {
         public const string SoundVolumeKey = "SoundVolumeKey";
         public const string MusicVolumeKey = "MusicVolumeKey";
         public string Tag => nameof(AudioManager);
@@ -53,14 +54,15 @@ namespace XFrame {
         string musicName;
         AudioItem musicItem;
 
-        void Awake() {
-            root = gameObject;
+        public void OnCreate() {
+            root = new GameObject("AudioManager");
+            GameObject.DontDestroyOnLoad(root);
             resLoader = XEngine.ResLoader;
             soundVolume = PlayerPrefs.HasKey(SoundVolumeKey) ? PlayerPrefs.GetFloat(SoundVolumeKey) : 50;
             musicVolume = PlayerPrefs.HasKey(MusicVolumeKey) ? PlayerPrefs.GetFloat(MusicVolumeKey) : 50;
-            musicItem = new AudioItem(gameObject.AddComponent<AudioSource>());
+            musicItem = new AudioItem(root.AddComponent<AudioSource>());
+            XEngine.Tick.OnTick10 += Update;
         }
-
         public long PlayAudio(string name,int layer = 0) {
             if (soundVolume == 0) return -1;
             var item = GetAudioItem();
@@ -182,8 +184,6 @@ namespace XFrame {
                 });
             }
         }
-
-
 
 
     }
