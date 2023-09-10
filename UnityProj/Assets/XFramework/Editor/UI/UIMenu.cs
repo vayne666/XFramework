@@ -1,18 +1,14 @@
 using TMPro;
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.UI;
-using XFramework;
 
 namespace XFramework.Editor {
+
     public class UIMenu {
         private const string MenuRoot = "GameObject/XUI/";
 
-
         public const int FontSize = 24;
         public static Color FontColor = Color.black;
-
-
 
         [MenuItem(MenuRoot + "Empty",priority = 10)]
         public static void CreateEmpty() {
@@ -34,7 +30,6 @@ namespace XFramework.Editor {
             //SetTextDefaultValue(component);
             CreateIns(nameof(XTextTmp));
         }
-
 
         [MenuItem(MenuRoot + "Image",priority = 13)]
         public static void CreateImage() {
@@ -102,7 +97,6 @@ namespace XFramework.Editor {
             CreateIns("XSlider");
         }
 
-
         [MenuItem(MenuRoot + "InputField",priority = 18)]
         public static void CreateInputField() {
             CreateIns(nameof(XInputField));
@@ -112,8 +106,6 @@ namespace XFramework.Editor {
         public static void CreateInputFieldTmp() {
             CreateIns(nameof(XInputFieldTmp));
         }
-
-
 
         public static T CreateNode<T>(string name,GameObject parent = null) where T : Component {
             GameObject go = new GameObject(name);
@@ -134,7 +126,6 @@ namespace XFramework.Editor {
                 rect.sizeDelta = new Vector2(width,height);
             }
         }
-
 
         private static void SetTextDefaultValue(XText text) {
             if (text != null) {
@@ -163,7 +154,6 @@ namespace XFramework.Editor {
             }
         }
 
-
         [MenuItem(MenuRoot + "CreatePanel",priority = -10)]
         public static void CreatePanel() {
             var component = CreateNode<RectTransform>("Panel");
@@ -176,7 +166,6 @@ namespace XFramework.Editor {
             //UIGenerateCode.CreatePanel("Dialog","DialogPanel","Assets/XHotfix/Logic/Dialog/View");
             //UIGenerateCode.CreatePanel("Dialog","DialogPanel","D:\\SelfProj\\XFramework\\UnityProj\\Assets\\XHotfix\\Logic\\Dialog\\View");
         }
-
 
         private static void CreateIns(string name,GameObject parent = null) {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/XFramework/EditorResources/UI/{name}.prefab");
@@ -192,7 +181,6 @@ namespace XFramework.Editor {
                 Undo.RegisterCreatedObjectUndo(go,"CreateGo");
                 Selection.activeObject = go;
             }
-
         }
     }
 }

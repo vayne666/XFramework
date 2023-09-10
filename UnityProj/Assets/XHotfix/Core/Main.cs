@@ -1,10 +1,13 @@
 using XFramework;
+
 namespace XHotfix {
+
     public static class Main {
+
         public static void Init() {
             XLog.Info("Hotfix Main Init");
             AppSetting.Init();
-            PanelManager.Ins.Open<LoginPanel>(() => {
+            PanelManager.Ins.Open<MainUIPanel>(() => {
                 LaunchView.Ins.CloseUI();
             });
             XButton.OnPlayAudio += PlayAudio;

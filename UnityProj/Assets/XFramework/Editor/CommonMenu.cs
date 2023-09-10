@@ -28,6 +28,7 @@ namespace XFramework.Editor {
             GUIUtility.keyboardControl = 0;
         }
 
+        [MenuItem(MenuTools + "清理缓存")]
         private static void ClearPlayerPrefas() {
             if (EditorUtility.DisplayDialog("tips","clear all key?","ok","cancel")) {
                 PlayerPrefs.DeleteAll();

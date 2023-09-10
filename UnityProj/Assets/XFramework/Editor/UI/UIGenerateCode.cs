@@ -1,38 +1,33 @@
-﻿using System;
+﻿using System.Collections.Generic;
 using System.IO;
-using System.Collections.Generic;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
-using UnityEngine;
 using UnityEditor;
-using XFramework;
+using UnityEngine;
 
 namespace XFramework.Editor {
+
     public class UIGenerateCode {
 
-        const string PanelComponentTemplate = @"using UnityEngine;
+        private const string PanelComponentTemplate = @"using UnityEngine;
 using UnityEngine.UI;
-using XFrame;
+using XFramework;
 namespace XHotfix {
     /// <summary>
-    /// =======================工具生成代码，不要修改======================= 
+    /// =======================工具生成代码，不要修改=======================
     /// </summary>
     public partial class [NAME] {
-
 [DEFINE]
         public override void InitComponent() {
 [FIND]
         }
-
     }
 }";
 
-        const string PanelTemplate = @"using UnityEngine;
+        private const string PanelTemplate = @"using UnityEngine;
 using UnityEngine.UI;
 using XFrame;
 
-namespace XHotfix {
+namespace XFramework {
     [PanelConfig(""UI/[Module]/[Name].prefab"",PanelLayer.Window)]
     public partial class [Name] : Panel {
         public override void OnInit() {
@@ -48,7 +43,6 @@ namespace XHotfix {
 
         public override void OnHide() {
             base.OnHide();
-
         }
         public override void OnDestroy() {
             base.OnDestroy();
@@ -57,14 +51,13 @@ namespace XHotfix {
 }
 ";
 
-        const string PanelCsName = "{0}";
-        const string PanelComponentCsName = "{0}.Component";
-        const string FindFormat = "            {0} = FindChild<{1}>(\"{2}\");";
-        const string DefineFormat = "            private {0} {1};";
-        const string EventFormat = "\n            {0};";
+        private const string PanelCsName = "{0}";
+        private const string PanelComponentCsName = "{0}.Component";
+        private const string FindFormat = "            {0} = FindChild<{1}>(\"{2}\");";
+        private const string DefineFormat = "            private {0} {1};";
+        private const string EventFormat = "\n            {0};";
 
-
-        static Dictionary<string,string> name2Type = new Dictionary<string,string>() {
+        private static Dictionary<string,string> name2Type = new Dictionary<string,string>() {
         {"trs","Transform {0};" },
         {"go","GameObject {0};" },
         {"txt","XText {0};" },
@@ -76,7 +69,7 @@ namespace XHotfix {
         {"ipt","TMP_InputField {0};" },
     };
 
-        static Dictionary<string,string> codeMap = new Dictionary<string,string>() {
+        private static Dictionary<string,string> codeMap = new Dictionary<string,string>() {
         {"trs",@"{0} = FindChild(""{1}"").transform;"  },
         {"go", @"{0} = FindChild(""{1}"").gameObject;"  },
         {"txt",@"{0} = FindChild<TextMeshProUGUI>(""{1}"");" },
@@ -88,16 +81,14 @@ namespace XHotfix {
         {"ipt",@"{0} = FindChild<TMP_InputField>(""{1}"");" },
     };
 
-        static List<string> genPerfixs = new List<string>() {
+        private static List<string> genPerfixs = new List<string>() {
             "trs","go","txt","img","btn","tex","sld","tog","ipt"
         };
 
-        static StringBuilder defineBuilder;
-        static StringBuilder findBuilder;
-
+        private static StringBuilder defineBuilder;
+        private static StringBuilder findBuilder;
 
         public const string GenerateFilePath = "Assets/XHotfix/Logic/{0}/View/{1}.cs";
-
 
         public static string GenerateCode(GameObject obj) {
             if (obj == null) return string.Empty;
@@ -106,7 +97,6 @@ namespace XHotfix {
             }
 
             Debug.Log("ccccccccccccc");
-
 
             return string.Empty;
         }
@@ -132,7 +122,6 @@ namespace XHotfix {
             } else {
                 GUIUtility.systemCopyBuffer = str;
             }
-
         }
 
         public static string GenerateCodeInternal(UIComponentGenerate generate) {
@@ -143,7 +132,6 @@ namespace XHotfix {
                 findBuilder = new StringBuilder();
             }
 
-
             FindChild(generate.transform,"");
             var compStr = PanelComponentTemplate.Replace("[NAME]",name);
             compStr = compStr.Replace("[DEFINE]",defineBuilder.ToString());
@@ -152,7 +140,6 @@ namespace XHotfix {
             defineBuilder.Clear();
             findBuilder.Clear();
             return compStr;
-
         }
 
         private static void FindChild(Transform transform,string parentName) {
@@ -172,7 +159,6 @@ namespace XHotfix {
                 }
                 FindChild(go.transform,path);
             }
-
         }
 
         private static string CheckPerfix(string name) {
@@ -182,12 +168,11 @@ namespace XHotfix {
             return null;
         }
 
-
         //static List<string> genPerfixs = new List<string>() {
         //    "trs","go","txt","img","btn","tex","sld","tog","ipt"
         //};
 
-        static Dictionary<UIComponentType,string> ComponentPerfixs = new()  {
+        private static Dictionary<UIComponentType,string> ComponentPerfixs = new()  {
             {UIComponentType.Transform,"trs" },
             {UIComponentType.GameObject,"go" },
             {UIComponentType.XText,"txt" },
@@ -201,15 +186,13 @@ namespace XHotfix {
             {UIComponentType.XInputField,"ipt" },
             {UIComponentType.XInputFieldTmp,"ipt" },
         };
-        static Dictionary<UIComponentType,string> ComponentTypeNames = new() {
+
+        private static Dictionary<UIComponentType,string> ComponentTypeNames = new() {
             //{UIComponentType.XInputField,"InputField" },
             //{UIComponentType.XInputFieldTmp,"TMP_InputField" },
         };
 
-
-
         private static string GetFindCode(string name,string path,UIComponent component,out string defineCode) {
-
             UIComponentType componentType = component.type;
             string perFix = ComponentPerfixs[componentType];
             string fieldName = string.Empty;
@@ -224,8 +207,6 @@ namespace XHotfix {
             } else {
                 realName = name;
                 fieldName = perFix + CheckFirstUper(name);
-
-
             }
             defineCode = string.Format(DefineFormat,typeNmae,fieldName);
             var findCode = string.Format(FindFormat,fieldName,typeNmae,path);
@@ -233,34 +214,43 @@ namespace XHotfix {
             switch (componentType) {
                 case UIComponentType.Transform:
                     break;
+
                 case UIComponentType.GameObject:
                     break;
+
                 case UIComponentType.XText:
                     break;
+
                 case UIComponentType.XTextTmp:
                     break;
+
                 case UIComponentType.XButton:
                     findCode += string.Format(EventFormat,$"{fieldName}.AddOnClickEvent({realName}OnClick)");
                     //findCode += $"{fieldName}.AddOnClickEvent({realName}OnClick);";
                     break;
+
                 case UIComponentType.XImage:
                     break;
+
                 case UIComponentType.XRawImage:
                     break;
+
                 case UIComponentType.XToggle:
                     findCode += $"\n{fieldName}.AddOnValueChange({realName}OnValueChange);";
                     break;
+
                 case UIComponentType.XEmpty:
                     break;
+
                 case UIComponentType.XList:
                     break;
+
                 case UIComponentType.XInputField:
                     break;
+
                 case UIComponentType.XInputFieldTmp:
                     break;
             }
-
-
 
             return findCode;
         }
@@ -270,12 +260,9 @@ namespace XHotfix {
             char[] chars = str.ToCharArray();
             chars[0] = char.ToUpper(chars[0]);
             return new string(chars);
-
         }
 
-
         public static void CreatePanelComponent() {
-
         }
 
         public static void CreatePanelScript(UIComponentGenerate generate) {
@@ -293,7 +280,6 @@ namespace XHotfix {
             Debug.Log(path);
             CreatePanelScriptInternal(moduleName,generate.name,path);
         }
-
 
         public static void CreatePanelScriptInternal(string module,string name,string path) {
             var str = PanelTemplate.Replace("[Module]",module);

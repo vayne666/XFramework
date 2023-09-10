@@ -1,8 +1,8 @@
-#if UNITY_EDITOR
 
 using UnityEngine;
 
 namespace XFramework {
+
 
     public enum UIComponentType {
         Transform,
@@ -20,6 +20,7 @@ namespace XFramework {
     }
 
     public class UIComponent : MonoBehaviour {
+#if UNITY_EDITOR
         public UIComponentType type;
         public bool isBindEvent = true;
 
@@ -50,10 +51,10 @@ namespace XFramework {
                 type = UIComponentType.GameObject;
             }
         }
+#endif
     }
 }
 
-#endif
 
 //static Dictionary<string,string> name2Type = new Dictionary<string,string>() {
 //        {"trs","Transform {0};" },

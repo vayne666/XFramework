@@ -1,11 +1,10 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
 using UnityEditor;
+using UnityEngine;
 
 namespace XFramework.Editor {
+
     public enum UISceneMenuOpt {
         CreateText,
         CreateTextTmp,
@@ -31,10 +30,8 @@ namespace XFramework.Editor {
         LayoutRight,
     }
 
-
     public class UISceneMenu {
         private static GenericMenu _menu;
-
 
         [InitializeOnLoadMethod]
         private static void Init() {
@@ -64,10 +61,11 @@ namespace XFramework.Editor {
             _menu.AddItem(new GUIContent("Layout/Right"),false,MenuClick,UISceneMenuOpt.LayoutRight);
             _menu.AddItem(new GUIContent("Merge"),false,MenuClick,UISceneMenuOpt.Merge);
 
+            SceneView.duringSceneGui -= OnSceneGUI;
             SceneView.duringSceneGui += OnSceneGUI;
         }
 
-        static void OnSceneGUI(SceneView view) {
+        private static void OnSceneGUI(SceneView view) {
             if (Event.current.type == EventType.MouseDown && Event.current.button == 1) {
                 if (Selection.objects.Length < 1) return;
                 var obj = Selection.objects[0] as GameObject;
@@ -77,74 +75,92 @@ namespace XFramework.Editor {
             }
         }
 
-        static void MenuClick(object userdata) {
+        private static void MenuClick(object userdata) {
             UISceneMenuOpt opt = (UISceneMenuOpt)userdata;
             switch (opt) {
                 case UISceneMenuOpt.CreateText:
                     UIMenu.CreateText();
                     break;
+
                 case UISceneMenuOpt.CreateTextTmp:
                     UIMenu.CreateTextMp();
                     break;
+
                 case UISceneMenuOpt.CreateImage:
                     UIMenu.CreateImage();
                     break;
+
                 case UISceneMenuOpt.CreateRawImage:
                     UIMenu.CreateRawImage();
                     break;
+
                 case UISceneMenuOpt.CreateButton:
                     UIMenu.CreateButton();
                     break;
+
                 case UISceneMenuOpt.CreateButtonAnText:
                     UIMenu.CreateButtonAndText();
                     break;
+
                 case UISceneMenuOpt.CreateButtonAnTextTmp:
                     UIMenu.CreateButtonAndTextTmp();
                     break;
+
                 case UISceneMenuOpt.CreateToggle:
                     //UIMenu.CreateButtonAndText();
                     break;
+
                 case UISceneMenuOpt.CreateToggleGroup:
                     //UIMenu.CreateButtonAndText();
                     break;
+
                 case UISceneMenuOpt.CreateInputField:
                     UIMenu.CreateInputField();
                     break;
+
                 case UISceneMenuOpt.CreateInputFieldTmp:
                     UIMenu.CreateInputFieldTmp();
                     break;
+
                 case UISceneMenuOpt.CreateDropDown:
                     //UIMenu.CreateButtonAndText();
                     break;
+
                 case UISceneMenuOpt.CreateEmpty:
                     UIMenu.CreateEmpty();
                     break;
+
                 case UISceneMenuOpt.SiblingAdd:
                     SetSelectSibling(1);
                     break;
+
                 case UISceneMenuOpt.SiblingReduce:
                     SetSelectSibling(-1);
                     break;
+
                 case UISceneMenuOpt.SiblingFirst:
                     SetSelectSiblingFirst();
                     break;
+
                 case UISceneMenuOpt.SiblingLast:
                     SetSelectSibling(0,true);
                     break;
+
                 case UISceneMenuOpt.Merge:
                     MergeSelect();
                     break;
+
                 case UISceneMenuOpt.LayoutTop:
                 case UISceneMenuOpt.LayoutDown:
                 case UISceneMenuOpt.LayoutLeft:
                 case UISceneMenuOpt.LayoutRight:
                     Alignment(opt);
                     break;
+
                 default:
                     throw new ArgumentOutOfRangeException();
             }
         }
-
 
         private static void SetSelectSibling(int offset,bool iSLast = false) {
             if (Selection.objects.Length > 0) {
@@ -187,7 +203,7 @@ namespace XFramework.Editor {
             }
         }
 
-        static void Alignment(UISceneMenuOpt opt) {
+        private static void Alignment(UISceneMenuOpt opt) {
             if (Selection.objects.Length < 2) {
                 return;
             }
@@ -200,15 +216,18 @@ namespace XFramework.Editor {
                     var q = objs.Select(t => { return ((GameObject)t).transform.localPosition.y; });
                     value = q.Max();
                     break;
+
                 case UISceneMenuOpt.LayoutDown:
                     var t1 = objs.Select(t => { return ((GameObject)t).transform.localPosition.y; });
                     value = t1.Min();
                     break;
+
                 case UISceneMenuOpt.LayoutLeft:
                     var t2 = objs.Select(t => { return ((GameObject)t).transform.localPosition.x; });
                     value = t2.Min();
                     isX = true;
                     break;
+
                 case UISceneMenuOpt.LayoutRight:
                     isX = true;
                     var t3 = objs.Select(t => { return ((GameObject)t).transform.localPosition.x; });

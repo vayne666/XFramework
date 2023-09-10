@@ -1,15 +1,12 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 using UnityEditor;
-using XFramework;
+using UnityEngine;
 
 namespace XFramework.Editor {
 
     [CustomEditor(typeof(UIComponentGenerate))]
     public class UIComponentGenerateEditor : UnityEditor.Editor {
+        private UIComponentGenerate generate;
 
-        UIComponentGenerate generate;
         private void OnEnable() {
             generate = (UIComponentGenerate)target;
         }
@@ -30,7 +27,6 @@ namespace XFramework.Editor {
             if (GUILayout.Button("Generate Comp File")) {
                 UIGenerateCode.GenerateCode(generate,true);
             }
-
 
             GUILayout.EndHorizontal();
         }
