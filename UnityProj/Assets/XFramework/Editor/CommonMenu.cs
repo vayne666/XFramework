@@ -28,6 +28,14 @@ namespace XFramework.Editor {
             GUIUtility.keyboardControl = 0;
         }
 
+        private static void ClearPlayerPrefas() {
+            if (EditorUtility.DisplayDialog("tips","clear all key?","ok","cancel")) {
+                PlayerPrefs.DeleteAll();
+            }
+
+        }
+
+
         [MenuItem(MenuTools + "OpenCmd")]
         private static void OpenCmd() {
             System.Diagnostics.Process p = new System.Diagnostics.Process();

@@ -1,8 +1,10 @@
 ﻿using UnityEngine;
 
 namespace XFramework {
+
     public class GlobalConfig<T> : ScriptableObject where T : GlobalConfig<T>, new() {
         private static T instance;
+
         public static T Ins {
             get {
                 if (instance != null) return instance;
@@ -18,6 +20,7 @@ namespace XFramework {
         }
 
 #if UNITY_EDITOR
+
         public static T1 CreateAssets<T1>() where T1 : ScriptableObject {
             var path = $"Assets/XFramework/Resources/{typeof(T1).Name}.asset";
             var ins = Resources.Load<T1>(path);
@@ -29,6 +32,7 @@ namespace XFramework {
             }
             return ins;
         }
+
 #endif
     }
 }
