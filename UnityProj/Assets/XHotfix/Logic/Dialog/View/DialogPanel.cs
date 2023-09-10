@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
-using XFrame;
+using XFramework;
 
 namespace XHotfix {
     [PanelConfig("UI/Dialog/DialogPanel.prefab",PanelLayer.Window)]

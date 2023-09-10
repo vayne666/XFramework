@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bccbc3c37fe479145b0701bf6ed43d38, type: 3}
+  m_Name: GameConfig
+  m_EditorClassIdentifier: 
+  isEditorAsset: 1
+  isAllAsset: 0
+  updateMode: 0
+  logType: 3
+  language: 0
+  buildTime: 123123123
+  isLogPanel: 1
+  fakerLoading: 2

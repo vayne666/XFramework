@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
-using XFrame;
+using XFramework;
 namespace XHotfix {
     /// <summary>
     /// =======================工具生成代码，不要修改======================= 

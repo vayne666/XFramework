@@ -1,0 +1,58 @@
+XFrame
+	Core	基础类
+		Config	全局配置
+		Event	全局事件
+	BaseModule 基础模块
+		ResManager	资源管理
+		I18N		多语言
+	Module 上层模块
+		Audio		音频管理
+		Scene		场景管理
+		Patch		补丁管理
+		Pool		Go池子
+		Timer		定时器
+		Hotfix		热更模块
+	Compoent	挂的组件类
+		UI
+		Extension	拓展类
+		Util		工具类，随意调用
+
+	Launch
+		启动流程：初始化基础模块 初始化Res===>初始化I18N===>加载必备资源===>显示Loading===>进入补丁模块===>进入热更模块
+
+XEditor
+	AssetImport
+	Build
+		BuildAPP
+		BuildBundle
+	UI
+XHotFix
+	Core
+		UIManager
+	Util
+	Logic	具体业务逻辑
+		Login
+		Main
+		XXXX
+补丁更新流程
+	加载包内版本号===>加载本地版本号（没有就等于包内===>加载CND版本号===>版本号有变化===>检查是否大版本更新===>筛选要更新的文件===>开启更新
+
+
+
+打包文件的时候，按原始目录输出
+1.生成所有文件信息：文件名 MD5 大小
+2.根据信息生成Manifest文件
+	bundle:记录所有资源和依赖
+	raw:记录文件名到hash名的映射
+3.对比上一次拷贝文件到补丁目录：这时候文件名全改成hash名
+4.生成文件列表patchData文件名（hash）和文件大小
+
+
+更新流程
+检查buildtime是否允许更新
+对比包体内的APP版本与远端是否一致，不一致要强制更新包
+对比本地版本文件资源版本是否与远端一致，不一致就走更新流程
+对比本地patchData和远端patchData，找出远端有，但是本地没有的文件
+
+
+

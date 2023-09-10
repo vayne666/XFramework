@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.Events;
-using XFrame;
+using XFramework;
 
 namespace XHotfix {
 

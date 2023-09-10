@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0dbbab9c8eeff5545831431cda256548, type: 3}
+  m_Name: AssetImportSettings
+  m_EditorClassIdentifier: 
+  configPath: Assets/XFramework/EditorConfig/Import
+  assetImportSettingItems:
+  - path: Assets/UITex
+    assetType: 1
+    settingName: Tex_UITex
+    isUseRule: 1
+  - path: Assets/UIRes
+    assetType: 1
+    settingName: Tex_UIRes
+    isUseRule: 1
+  - path: Assets/Res/Texture
+    assetType: 1
+    settingName: Tex_Res
+    isUseRule: 1
+  - path: Assets
+    assetType: 1
+    settingName: Tex_Com
+    isUseRule: 1
+  - path: Assets/Res/Atlas
+    assetType: 2
+    settingName: Atlas_Com
+    isUseRule: 1
+  - path: Assets/Res/Sound/UI
+    assetType: 3
+    settingName: Audio_UI
+    isUseRule: 1
+  - path: Assets/Res/Sound/Bgm
+    assetType: 3
+    settingName: Audio_Bgm
+    isUseRule: 1

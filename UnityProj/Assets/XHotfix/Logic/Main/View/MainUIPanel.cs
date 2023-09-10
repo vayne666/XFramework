@@ -1,7 +1,7 @@
 
 
 namespace XHotfix {
-    [PanelConfig("UI/Main/MainWindow.prefab",PanelLayer.Window)]
+    [PanelConfig("UI/Main/MainUIPanel.prefab",PanelLayer.Window)]
     public partial class MainUIPanel : Panel {
         public override void OnInit() {
             base.OnInit();

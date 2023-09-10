@@ -1,6 +1,6 @@
-using XFrame;
+using XFramework;
 namespace XHotfix {
-    [PanelConfig("UI/Login/LoginWindow.prefab",PanelLayer.Window)]
+    [PanelConfig("UI/Login/LoginPanel.prefab",PanelLayer.Window)]
     public partial class LoginPanel : Panel {
         public override void OnInit() {
             base.OnInit();

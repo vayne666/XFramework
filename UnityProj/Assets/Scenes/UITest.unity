@@ -1209,7 +1209,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7876200138744887346, guid: bedc66bccc9cda048ac19c4cdcbd043f, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7876200138744887347, guid: bedc66bccc9cda048ac19c4cdcbd043f, type: 3}
       propertyPath: m_RootOrder

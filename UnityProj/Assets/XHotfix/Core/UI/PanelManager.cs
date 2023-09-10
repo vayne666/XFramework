@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 using UnityEngine.UI;
-using XFrame;
+using XFramework;
 
 namespace XHotfix {
     public class PanelManager : Singleton<PanelManager> {
