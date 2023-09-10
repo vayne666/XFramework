@@ -3,6 +3,7 @@ using System.IO;
 using UnityEngine.Networking;
 
 namespace XFramework {
+
     public class UnityWebLoader : ITick {
         private int maxReTryCount = 2;
         private int curRetryCount = 0; //当前重试的次数
@@ -21,7 +22,6 @@ namespace XFramework {
 
         public bool IsDone => req != null && req.isDone;
 
-
         public UnityWebLoader Init(WebFileInfo fileInfo,int reTryCount,int timeout = 3000) {
             this.fileInfo = fileInfo;
             maxReTryCount = reTryCount;
@@ -37,7 +37,6 @@ namespace XFramework {
             req?.Dispose();
             req?.SendWebRequest();
         }
-
 
         public void Tick() {
             if (req == null) return;
@@ -84,7 +83,6 @@ namespace XFramework {
                 FileUtil.Save(fileInfo.savePath,data);
                 Status = WebFileStatus.Success;
                 onComplete?.Invoke(this);
-
             } catch (IOException ex) {
                 XLog.Error($"save file IOException file{fileInfo.savePath},error:{ex.Message}");
                 Status = WebFileStatus.SaveError;

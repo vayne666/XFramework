@@ -1,13 +1,6 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
-
-/*
+﻿/*
 namespace XFrame {
     public class VirtualListView : MonoBehaviour {
-
         public ScrollRect scrollRect;
         public RectTransform content;
         public RectTransform template;
@@ -31,7 +24,6 @@ namespace XFrame {
         int maxLine;
         int maxNum;
         void Start() {
-
             Init();
         }
         private void Init() {
@@ -50,6 +42,7 @@ namespace XFrame {
                     scrollRect.horizontalNormalizedPosition = 0;
                     lastIndex = 0;
                     break;
+
                 case ListLayout.Vertical:
                     scrollRect.verticalNormalizedPosition = 1;
                     lastIndex = 0;
@@ -59,7 +52,6 @@ namespace XFrame {
                 Build(100);
             }
         }
-
 
         public void Build(int num) {
             maxLine = Mathf.CeilToInt((float)num / viewItemCount);
@@ -73,6 +65,7 @@ namespace XFrame {
                     w -= content.rect.size.x;
                     content.sizeDelta = new Vector2(w,content.sizeDelta.y);
                     break;
+
                 case ListLayout.Vertical:
                     //content.sizeDelta = new Vector2(0, h);
                     content.sizeDelta = new Vector2(content.sizeDelta.x,gridSize.y * maxLine + offset.y * (maxLine - 1));
@@ -85,12 +78,6 @@ namespace XFrame {
                 AddChild(i);
             }
         }
-
-
-
-
-
-
 
         private void OnValueChange(Vector2 pos) {
             switch (direction) {
@@ -109,7 +96,6 @@ namespace XFrame {
                     break;
             }
 
-
             var line = getCurScrollPerLineIndex();
             if (line == lastIndex) {
                 return;
@@ -118,7 +104,6 @@ namespace XFrame {
 
             AddLine(lastIndex > line,line);
             lastIndex = line;
-
         }
 
         private void AddLine(bool isHead,int line) {
@@ -142,7 +127,6 @@ namespace XFrame {
                 AddChild(realLine * viewItemCount + i,isHead);
             }
         }
-
 
         void AddChild(int idx,bool isHead = false) {
             if (idx >= maxNum) {
@@ -190,13 +174,13 @@ namespace XFrame {
                 case EnableType.Active:
                     item.SetActive(isShow);
                     break;
+
                 case EnableType.Pos:
                     var pos = isShow ? Vector3.zero : hidePos;
                     item.transform.position = pos;
                     break;
             }
         }
-
 
         private Vector2 GetLocalPosByIdx(int idx) {
             Vector2 pos = Vector2.zero;
@@ -207,6 +191,7 @@ namespace XFrame {
                     pos.y = -(idx % viewItemCount + 0.5f) * (gridSize.x + offset.y);
 
                     break;
+
                 case ListLayout.Vertical:
                     pos.x = (idx % viewItemCount + 0.5f) * (gridSize.x + offset.x);
                     pos.y = -(idx / viewItemCount + 0.5f) * (gridSize.x + offset.y);
@@ -214,12 +199,10 @@ namespace XFrame {
                     break;
             }
 
-
             return pos;
         }
 
         private int getCurScrollPerLineIndex() {
-
             switch (direction) {
                 case ListLayout.Horizontal: //水平方向
                     return Mathf.CeilToInt(Mathf.Abs(content.anchoredPosition.x) / (gridSize.x + offset.x));

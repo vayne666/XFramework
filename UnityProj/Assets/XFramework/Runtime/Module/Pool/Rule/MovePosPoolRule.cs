@@ -1,8 +1,8 @@
 ﻿using UnityEngine;
 
 namespace XFramework {
-    internal class MovePosPoolRule : IPoolRule {
 
+    internal class MovePosPoolRule : IPoolRule {
         private static Vector3 showPos = new(0,0,0);
         private static Vector3 hidePos = new(10000,10000,10000);
 

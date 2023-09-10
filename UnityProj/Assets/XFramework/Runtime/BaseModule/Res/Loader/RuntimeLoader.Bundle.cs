@@ -1,14 +1,12 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 
 namespace XFramework {
-    public partial class RuntimeLoader {
 
-        Dictionary<string,Bundle> allBundles = new();
-        List<Bundle> loadingBundles = new();
-        List<Bundle> unloadBundels = new();
+    public partial class RuntimeLoader {
+        private Dictionary<string,Bundle> allBundles = new();
+        private List<Bundle> loadingBundles = new();
+        private List<Bundle> unloadBundels = new();
 
         private Bundle LoadBundle(string assetName) {
             var bundleName = manifest.GetBundleName(assetName);
@@ -94,12 +92,12 @@ namespace XFramework {
                 bunle.Retain();
             }
         }
+
         private void RemoveLoadingBundle(Bundle bundle) {
             loadingBundles.Remove(bundle);
         }
 
         private void UnLoadBundle(string assetName) {
-
             var bundleName = manifest.GetBundleName(assetName);
             if (string.IsNullOrEmpty(bundleName)) {
                 XLog.Error($"Not Find Bundle:{bundleName},assetNmae:{assetName}");
@@ -151,8 +149,6 @@ namespace XFramework {
                     i--;
                 }
             }
-
-
         }
     }
 }

@@ -1,8 +1,9 @@
 ﻿using System;
 using System.IO;
-using UnityEngine;
 using UnityEngine.Networking;
+
 namespace XFramework {
+
     public class UnityWebRangeLoader : DownloadHandlerScript, ITick, IReference {
         public const string TempName = "temp";
 
@@ -12,9 +13,8 @@ namespace XFramework {
         private UnityWebRequest req;
         public WebFileInfo fileInfo;
         private string tempPath;
-        FileStream fileStream;
+        private FileStream fileStream;
         private ulong fileLength;
-
 
         public WebFileStatus Status { get; private set; }
         public string ErrorMsg => req.error;
@@ -23,7 +23,6 @@ namespace XFramework {
         public Action<UnityWebRangeLoader> OnError;
         public Action<UnityWebRangeLoader> OnComplete;
         public Action<ulong,ulong> OnProgress;
-
 
         public UnityWebRangeLoader() : base(new byte[1024 * 200]) {
         }
@@ -141,6 +140,7 @@ namespace XFramework {
         protected override void CompleteContent() {
             DownloadComplete();
         }
+
         private long CheckTempFile() {
             if (File.Exists(tempPath)) {
                 FileInfo fileInfo = new FileInfo(tempPath);
@@ -148,6 +148,7 @@ namespace XFramework {
             }
             return 0;
         }
+
         private void SaveFile() {
             if (fileStream != null) {
                 fileStream.Flush();
@@ -156,6 +157,5 @@ namespace XFramework {
                 fileStream = null;
             }
         }
-
     }
 }

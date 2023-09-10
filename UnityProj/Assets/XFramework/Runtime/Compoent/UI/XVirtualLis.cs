@@ -1,7 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
 /*
 namespace XFrame {
     public class XList1 : MonoBehaviour {
@@ -17,7 +13,6 @@ namespace XFrame {
         }
 
         private void Start() {
-
         }
 
         public void Build(int num) {

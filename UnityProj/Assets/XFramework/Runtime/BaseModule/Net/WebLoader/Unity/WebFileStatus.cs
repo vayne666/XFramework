@@ -1,4 +1,5 @@
 ﻿namespace XFramework {
+
     public enum WebFileStatus {
         None = 0,
         DownLoading,

@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 
 namespace XFramework {
-    public partial class RuntimeLoader : IResLoader {
 
-        ResManifest manifest;
+    public partial class RuntimeLoader : IResLoader {
+        private ResManifest manifest;
 
         public void Init() {
             manifest = ResManifest.Ins;
@@ -33,13 +33,11 @@ namespace XFramework {
             UnLoadAsset(assetName);
         }
 
-
         public byte[] LoadRawAsset(string assetName) {
             return ResUtil.LoadRawAsset(assetName);
         }
 
         public void LoadRawAssetAsync(string assetName,Action<byte[]> onComplete) {
-
         }
 
         public void LoadScene(string assetName) {
@@ -52,11 +50,10 @@ namespace XFramework {
             });
         }
 
-
-
         public void UnLoadScene(string assetName) {
             UnLoadBundle(assetName);
         }
+
         public void Tick() {
             TickBundle();
             TickAsset();

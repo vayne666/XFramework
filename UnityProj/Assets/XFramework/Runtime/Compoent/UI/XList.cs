@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.Security.Policy;
 using UnityEngine;
 
 namespace XFramework {
+
     public enum ListLayout {
         Horizontal,
         Vertical,
@@ -22,24 +22,30 @@ namespace XFramework {
         Scale,
     }
 
-
     [RequireComponent(typeof(RectTransform))]
     public class XList : MonoBehaviour {
+
         [HideInInspector]
         public static Vector3 hidePos = new(20000,20000,20000);
+
         public RectTransform item;
         public Vector2 size;
         public Vector2 space;
+
         [Header("水平代表固定行,垂直代表固定列")]
         public int row;
+
         public ListLayout layout;
         public EnableType enableType;
         public bool isReSize;
+
         [HideInInspector]
         public Action<int,GameObject> onRefreshItem;
+
         private List<RectTransform> objs;
         private int realRow, realColumn;
         private RectTransform rectTransform;
+
         private void Awake() {
             if (!Check()) return;
             rectTransform = GetComponent<RectTransform>();
@@ -61,7 +67,6 @@ namespace XFramework {
             this.layout = layout;
             BuildInternal(count);
         }
-
 
         private void BuildInternal(int count) {
             if (!Check()) return;
@@ -114,10 +119,8 @@ namespace XFramework {
                 int start = objs.Count;
                 for (int i = start; i < count; i++) {
                     objs.Add(GameObject.Instantiate(item,transform));
-
                 }
             }
-
         }
 
         private bool Check() {
@@ -133,10 +136,12 @@ namespace XFramework {
                 case EnableType.Active:
                     item.gameObject.SetActive(isShow);
                     break;
+
                 case EnableType.Pos:
                     var pos = isShow ? Vector3.zero : hidePos;
                     item.anchoredPosition = pos;
                     break;
+
                 case EnableType.Scale:
                     var scale = isShow ? 1f : 0f;
                     item.localScale = new Vector3(scale,scale,scale);
@@ -151,20 +156,23 @@ namespace XFramework {
             rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,maxY);
         }
 
-
 #if UNITY_EDITOR
+
         [ContextMenu("Build50")]
         private void Build50() {
             if (Application.isPlaying) Build(50);
         }
+
         [ContextMenu("Build20")]
         private void Build20() {
             if (Application.isPlaying) Build(20);
         }
+
         [ContextMenu("Build10")]
         private void Build10() {
             if (Application.isPlaying) Build(10);
         }
+
 #endif
     }
 }

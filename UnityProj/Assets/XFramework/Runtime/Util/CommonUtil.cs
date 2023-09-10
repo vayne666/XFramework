@@ -1,6 +1,7 @@
 using System;
 
 namespace XFramework {
+
     public class CommonUtil {
 
         public static bool IsEditor() {
@@ -22,6 +23,5 @@ namespace XFramework {
         public static float Kb2Mb(long num) {
             return (float)Math.Round(num / 1024.0f,2);
         }
-
     }
 }

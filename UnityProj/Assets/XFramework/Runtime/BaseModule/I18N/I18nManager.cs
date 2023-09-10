@@ -3,10 +3,11 @@ using System.IO;
 using UnityEngine;
 
 namespace XFramework {
+
     [Manager]
     public class I18nManager : Manager<I18nManager>, IManager, ILog {
         public const byte Flag = 32;
-        readonly Dictionary<string,string> id2Text = new();
+        private readonly Dictionary<string,string> id2Text = new();
 
         public string Tag => nameof(I18nManager);
 
@@ -14,6 +15,7 @@ namespace XFramework {
             //读取两份配置 先读resource, 再读cache，后者可以替换前者
             LoadInstallData();
         }
+
         public string GetText(string key) {
             string str = string.Empty;
             id2Text.TryGetValue(key,out str);
@@ -68,9 +70,6 @@ namespace XFramework {
                 //XLog.Info($"ParseLine : input: {str} key:{key}|value:{value}");
                 return;
             }
-
         }
-
-
     }
 }

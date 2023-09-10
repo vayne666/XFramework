@@ -1,7 +1,9 @@
 using UnityEngine;
 
 namespace XFramework {
+
     public static class TransformExt {
+
         public static T GetOrAddComponent<T>(this Transform transform) where T : Component {
             if (transform != null) {
                 var component = transform.GetComponent<T>() ?? transform.gameObject.AddComponent<T>();
@@ -9,7 +11,6 @@ namespace XFramework {
             }
             return null;
         }
-
 
         #region Set Pos
 
@@ -31,7 +32,6 @@ namespace XFramework {
             transform.position = position;
         }
 
-
         public static void SetLocalPosX(this Transform transform,float x) {
             var localPosition = transform.localPosition;
             localPosition = new Vector3(x,localPosition.y,localPosition.z);
@@ -50,8 +50,7 @@ namespace XFramework {
             transform.localPosition = localPosition;
         }
 
-        #endregion
-
+        #endregion Set Pos
 
         public static void SetLayer(this Transform transform,int layer) {
             foreach (var item in transform.GetComponentsInChildren<Transform>()) {

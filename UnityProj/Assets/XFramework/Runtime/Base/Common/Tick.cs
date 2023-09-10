@@ -1,8 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
 namespace XFramework {
+
     public class Tick {
         public XEvent OnTick { get; set; }
 
@@ -13,12 +10,14 @@ namespace XFramework {
         public XEvent OnFixedTick { get; set; }
 
         private int tickCount;
+
         public Tick() {
             OnTick = new XEvent(16);
             OnTick5 = new XEvent();
             OnTick10 = new XEvent();
             OnFixedTick = new XEvent();
         }
+
         public void Update() {
             tickCount++;
             OnTick.Invoke();

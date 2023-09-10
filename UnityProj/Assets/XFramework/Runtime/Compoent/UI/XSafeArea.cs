@@ -1,8 +1,7 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace XFramework {
+
     public class XSafeArea : MonoBehaviour {
         public static Rect SafeArea { get; set; }
         private static bool isLandSpace = true;
@@ -11,9 +10,7 @@ namespace XFramework {
             SafeArea = NativeHelp.GetSafeArea();
         }
 
-
-
-        RectTransform rectTransform;
+        private RectTransform rectTransform;
 
         private void Awake() {
             rectTransform = this.GetComponent<RectTransform>();
@@ -37,11 +34,4 @@ namespace XFramework {
             rectTransform.anchorMax = anchorMax;
         }
     }
-
-
-
-
-
-
-
 }

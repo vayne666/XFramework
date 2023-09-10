@@ -5,6 +5,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace XFramework {
+
     public class XButton : Button {
         public static Action<string> OnPlayAudio;
         public bool isScale = true;
@@ -12,6 +13,7 @@ namespace XFramework {
         public float clickInterval = 0.2f;
         private float lastClickTime = 0;
         public string audioName;
+
         public override void OnPointerDown(PointerEventData eventData) {
             base.OnPointerDown(eventData);
             if (isScale) {

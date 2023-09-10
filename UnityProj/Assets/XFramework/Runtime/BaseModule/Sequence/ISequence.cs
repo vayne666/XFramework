@@ -1,5 +1,4 @@
-﻿
-namespace XFramework {
+﻿namespace XFramework {
 
     public enum SequenceStatus {
         None = 0,
@@ -8,12 +7,11 @@ namespace XFramework {
         Error,
     }
 
-
     public interface ITask {
         public SequenceStatus SequenceStatus { get; }
+
         public void Run();
+
         public void Loop();
-
-
     }
 }

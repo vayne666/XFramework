@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 
 namespace XFramework {
+
     [Manager]
     public class TimerMgr : Manager<TimerMgr>, IManager, ILog {
         public string Tag => nameof(TimerMgr);
@@ -9,6 +10,7 @@ namespace XFramework {
 
         private static long AllocUseId => allocUseId++;
         public List<Timer> useTimer = new List<Timer>(128);
+
         public void OnCreate() {
             XEngine.Tick.OnTick += Tick;
         }
@@ -55,6 +57,5 @@ namespace XFramework {
                 }
             }
         }
-
     }
 }

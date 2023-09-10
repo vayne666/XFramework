@@ -1,28 +1,20 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 using UnityEngine.Networking;
 
 namespace XFramework {
+
     public class HttpManager : Singleton<HttpManager> {
-
-
-
         public int TimeOut { get; set; } = 3000;
 
-
         public void Tick() {
-
         }
 
         public void Get(string url,Action<string> onComplete,Action<long,string> onError) {
-
         }
 
         public void Post(string url,string content,Action<string> onComplete,Action<long,string> onError) {
         }
-
 
         private IEnumerator GetUrl(string url,Action<string> onComplete,Action<string> onError) {
             using UnityWebRequest www = UnityWebRequest.Get(url);
@@ -45,4 +37,3 @@ namespace XFramework {
         }
     }
 }
-

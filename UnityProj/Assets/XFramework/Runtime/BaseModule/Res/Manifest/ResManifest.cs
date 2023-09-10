@@ -1,11 +1,14 @@
 ﻿using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+
 namespace XFramework {
+
     public class ResManifest : Singleton<ResManifest>, IResManifest {
-        readonly Dictionary<string,string> assetName2BundleName = new();
-        readonly Dictionary<string,string[]> bundleDependencies = new();
-        Dictionary<string,string> rawAsset;
+        private readonly Dictionary<string,string> assetName2BundleName = new();
+        private readonly Dictionary<string,string[]> bundleDependencies = new();
+        private Dictionary<string,string> rawAsset;
+
         public ResManifest() {
             var appMainfest = Resources.Load<TextAsset>(Path.GetFileNameWithoutExtension(AppConst.Manifest));
             if (appMainfest != null) {
@@ -35,6 +38,7 @@ namespace XFramework {
             }
             DeserializableData(data);
         }
+
         public void DeserializableData(byte[] data) {
             using (ByteBuff buff = new(data)) {
                 var len = buff.ReadInt();
@@ -53,7 +57,6 @@ namespace XFramework {
                             assetName2BundleName[item] = bundleName;
                         }
                     }
-
                 }
                 rawAsset = new Dictionary<string,string>(rawLen);
                 for (int i = 0; i < rawLen; i++) {
@@ -82,7 +85,4 @@ namespace XFramework {
             return null;
         }
     }
-
-
-
 }

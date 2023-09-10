@@ -32,10 +32,8 @@ namespace XFramework {
         SaveFileError, //保存文件异常，空间不足
     }
 
-
     [Manager]
     public class VersionMgr : Manager<VersionMgr>, IManager, ILog {
-
         public Action<UpdateType> onCheckUpdate;
         public Action<UpdateErrorType> onError;
         public Action onComplete;
@@ -43,22 +41,23 @@ namespace XFramework {
         public Action<int,int> onCountProgress;
         public Action<UpdateStatus> onStatusChange;
 
-
         //正式显示的版本号
         //{installVersion.appBaseVersion}.{installVersion.appBaseVersion.appVersion}.{serverVersion.resVersion}
-        string cdnUrl;
-        UnityWebRequest request;
-        UpdateStatus updateStatus;
-        VersionData installVersion, localVersion, serverVersion;
-        PatchData localPatchData, serverPatchData;
-        UnityWebLoaderGroup webLoaderGroup;
-        List<WebFileInfo> downLoadFiles;
-        bool isSaveVersion;
-        bool isDownFullPackge;
-        string patchDataStr;
-        public void OnCreate() {
+        private string cdnUrl;
 
+        private UnityWebRequest request;
+        private UpdateStatus updateStatus;
+        private VersionData installVersion, localVersion, serverVersion;
+        private PatchData localPatchData, serverPatchData;
+        private UnityWebLoaderGroup webLoaderGroup;
+        private List<WebFileInfo> downLoadFiles;
+        private bool isSaveVersion;
+        private bool isDownFullPackge;
+        private string patchDataStr;
+
+        public void OnCreate() {
         }
+
         public string Tag => "VersionMgr";
 
         public bool SetServerVersion(string data) {
@@ -74,37 +73,47 @@ namespace XFramework {
             }
         }
 
-        void Update() {
+        private void Update() {
             switch (updateStatus) {
                 case UpdateStatus.None:
                     break;
+
                 case UpdateStatus.CheckAppInfo:
                     CheckAppInfo();
                     break;
+
                 case UpdateStatus.CheckLocalVersion:
                     CheckLocalVersion();
                     break;
+
                 case UpdateStatus.CheckServerVersion:
                     CheckServerVersion();
                     break;
+
                 case UpdateStatus.VersionCompare:
                     VersionCompare();
                     break;
+
                 case UpdateStatus.CheckPatch:
                     CheckPatch();
                     break;
+
                 case UpdateStatus.DownLoadUpdateFile:
                     DownLoadUpdateFile();
                     break;
+
                 case UpdateStatus.UpdateComplete:
                     UpdateComplete();
                     break;
+
                 case UpdateStatus.PreloadAsset:
                     PreloadAsset();
                     break;
+
                 case UpdateStatus.AllComplete:
                     AllComplete();
                     break;
+
                 case UpdateStatus.UpdateFailed:
                     break;
             }
@@ -125,7 +134,6 @@ namespace XFramework {
             } else {
                 ChangeStatus(UpdateStatus.CheckLocalVersion);
             }
-
         }
 
         private void CheckLocalVersion() {
@@ -156,9 +164,11 @@ namespace XFramework {
                 case UpdateType.None:
                     ChangeStatus(UpdateStatus.UpdateComplete);
                     break;
+
                 case UpdateType.Res:
                     ChangeStatus(UpdateStatus.CheckPatch);
                     break;
+
                 case UpdateType.Force:
                     ChangeStatus(UpdateStatus.None);
                     break;
@@ -181,9 +191,7 @@ namespace XFramework {
             } else {
                 OnUpdateError(UpdateErrorType.NetworkError,request.error);
             }
-
         }
-
 
         private void DownLoadUpdateFile() {
             if (webLoaderGroup == null) {
@@ -205,7 +213,6 @@ namespace XFramework {
                 PlayerPrefs.Save();
             }
 
-
             ChangeStatus(UpdateStatus.PreloadAsset);
         }
 
@@ -213,7 +220,6 @@ namespace XFramework {
             ResManifest.Ins.LoadLocalManifest();
             I18nManager.Ins.LoadLocalData();
             ChangeStatus(UpdateStatus.AllComplete);
-
         }
 
         private void AllComplete() {
@@ -238,7 +244,6 @@ namespace XFramework {
                 ChangeStatus(UpdateStatus.UpdateComplete);
             }
         }
-
 
         private void LoadInstallVersion() {
             var text = Resources.Load<TextAsset>(Path.GetFileNameWithoutExtension(AppConst.VersionName));
@@ -265,7 +270,6 @@ namespace XFramework {
                 this.Info("下载完成包更新");
                 isDownFullPackge = true;
                 return UpdateType.Res;
-
             }
             return UpdateType.None;
         }
@@ -326,22 +330,24 @@ namespace XFramework {
         }
 
         #region Download Event
+
         private void OnDownloadComplete() {
             FileUtil.Save(AppConst.CachePath + AppConst.PatchData,patchDataStr);
             ChangeStatus(UpdateStatus.UpdateComplete);
         }
+
         private void OnDownloadError() {
             OnUpdateError(UpdateErrorType.NetworkError,"OnDownloadError");
         }
+
         private void OnSizeProgress(long cur,long total) {
             onProgress?.Invoke(cur,total);
         }
 
         private void OnCountProgress(int cur,int total) {
-
         }
-        #endregion
 
+        #endregion Download Event
 
         private bool CheckFullPackage() {
             if (!GameConfig.Ins.isAllAsset) {
@@ -350,7 +356,5 @@ namespace XFramework {
 
             return false;
         }
-
-
     }
 }

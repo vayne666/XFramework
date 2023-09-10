@@ -1,7 +1,9 @@
 using UnityEngine;
 
 namespace XFramework {
+
     public static class GameObjectExt {
+
         public static void DestroySelf(this GameObject go) {
             Object.Destroy(go);
         }
@@ -22,7 +24,6 @@ namespace XFramework {
             }
 
             return component;
-
         }
     }
 }

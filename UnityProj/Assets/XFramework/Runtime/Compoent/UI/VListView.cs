@@ -1,12 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
-/*
+﻿/*
 namespace XFrame {
-
     public class VListView : MonoBehaviour {
-
         public ScrollRect scrollRect;
         public RectTransform content;
         public RectTransform template;
@@ -45,6 +39,7 @@ namespace XFrame {
                 case ListLayout.Horizontal:
                     scrollRect.horizontalNormalizedPosition = 0;
                     break;
+
                 case ListLayout.Vertical:
                     scrollRect.verticalNormalizedPosition = 1;
                     break;
@@ -55,9 +50,7 @@ namespace XFrame {
         }
 
         private void AddChildByRow(int row) {
-
             if (items.Count > (row + 1) * column) {
-
             }
 
             var real = row + 3;
@@ -88,6 +81,7 @@ namespace XFrame {
                 case ListLayout.Horizontal:
                     content.sizeDelta = new Vector2(w,h);
                     break;
+
                 case ListLayout.Vertical:
                     content.sizeDelta = new Vector2(0,h);
                     break;
@@ -120,12 +114,12 @@ namespace XFrame {
                     pos.y = -(idx % realRow + 0.5f) * (size.x + offset.y);
 
                     break;
+
                 case ListLayout.Vertical:
                     pos.x = (idx % realCol + 0.5f) * (size.x + offset.x);
                     pos.y = -(idx / realCol + 0.5f) * (size.x + offset.y);
                     break;
             }
-
 
             return pos;
         }
@@ -134,6 +128,7 @@ namespace XFrame {
                 case EnableType.Active:
                     item.SetActive(isShow);
                     break;
+
                 case EnableType.Pos:
                     var pos = isShow ? Vector3.zero : hidePos;
                     item.transform.position = pos;

@@ -3,17 +3,19 @@ using System.Collections.Generic;
 using UnityEngine;
 
 namespace XFramework {
+
     [Manager]
     public class AudioManager : Manager<AudioManager>, IManager, ILog {
         public const string SoundVolumeKey = "SoundVolumeKey";
         public const string MusicVolumeKey = "MusicVolumeKey";
         public string Tag => nameof(AudioManager);
-        IResLoader resLoader;
+        private IResLoader resLoader;
 
         #region Volume
 
         private float soundVolume;
         private float musicVolume;
+
         public float SoundVolume {
             get => soundVolume;
             set {
@@ -24,6 +26,7 @@ namespace XFramework {
                 PlayerPrefs.SetFloat(SoundVolumeKey,value);
             }
         }
+
         public float MusicVolume {
             get => musicVolume;
             set {
@@ -33,7 +36,7 @@ namespace XFramework {
             }
         }
 
-        #endregion
+        #endregion Volume
 
         private long audioGuid = 0;
 
@@ -41,16 +44,15 @@ namespace XFramework {
             get { return audioGuid++; }
         }
 
-
         private GameObject root;
         public int poolMaxCount = 5;   //缓存池最大缓存个数
-        Dictionary<int,Dictionary<string,AudioClip>> layerClips = new();    //原始资源
-        Dictionary<string,AudioClip> clips = new();
-        Queue<AudioItem> unUseAudioItems = new();   //缓存池子
-        List<AudioItem> useItemList = new();    //播放中
+        private Dictionary<int,Dictionary<string,AudioClip>> layerClips = new();    //原始资源
+        private Dictionary<string,AudioClip> clips = new();
+        private Queue<AudioItem> unUseAudioItems = new();   //缓存池子
+        private List<AudioItem> useItemList = new();    //播放中
 
-        string musicName;
-        AudioItem musicItem;
+        private string musicName;
+        private AudioItem musicItem;
 
         public void OnCreate() {
             root = new GameObject("AudioManager");
@@ -61,6 +63,7 @@ namespace XFramework {
             musicItem = new AudioItem(root.AddComponent<AudioSource>());
             XEngine.Tick.OnTick10 += Update;
         }
+
         public long PlayAudio(string name,int layer = 0) {
             if (soundVolume == 0) return -1;
             var item = GetAudioItem();
@@ -120,8 +123,9 @@ namespace XFramework {
                 layerDic.Clear();
             }
         }
-        float curtime = 0;
-        float maxTime = 1;  //限制遍历频率
+
+        private float curtime = 0;
+        private float maxTime = 1;  //限制遍历频率
 
         private void Update() {
             curtime += Time.deltaTime;
@@ -146,6 +150,7 @@ namespace XFramework {
             }
             return item;
         }
+
         private void RemoveAudioItem(AudioItem item) {
             item.Reset();
             if (unUseAudioItems.Count >= poolMaxCount) {
@@ -171,7 +176,6 @@ namespace XFramework {
             }
         }
 
-
         private void GetAudioClipAsync(string name,Action<AudioClip> onComplete) {
             if (clips.TryGetValue(name,out var clip)) {
                 onComplete?.Invoke(clip);
@@ -182,16 +186,7 @@ namespace XFramework {
                 });
             }
         }
-
-
     }
-
-
-
-
-
-
-
 
     public class AudioInfo {
         public string name;
@@ -199,9 +194,7 @@ namespace XFramework {
         public AudioClip audioClip;
     }
 
-
     public class AudioItem {
-
         public AudioSource audioSource;
         public long id;
         public int layer;
@@ -216,19 +209,16 @@ namespace XFramework {
                     if (value == 0) {
                         audioSource.Stop();
                     }
-
                 }
             }
         }
 
         public AudioItem() {
-
         }
 
         public AudioItem(AudioSource audioSource) {
             this.audioSource = audioSource;
         }
-
 
         public void Play(AudioClip clip,float volume) {
             audioSource.clip = clip;
@@ -240,6 +230,7 @@ namespace XFramework {
         public void Stop() {
             audioSource.Stop();
         }
+
         public void Pause() {
             audioSource.Pause();
         }
@@ -257,17 +248,13 @@ namespace XFramework {
         public virtual void Clear() {
             GameObject.Destroy(audioSource);
         }
-
-
     }
 
-
     public class FollowAudioItem : AudioItem, ITick {
-
         private GameObject go;
         private Transform transform;
         private Transform target;
-        Vector3 offSet;
+        private Vector3 offSet;
 
         public FollowAudioItem(Transform target) {
             this.target = target;

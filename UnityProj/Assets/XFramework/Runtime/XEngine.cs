@@ -5,19 +5,21 @@ using System.Threading;
 using UnityEngine;
 
 namespace XFramework {
+
     public class XEngine : MonoBehaviour, ILog {
         public string Tag => "XEngine";
         public static IResLoader ResLoader { get; private set; }
         public static Tick Tick { get; private set; }
         private static SynchronizationContext mainThreadContext;
         private static readonly Dictionary<string,IManager> managers = new();
+
         private void Awake() {
             Init();
         }
+
         private void Update() {
             ResLoader.Tick();
             Tick.Update();
-
         }
 
         private void FixedUpdate() {
@@ -65,16 +67,15 @@ namespace XFramework {
                 manager = new T();
                 manager.OnCreate();
                 managers.Add(name,manager);
-
             }
             return (T)manager;
         }
+
         public static T GetManager<T>() where T : IManager, new() {
             var name = typeof(T).FullName;
             managers.TryGetValue(name,out var manager);
             return (T)manager;
         }
-
 
         #region MainThred
 
@@ -90,16 +91,13 @@ namespace XFramework {
             mainThreadContext.Send((t) => { callBack?.Invoke(arg,arg1); },null);
         }
 
-        #endregion
+        #endregion MainThred
 
         private void OnApplicationFocus(bool focus) {
-
         }
 
         private void OnApplicationPause(bool pause) {
-
         }
-
 
         public static void Quit(int exitCode = 0) {
 #if UNITY_EDITOR
@@ -111,7 +109,4 @@ namespace XFramework {
 #endif
         }
     }
-
-
-
 }

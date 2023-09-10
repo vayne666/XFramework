@@ -1,8 +1,8 @@
 ﻿using UnityEngine;
 
 namespace XFramework {
-    public class Bundle : ResObj {
 
+    public class Bundle : ResObj {
         public AssetBundle bundle;
 
         public AsyncRequest request;
@@ -15,13 +15,13 @@ namespace XFramework {
                 return request != null && request.IsDone && notLoadedDepCount == 0;
             }
         }
+
         public override float Progress {
             get {
                 if (bundle != null) return 1f;
                 return request != null ? request.Progress : 0f;
             }
         }
-
 
         public override void LoadComplete() {
             if (request != null) {
@@ -35,8 +35,6 @@ namespace XFramework {
             bundle?.Unload(true);
             request = null;
         }
-
-
 
         public static Bundle Create(string id) {
             var bundle = ReferencePool.Get<Bundle>();
@@ -81,6 +79,5 @@ namespace XFramework {
             if (bundle != null) return bundle.LoadAssetAsync(name);
             return null;
         }
-
     }
 }

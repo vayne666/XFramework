@@ -2,8 +2,9 @@ using System;
 using System.Collections.Generic;
 
 namespace XFramework {
+
     public class ReferencePool {
-        private static readonly Dictionary<Type, ObjectPoolItem> Type2ObjPools = new();
+        private static readonly Dictionary<Type,ObjectPoolItem> Type2ObjPools = new();
 
         public static T Get<T>() where T : IReference, new() {
             return GetPool(typeof(T)).Get<T>();
@@ -16,7 +17,7 @@ namespace XFramework {
         /// <typeparam name="T"></typeparam>
         /// <returns></returns>
         public static T Get<T>(int capacity) where T : IReference, new() {
-            return GetPool(typeof(T), capacity).Get<T>();
+            return GetPool(typeof(T),capacity).Get<T>();
         }
 
         public static void Return(IReference obj) {
@@ -39,8 +40,8 @@ namespace XFramework {
             Type2ObjPools.Clear();
         }
 
-        private static ObjectPoolItem GetPool(Type type, int capacity = 0) {
-            if (Type2ObjPools.TryGetValue(type, out var pool)) return pool;
+        private static ObjectPoolItem GetPool(Type type,int capacity = 0) {
+            if (Type2ObjPools.TryGetValue(type,out var pool)) return pool;
             pool = new ObjectPoolItem();
             pool.Init(capacity);
             Type2ObjPools[type] = pool;

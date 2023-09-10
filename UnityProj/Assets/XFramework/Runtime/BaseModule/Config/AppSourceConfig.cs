@@ -1,15 +1,16 @@
-using System.IO;
 using System.Collections.Generic;
-using UnityEngine;
+using System.IO;
 using UnityEditor;
+using UnityEngine;
 
 namespace XFramework {
+
     /// <summary>
     /// StreamingAssets文件列表
     /// </summary>
     public class AppSourceConfig : Singleton<AppSourceConfig> {
-
         private Dictionary<string,string> appSourceFiles;
+
         public AppSourceConfig() {
             appSourceFiles = new Dictionary<string,string>();
             var text = Resources.Load<TextAsset>(Path.GetFileNameWithoutExtension(AppConst.AppSource));
@@ -34,6 +35,7 @@ namespace XFramework {
         }
 
 #if UNITY_EDITOR
+
         public static void WriteAppSource(string content) {
             var path = AppConst.ResourcesPath + AppConst.AppSource;
             File.WriteAllText(path,content);

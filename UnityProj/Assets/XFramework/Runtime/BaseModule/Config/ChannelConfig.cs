@@ -1,12 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
-using UnityEngine;
 
 namespace XFramework {
+
     public class ChannelConfig : GlobalConfig<ChannelConfig> {
         public string curChannel;
 
         private Channel current;
+
         public Channel Current {
             get {
                 if ((current == null || string.IsNullOrEmpty(current.channelName)) && channels != null && !string.IsNullOrEmpty(curChannel)) {
@@ -36,5 +37,4 @@ namespace XFramework {
         public string webUrl;   //
         public string logUrl;   //日志上传地址
     }
-
 }

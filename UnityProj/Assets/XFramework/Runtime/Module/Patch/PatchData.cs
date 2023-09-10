@@ -1,21 +1,22 @@
-﻿
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+
 namespace XFramework {
+
     public class PatchData {
+
         //public List<WebFileInfo> files;
         public List<PathchFileInfo> files;
+
         //public string data;
 
         public PatchData() {
         }
-
 
         public PatchData(List<PathchFileInfo> files) {
             this.files = files;
         }
 
         public void Serializable() {
-
         }
 
         public void Deserializable(string data) {
@@ -58,7 +59,6 @@ namespace XFramework {
             return false;
         }
 
-
         public PathchFileInfo GetFileInfoByName(string name) {
             if (files != null) {
                 foreach (var item in files) {
@@ -76,7 +76,6 @@ namespace XFramework {
             }
             return null;
         }
-
     }
 
     public class PathchFileInfo {
@@ -85,8 +84,8 @@ namespace XFramework {
         public long size;
 
         public PathchFileInfo() {
-
         }
+
         public PathchFileInfo(string name,string hash,long size) {
             this.name = name;
             this.hash = hash;
@@ -94,5 +93,3 @@ namespace XFramework {
         }
     }
 }
-
-

@@ -1,5 +1,7 @@
 ﻿using UnityEngine;
+
 namespace XFramework {
+
     public class Launch : MonoBehaviour, ILog {
         public string Tag => nameof(Launch);
 
@@ -29,18 +31,20 @@ namespace XFramework {
                         AfterUpdate();
                     }
                     break;
+
                 case UpdateMode.Init:
                     StartUpdate();
                     break;
+
                 case UpdateMode.Play:
                     break;
+
                 default:
                     break;
             }
         }
 
         private void OnDestroy() {
-
         }
 
         private void StartUpdate() {
@@ -69,7 +73,6 @@ namespace XFramework {
             Application.Quit();
         }
 
-
         #region UPDATE EVENT
 
         private void OnForceUpdate() {
@@ -81,9 +84,11 @@ namespace XFramework {
                 case UpdateErrorType.NotNetWork:
                     LaunchView.Ins.ShowDialog("Version_NotNetWork",Application.Quit);
                     break;
+
                 case UpdateErrorType.NetworkError:
                     LaunchView.Ins.ShowDialog("Version_NetworkError",Application.Quit);
                     break;
+
                 case UpdateErrorType.SaveFileError:
                     LaunchView.Ins.ShowDialog("Version_SaveFileError",Application.Quit);
                     break;
@@ -100,12 +105,9 @@ namespace XFramework {
             LaunchView.Ins.SetLoadingProgress(cur,total);
         }
 
-        #endregion
-
+        #endregion UPDATE EVENT
 
         public void TestTick() {
         }
     }
-
-
 }

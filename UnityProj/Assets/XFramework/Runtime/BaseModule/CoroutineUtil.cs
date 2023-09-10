@@ -2,8 +2,8 @@ using System.Collections;
 using UnityEngine;
 
 namespace XFramework {
-    public class CoroutineUtil : SingletonMono<CoroutineUtil> {
 
+    public class CoroutineUtil : SingletonMono<CoroutineUtil> {
         public static MonoBehaviour Mono { get { return Ins; } }
 
         public static Coroutine Run(IEnumerator routine) {

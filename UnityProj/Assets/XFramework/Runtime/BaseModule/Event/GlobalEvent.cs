@@ -1,8 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+
 namespace XFramework {
+
     public class GlobalEvent : Singleton<GlobalEvent> {
         private readonly Dictionary<string,XEventBase> events;
+
         public GlobalEvent() {
             events = new Dictionary<string,XEventBase>(128);
         }
@@ -49,7 +52,8 @@ namespace XFramework {
             evn.Add(handler);
         }
 
-        #endregion
+        #endregion Subscribe
+
         #region UnSubscribe
 
         public void UnSubscribe(string name,Action handler) {
@@ -71,6 +75,7 @@ namespace XFramework {
         public void UnSubscribe<T, T1, T3, T4>(string name,Action<T,T1,T3,T4> handler) {
             UnSubscribe(name,(Delegate)handler);
         }
+
         public void UnSubscribeAll(string name) {
             if (events.TryGetValue(name,out XEventBase evn)) {
                 evn.RemoveAll();
@@ -88,7 +93,8 @@ namespace XFramework {
             }
         }
 
-        #endregion
+        #endregion UnSubscribe
+
         #region Publish
 
         public void Publish(string name) {

@@ -1,4 +1,5 @@
 ﻿namespace XFramework {
+
     public class WebFileInfo {
         public string url;
         public string savePath;
@@ -11,12 +12,12 @@
             this.savePath = string.Empty;
             this.fileHash = string.Empty;
         }
+
         public WebFileInfo(string url,string savePath,long fileSize,string fileHash) {
             this.url = url;
             this.savePath = savePath;
             this.fileSize = fileSize;
             this.fileHash = fileHash;
         }
-
     }
 }

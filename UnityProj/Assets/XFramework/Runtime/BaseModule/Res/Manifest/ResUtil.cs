@@ -2,6 +2,7 @@
 using UnityEngine;
 
 namespace XFramework {
+
     public class ResUtil {
 
         public static AssetBundle CreateBundle(string name) {
@@ -18,7 +19,6 @@ namespace XFramework {
             return request;
         }
 
-
         public static string GetBundlePath(string name) {
             var path = AppConst.CachePath + name;
             if (File.Exists(path)) {
@@ -30,7 +30,6 @@ namespace XFramework {
             }
             return string.Empty;
         }
-
 
         public static UnityEngine.Object LoadAsset(Bundle bundle,string assetNmae) {
             if (bundle == null) return null;
@@ -48,7 +47,6 @@ namespace XFramework {
             return bundle.LoadAssetAsync(assetNmae);
         }
 
-
         public static byte[] LoadRawAsset(string name) {
             var path = name;
             if (File.Exists(path)) {
@@ -61,9 +59,5 @@ namespace XFramework {
 
             return null;
         }
-
-
-
-
     }
 }

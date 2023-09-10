@@ -4,8 +4,8 @@ using UnityEngine;
 using UnityEngine.UI;
 
 namespace XFramework {
-    public class LoadingPanel : MonoBehaviour {
 
+    public class LoadingPanel : MonoBehaviour {
         private Slider sldPro;
         private XTextTmp txtMsg;
         private float fakerTime;
@@ -21,6 +21,7 @@ namespace XFramework {
         public void SetMessage(string message) {
             txtMsg.text = message;
         }
+
         public void SetProgress(float progress) {
             sldPro.value = progress;
         }
@@ -39,7 +40,8 @@ namespace XFramework {
             StartCoroutine(FakerLoading());
             onLoadingComplete = onComplete;
         }
-        IEnumerator FakerLoading() {
+
+        private IEnumerator FakerLoading() {
             while (curTime < fakerTime) {
                 curTime += Time.deltaTime;
                 SetProgress(curTime / fakerTime);
@@ -48,6 +50,5 @@ namespace XFramework {
             onLoadingComplete?.Invoke();
             XLog.Info("onLoadingComplete");
         }
-
     }
 }

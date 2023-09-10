@@ -2,24 +2,24 @@
 using System.Collections.Generic;
 
 namespace XFramework {
+
     public class UnityWebLoaderGroup : ITick {
-        readonly List<WebFileInfo> files;
+        private readonly List<WebFileInfo> files;
         private int totalCount; //文件总数
         private int currentCount; //当前已下载数量
-        private long totalSize; //文件总大小        
+        private long totalSize; //文件总大小
         private long currentSize; //当前已下载大小
         private long completeSize; //已经下载完成的大小
 
         public int MaxDownloadCount = 10; //最大同时下载个数
         public int retryCount = 2; //重试次数
         private bool isDownloading = false;
-        List<UnityWebRangeLoader> downloads = new List<UnityWebRangeLoader>();
+        private List<UnityWebRangeLoader> downloads = new List<UnityWebRangeLoader>();
 
         public Action<int,int> onCountProgress;
         public Action<long,long> onSizeProgress;
         public Action onAllComplete;
         public Action onError;
-
 
         public UnityWebLoaderGroup(List<WebFileInfo> webFiles) {
             if (webFiles == null || webFiles.Count <= 0) return;
@@ -53,7 +53,6 @@ namespace XFramework {
             }
             SizeChange(currentSize + completeSize);
             currentSize = 0;
-
         }
 
         private UnityWebRangeLoader CreateWebLoader(WebFileInfo webFileInfo) {
@@ -87,7 +86,6 @@ namespace XFramework {
         private void OnSingleError(UnityWebRangeLoader error) {
             isDownloading = false;
             onError?.Invoke();
-
         }
 
         private void OnAllComplete() {
@@ -109,6 +107,5 @@ namespace XFramework {
             downloads.Clear();
             files.Clear();
         }
-
     }
 }

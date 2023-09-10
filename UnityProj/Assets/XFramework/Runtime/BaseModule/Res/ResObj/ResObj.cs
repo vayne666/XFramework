@@ -1,7 +1,8 @@
 ﻿using System;
-namespace XFramework {
-    public abstract class ResObj : IReference {
 
+namespace XFramework {
+
+    public abstract class ResObj : IReference {
         public string Id { get; set; }
 
         protected bool isDone;
@@ -14,7 +15,7 @@ namespace XFramework {
 
         public int RefCount { get; set; }
 
-        XEvent<ResObj> onComplete;
+        private XEvent<ResObj> onComplete;
 
         public void AddCompleteHandler(Action<ResObj> complete) {
             onComplete ??= new XEvent<ResObj>(1);
@@ -25,18 +26,13 @@ namespace XFramework {
             onComplete -= request;
         }
 
-
         public virtual void Load() {
-
         }
 
         public virtual void LoadAsync() {
-
         }
 
-
         public virtual void LoadComplete() {
-
         }
 
         protected void CallCompleteHandler() {
@@ -44,14 +40,12 @@ namespace XFramework {
             onComplete?.RemoveAll();
         }
 
-
         public void Release() {
             onComplete?.RemoveAll();
             OnRelease();
         }
 
         public virtual void OnRelease() {
-
         }
 
         public void Retain() {
@@ -59,7 +53,7 @@ namespace XFramework {
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <returns>isUnload</returns>
         public bool Free() {

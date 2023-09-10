@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
+
 namespace XFramework {
+
     public class LaunchView : Singleton<LaunchView> {
         public LoadingPanel loadingPanel;
         public DialogPanel dialogPanel;
@@ -24,7 +26,6 @@ namespace XFramework {
             loadingPanel.ShowFakerLoading(onComplete);
         }
 
-
         public void SetLoadingMessage(string message) {
             XLog.Info($"Loading message: {message}");
             var str = I18nManager.Ins.GetText(message);
@@ -36,7 +37,6 @@ namespace XFramework {
             loadingPanel?.SetProgress(progress);
             loadingPanel?.SetMessage($"{CommonUtil.Byte2Mb(cur)}/{CommonUtil.Byte2Mb(total)}");
         }
-
 
         public void ShowDialog(string message,Action onConfirm,Action onCancel = null) {
             if (dialogPanel == null) {
@@ -60,6 +60,5 @@ namespace XFramework {
                 XEngine.ResLoader.UnLoad("Init/DialogPanel.prefab");
             }
         }
-
     }
 }

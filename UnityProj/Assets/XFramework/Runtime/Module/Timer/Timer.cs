@@ -2,8 +2,8 @@
 using UnityEngine;
 
 namespace XFramework {
-    public class Timer : IReference {
 
+    public class Timer : IReference {
         public long id;
         public Action onComplete;
         public float duration;
@@ -51,14 +51,12 @@ namespace XFramework {
             curTime = 0;
             IsDone = false;
         }
-
-
     }
 
     public class FrameTimer : Timer {
+
         public override void TickProgress() {
             curTime++;
         }
     }
 }
-

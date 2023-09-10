@@ -1,9 +1,13 @@
 ﻿using UnityEngine;
+
 namespace XFramework {
+
     public class SystemUtil {
+
         public static NetworkReachability GetCurrentNetwork() {
             return Application.internetReachability;
         }
+
         public static bool IsNetwork() {
             return GetCurrentNetwork() != NetworkReachability.NotReachable;
         }
@@ -22,8 +26,6 @@ namespace XFramework {
 #else
             return false;
 #endif
-
         }
-
     }
 }

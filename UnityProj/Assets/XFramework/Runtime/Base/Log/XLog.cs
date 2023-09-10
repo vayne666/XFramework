@@ -1,11 +1,15 @@
 ﻿using System.Diagnostics;
 using UnityEngine;
+
 #if UNITY_EDITOR
+
 using UnityEditor;
 using System.Reflection;
+
 #endif
 
 namespace XFramework {
+
     public enum LogLevel {
         None = 0,
         Debug,
@@ -28,14 +32,12 @@ namespace XFramework {
         clear,
     }
 
-
     /// <summary>
     /// https://docs.unity3d.com/Packages/com.unity.ugui@1.0/manual/StyledText.html#ColorNames
     /// </summary>
     public static class XLog {
         private const string ColorLogStr = "<color={0}>{1}</color>";
         private static LogType logType = LogType.Error;
-
 
         public static LogType LogType {
             get => logType;
@@ -44,7 +46,6 @@ namespace XFramework {
                 UnityEngine.Debug.unityLogger.filterLogType = logType;
             }
         }
-
 
         [Conditional("XLOG_DEBUG")]
         public static void Debug(string msg) {
@@ -70,18 +71,18 @@ namespace XFramework {
         public static void Error(string msg) {
             UnityEngine.Debug.LogError(msg);
         }
+
         [Conditional("XLOG_DEBUG")]
         public static void Fatal(string msg) {
             UnityEngine.Debug.LogError(msg);
         }
-
-
 
 #if UNITY_EDITOR
         private static int csInstanceId = 0;
 
         private static readonly System.Text.RegularExpressions.Regex LogRegex = new(@" \(at (.+)\:(\d+)\)\r?\n");
         private static readonly string LogCsPath = "Assets/XFramework/Runtime/Base/Log/XLog.cs";
+
         [UnityEditor.Callbacks.OnOpenAsset(-1)]
         public static bool OpenAsset(int instanceID,int line) {
             if (csInstanceId == 0) {
@@ -107,7 +108,6 @@ namespace XFramework {
         }
 
         public static void OnLog(string condition,string stackTrace,LogType type) {
-
         }
 
         private static string GetStackTrace() {
@@ -132,7 +132,8 @@ namespace XFramework {
 #endif
     }
 
-    static class LogEx {
+    internal static class LogEx {
+
         //private const string ModuleLogStr = "[{0}]==> {1}";
         private const string ModuleLogStr = "<color={0}>[{1}]==>{2}</color>";
 

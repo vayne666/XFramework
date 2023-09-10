@@ -1,4 +1,5 @@
 ﻿namespace XFramework {
+
     public class JsonUtil {
 
         public static string ToJson(object obj) {

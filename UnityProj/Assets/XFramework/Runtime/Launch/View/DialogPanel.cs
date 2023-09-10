@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace XFramework {
+
     public class DialogPanel : MonoBehaviour {
         private XButton btnOk, btnCanel;
         private XTextTmp txtContent;

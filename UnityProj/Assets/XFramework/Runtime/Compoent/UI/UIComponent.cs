@@ -1,9 +1,7 @@
 #if UNITY_EDITOR
-using Codice.CM.Common.Tree;
-using System.Collections;
-using System.Collections.Generic;
+
 using UnityEngine;
-using UnityEngine.UI;
+
 namespace XFramework {
 
     public enum UIComponentType {
@@ -19,16 +17,13 @@ namespace XFramework {
         XList,
         XInputField,
         XInputFieldTmp,
-
     }
 
     public class UIComponent : MonoBehaviour {
         public UIComponentType type;
         public bool isBindEvent = true;
 
-
         public void CheckType() {
-
             if (this.GetComponent<XText>() != null) {
                 type = UIComponentType.XText;
             } else if (GetComponent<XTextTmp>() != null) {
@@ -54,16 +49,11 @@ namespace XFramework {
             } else {
                 type = UIComponentType.GameObject;
             }
-
         }
     }
-
-
-
 }
+
 #endif
-
-
 
 //static Dictionary<string,string> name2Type = new Dictionary<string,string>() {
 //        {"trs","Transform {0};" },

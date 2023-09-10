@@ -1,5 +1,5 @@
-﻿
-namespace XFramework {
+﻿namespace XFramework {
+
     public abstract class Manager<T> where T : Manager<T>, IManager, ILog, new() {
         private static T _instance;
 
@@ -14,9 +14,7 @@ namespace XFramework {
                 _instance = this as T;
             }
         }
-
     }
-
 
     //public abstract class TickManager<T> where T : TickManager<T>, ILog, ITick, new() {
     //    private static T _instance;
@@ -33,11 +31,4 @@ namespace XFramework {
     //    public abstract void Init();
     //    public abstract void UnInit();
     //}
-
-
-
-
-
-
-
 }

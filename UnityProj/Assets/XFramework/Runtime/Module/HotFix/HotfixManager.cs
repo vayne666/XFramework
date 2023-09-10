@@ -1,9 +1,9 @@
-using System.IO;
 using System.Linq;
 using System.Reflection;
 using UnityEngine;
 
 namespace XFramework {
+
     [Manager]
     public class HotfixManager : Manager<HotfixManager>, IManager, ILog {
         public string Tag => nameof(HotfixManager);
@@ -15,15 +15,15 @@ namespace XFramework {
 
         public void OnCreate() {
         }
-        public void EnterHotfix() {
 
+        public void EnterHotfix() {
 #if UNITY_EDITOR
             StartByDefault();
 #else
             StartByHybird();
 #endif
-
         }
+
         private void StartByDefault() {
             this.Info("start mode: ==== Default ====");
             var assembly = System.AppDomain.CurrentDomain.GetAssemblies().First(t => t.GetName().Name == HotfixAssemblyName);
@@ -42,6 +42,7 @@ namespace XFramework {
             var assembly = Assembly.Load(bytes);
             RunHotFixMain(assembly);
         }
+
         private byte[] LoadPdb() {
             TextAsset pdb = XEngine.ResLoader.Load(AppConst.PdbPath) as TextAsset;
             byte[] pdbBytes = pdb.bytes;
@@ -55,7 +56,5 @@ namespace XFramework {
                 methodInfo?.Invoke(null,new object[methodInfo.GetParameters().Length]);
             }
         }
-
-
     }
 }

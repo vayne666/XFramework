@@ -1,9 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
 namespace XFramework {
+
     public class XToggle : Toggle {
 
         public void AddOnValueChange(UnityAction<bool> call) {

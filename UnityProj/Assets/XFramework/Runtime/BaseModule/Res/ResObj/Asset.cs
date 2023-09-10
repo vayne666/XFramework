@@ -1,13 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace XFramework {
+
     internal class Asset : ResObj {
         public static bool IsUnloadUObj = false;
         public Bundle bundle;
         public UnityEngine.Object UObj;
         public AssetBundleRequest request;
+
         public override bool IsDone {
             get {
                 if (UObj != null) return true;
@@ -21,8 +21,6 @@ namespace XFramework {
                 return request != null ? request.progress : 0f;
             }
         }
-
-
 
         public override void LoadComplete() {
             base.LoadComplete();
@@ -64,6 +62,5 @@ namespace XFramework {
             asset.bundle = bundle;
             return asset;
         }
-
     }
 }

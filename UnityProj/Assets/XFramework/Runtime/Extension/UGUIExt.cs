@@ -2,8 +2,9 @@
 using UnityEngine.UI;
 
 namespace XFramework {
+
     public static class UGUIExt {
-        public static Color Gray = new Color(0.299f, 0.587f, 0.114f);
+        public static Color Gray = new Color(0.299f,0.587f,0.114f);
 
         private static Material grayMat;
 

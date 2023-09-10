@@ -3,8 +3,11 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 using UnityEngine;
+
 namespace XFramework {
+
     public class HashUtil {
+
         public static string Md5ByFile(string filePath) {
             if (!File.Exists(filePath)) return string.Empty;
             var data = File.ReadAllBytes(filePath);
@@ -64,7 +67,6 @@ namespace XFramework {
             HashUtilities.ComputeHash128(data,ref hash128);
             return hash128.ToString();
         }
-
 
         private static byte[] GetUtf8Data(string data) {
             return Encoding.UTF8.GetBytes(data);

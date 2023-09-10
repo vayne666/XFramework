@@ -1,7 +1,7 @@
 using UnityEngine;
 
 namespace XFramework {
-    public class UIComponentGenerate : MonoBehaviour {
 
+    public class UIComponentGenerate : MonoBehaviour {
     }
 }

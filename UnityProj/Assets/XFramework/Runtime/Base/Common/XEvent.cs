@@ -1,5 +1,7 @@
 using System;
+
 namespace XFramework {
+
     public abstract class XEventBase {
         protected int length;
         protected Delegate[] handlers;
@@ -71,9 +73,11 @@ namespace XFramework {
 
     public class XEvent : XEventBase {
 
-        public XEvent() { }
+        public XEvent() {
+        }
 
-        public XEvent(int capacity) : base(capacity) { }
+        public XEvent(int capacity) : base(capacity) {
+        }
 
         public void Invoke() {
             for (var i = 0; i < length; i++) {
@@ -97,9 +101,12 @@ namespace XFramework {
     }
 
     public class XEvent<T> : XEventBase {
-        public XEvent() { }
 
-        public XEvent(int capacity) : base(capacity) { }
+        public XEvent() {
+        }
+
+        public XEvent(int capacity) : base(capacity) {
+        }
 
         public void Invoke(T arg) {
             for (var i = 0; i < length; i++) {
@@ -120,13 +127,15 @@ namespace XFramework {
             evn.Remove(handler);
             return evn;
         }
-
     }
 
     public class XEvent<T, T1> : XEventBase {
-        public XEvent() { }
 
-        public XEvent(int capacity) : base(capacity) { }
+        public XEvent() {
+        }
+
+        public XEvent(int capacity) : base(capacity) {
+        }
 
         public void Invoke(T arg,T1 arg1) {
             for (var i = 0; i < length; i++) {
@@ -150,9 +159,12 @@ namespace XFramework {
     }
 
     public class XEvent<T, T1, T2> : XEventBase {
-        public XEvent() { }
 
-        public XEvent(int capacity) : base(capacity) { }
+        public XEvent() {
+        }
+
+        public XEvent(int capacity) : base(capacity) {
+        }
 
         public void Invoke(T arg,T1 arg1,T2 arg2) {
             for (var i = 0; i < length; i++) {
@@ -176,9 +188,12 @@ namespace XFramework {
     }
 
     public class XEvent<T, T1, T2, T3> : XEventBase {
-        public XEvent() { }
 
-        public XEvent(int capacity) : base(capacity) { }
+        public XEvent() {
+        }
+
+        public XEvent(int capacity) : base(capacity) {
+        }
 
         public void Invoke(T arg,T1 arg1,T2 arg2,T3 arg3) {
             for (var i = 0; i < length; i++) {

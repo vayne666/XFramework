@@ -1,15 +1,12 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 
 namespace XFramework {
+
     public partial class RuntimeLoader {
-
-        Dictionary<string,Asset> allAssets = new();
-        List<Asset> loadingAssets = new();
-        Queue<Asset> loadedAsyncAssets = new();
-
+        private Dictionary<string,Asset> allAssets = new();
+        private List<Asset> loadingAssets = new();
+        private Queue<Asset> loadedAsyncAssets = new();
 
         private UnityEngine.Object LoadAsset(string assetName) {
             if (!manifest.IsExist(assetName)) {
@@ -29,8 +26,8 @@ namespace XFramework {
             }
             asset.Retain();
             return asset.UObj;
-
         }
+
         private void LoadAssetAsync(string assetName,Action<UnityEngine.Object> onComplete) {
             if (!manifest.IsExist(assetName)) {
                 XLog.Error($"not Exis Asset:{assetName}");
@@ -60,7 +57,6 @@ namespace XFramework {
                 loadingAssets.Add(asset);
             }
             asset.Retain();
-
         }
 
         private void UnLoadAsset(string assetName) {

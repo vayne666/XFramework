@@ -1,5 +1,7 @@
 using UnityEngine;
+
 namespace XFramework {
+
     public class UIRoot : MonoBehaviour {
         public static Camera UICamera;
         public static Canvas RootCanvas;
