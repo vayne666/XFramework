@@ -56,7 +56,7 @@ namespace XHotfix {
                     panel.OnDestroy();
                     var cfg = panelConfigs[type];
                     if (cfg.isUsePool) {
-                        UobjectPool.Ins.Return(panel.gameObject);
+                        UObjectPoolMgr.Ins.Cahce(panel.gameObject);
                     } else {
                         GameObject.Destroy(panel.gameObject);
                         resLoader.UnLoad(cfg.assetPath);
@@ -109,7 +109,7 @@ namespace XHotfix {
             panel.state = PanelState.Loading;
             panel.layer = layer;
             if (config.isUsePool) {
-                UobjectPool.Ins.GetAsync(config.assetPath,(go) => CreatePanel(panel,go));
+                UObjectPoolMgr.Ins.GetAsync(config.assetPath,(go) => CreatePanel(panel,go));
             } else {
                 resLoader.LoadAsync<GameObject>(config.assetPath,(t) => {
                     CreatePanel(panel,GameObject.Instantiate(t));

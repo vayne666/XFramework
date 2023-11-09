@@ -1,0 +1,10 @@
+// SheetPrefix 是否读取特定前缀sheet 否则默认只读取每张表的第0个sheet
+InputPath=../../Excel
+CsOutPutPath=../../UnityProj/Assets/XHotfix/Config
+DataOutPutPath=../../UnityProj/Assets/Res/Config
+
+//是否预先删除输出目录
+IsDeleteOutPutPath=true
+//生成类型 位枚举 Cs,Bytes,CsAndSetData
+GenerateType=Cs,Bytes
+TemplatePath=Template

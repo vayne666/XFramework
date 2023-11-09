@@ -15,29 +15,19 @@ MonoBehaviour:
   curChannel: and
   channels:
   - channelName: and
-    appName: XSTUPID_RELEASE
-    appDisplayName: "\u6D4B\u8BD5APK"
-    appIdentifier: com.xstupid.testand
+    appName: Sokoban3D
+    appDisplayName: Sokoban3D
+    appIdentifier: com.xstupid.and.sokoban3d
     splashPath: Assets/App/Splash/splash.png
     iconPath: Assets/App/Icon/icon.png
     sdkPath: 
     cdnUrl: https://a.unity.cn/client_api/v1/buckets/34598f9e-7a26-439b-b57c-76882d350135/entry_by_path/content/?path=
     webUrl: 
     logUrl: 
-  - channelName: win
-    appName: XSTUPID_RELEASE
-    appDisplayName: "\u6D4B\u8BD5EXE"
-    appIdentifier: com.xstupid.testwin
-    splashPath: 
-    iconPath: 
-    sdkPath: 
-    cdnUrl: 
-    webUrl: 
-    logUrl: 
   - channelName: ios
-    appName: XSTUPID_RELEASE
-    appDisplayName: "\u6D4B\u8BD5IPA"
-    appIdentifier: com.xstupid.testand
+    appName: Sokoban3D
+    appDisplayName: Sokoban3D
+    appIdentifier: com.xstupid.ios.sokoban3d
     splashPath: 
     iconPath: 
     sdkPath: 

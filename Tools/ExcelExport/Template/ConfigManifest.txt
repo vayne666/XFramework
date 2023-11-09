@@ -1,0 +1,11 @@
+﻿using System;
+using System.Collections.Generic;
+public class ConfigManifest {{
+	public static Action<string> OnError;
+    public static Func<string,byte[]> OnLoadTable;
+
+{0}
+	public static void Init(){{
+{1}
+	}}
+}}

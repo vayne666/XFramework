@@ -6,7 +6,7 @@ public class AOTGenericReferences : UnityEngine.MonoBehaviour
 	public static readonly IReadOnlyList<string> PatchedAOTAssemblyList = new List<string>
 	{
 		"UnityEngine.CoreModule.dll",
-		"XFrame.dll",
+		"XFramework.dll",
 		"mscorlib.dll",
 	};
 	// }}
@@ -15,14 +15,23 @@ public class AOTGenericReferences : UnityEngine.MonoBehaviour
 	// }} 
 
 	// {{ AOT generic types
+	// System.Action<int,int>
+	// System.Action<object,UnityEngine.Vector2Int>
 	// System.Action<object>
 	// System.Collections.Generic.Dictionary.Enumerator<object,object>
+	// System.Collections.Generic.Dictionary.ValueCollection.Enumerator<int,object>
+	// System.Collections.Generic.Dictionary.ValueCollection<int,object>
+	// System.Collections.Generic.Dictionary<int,object>
 	// System.Collections.Generic.Dictionary<object,object>
 	// System.Collections.Generic.KeyValuePair<object,object>
+	// System.Collections.Generic.List.Enumerator<object>
 	// System.Collections.Generic.List<object>
+	// System.Collections.Generic.Stack<object>
+	// System.Func<object,object>
 	// UnityEngine.Events.UnityEvent<byte>
-	// XFrame.Singleton<object>
-	// XFrame.SingletonMono<object>
+	// XFramework.Manager<object>
+	// XFramework.SafeDictionary<int,object>
+	// XFramework.Singleton<object>
 	// }}
 
 	public void RefMethods()
@@ -31,7 +40,14 @@ public class AOTGenericReferences : UnityEngine.MonoBehaviour
 		// object UnityEngine.Component.GetComponent<object>()
 		// object UnityEngine.GameObject.GetComponent<object>()
 		// object UnityEngine.Object.Instantiate<object>(object)
-		// object XFrame.GameObjectExt.GetOrAddComponent<object>(UnityEngine.GameObject)
-		// System.Void XFrame.IResLoader.LoadAsync<object>(string,System.Action<object>)
+		// object XFramework.GameObjectExt.GetOrAddComponent<object>(UnityEngine.GameObject)
+		// System.Void XFramework.GlobalEvent.Publish<int,int>(string,int,int)
+		// System.Void XFramework.GlobalEvent.Publish<int>(string,int)
+		// System.Void XFramework.GlobalEvent.Subscribe<int,int>(string,System.Action<int,int>,int)
+		// System.Void XFramework.GlobalEvent.UnSubscribe<int,int>(string,System.Action<int,int>)
+		// object XFramework.IResLoader.Load<object>(string)
+		// System.Void XFramework.IResLoader.LoadAsync<object>(string,System.Action<object>)
+		// object XFramework.TransformExt.GetOrAddComponent<object>(UnityEngine.Transform)
+		// object XFramework.XJsonUtil.ToObject<object>(string)
 	}
 }

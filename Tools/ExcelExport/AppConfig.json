@@ -1,0 +1,20 @@
+{
+  "InputPath": "../../Excel",
+  "UnExportTag": "#",
+  "ExcelExt": [ ".xlsm", ".xlsx" ],
+  "Namespace": "XHotfix.Config",
+  "Exports": [
+    {
+      "Type": "BinaryCs",
+      "OutPutPath": "../../UnityProj/Assets/XHotfix/Config",
+      "ExportTag": "C_",
+      "FileExt": ".cs"
+    },
+    {
+      "Type": "Binary",
+      "OutPutPath": "../../UnityProj/Assets/Res/Config",
+      "ExportTag": "C_",
+      "FileExt": ".bytes"
+    }
+  ]
+}

@@ -66,10 +66,10 @@ namespace XFramework.Editor {
             var savePath = Path.Combine(m_BuildBundleParam.updatePath,AppConst.Manifest);
             //XFramework.FileUtil.Save(savePath,buff.Bytes);
             //buff.Dispose();
-            string json = JsonUtil.ToJson(bundleInfos);
-            string json1 = JsonUtil.ToJson(rawFiles);
+            string json = XJsonUtil.ToJson(bundleInfos);
+            string json1 = XJsonUtil.ToJson(rawFiles);
             json = $"{json}\n{json1}";
-            XFramework.FileUtil.Save(savePath + AppConst.JsonExt,json);
+            XFramework.XFileUtil.Save(savePath + AppConst.JsonExt,json);
             return ReturnCode.Success;
         }
 
@@ -91,7 +91,7 @@ namespace XFramework.Editor {
                 buff.WriteString(item.hash);
             }
             var savePath = Path.Combine(m_BuildBundleParam.updatePath,AppConst.Manifest);
-            XFramework.FileUtil.Save(savePath,buff.Bytes);
+            XFramework.XFileUtil.Save(savePath,buff.Bytes);
             buff.Dispose();
         }
 

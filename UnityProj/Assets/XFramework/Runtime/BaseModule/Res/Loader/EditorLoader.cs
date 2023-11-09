@@ -47,7 +47,7 @@ namespace XFramework {
 
         public byte[] LoadRawAsset(string assetName) {
             var path = GetPath(assetName);
-            var bytes = XFramework.FileUtil.ReadAllBytes(path);
+            var bytes = XFramework.XFileUtil.ReadAllBytes(path);
             Assert.IsNotNull(bytes,$"not find file{path}");
             return bytes;
         }

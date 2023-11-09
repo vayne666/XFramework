@@ -1,31 +1,21 @@
 using UnityEngine;
-
 namespace XFramework {
 
     public class XSafeArea : MonoBehaviour {
-        public static Rect SafeArea { get; set; }
-        private static bool isLandSpace = true;
-
-        private static void Init() {
-            SafeArea = NativeHelp.GetSafeArea();
-        }
-
-        private RectTransform rectTransform;
-
-        private void Awake() {
-            rectTransform = this.GetComponent<RectTransform>();
-            SafeArea = NativeHelp.GetSafeArea();
+        private void Start() {
             ReSize();
         }
 
         public void ReSize() {
+            var rectTransform = GetComponent<RectTransform>();
             if (rectTransform == null) return;
-            Vector2 anchorMin = SafeArea.position;
-            Vector2 anchorMax = SafeArea.position + SafeArea.size;
-            if (isLandSpace)
+            Vector2 anchorMin = UIRoot.SafeArea.position;
+            Vector2 anchorMax = UIRoot.SafeArea.position + UIRoot.SafeArea.size;
+            if (UIRoot.SafeAreaFix == SafeAreaFix.Horizontal) {
                 anchorMin.y = 0;
-            else
+            } else if (UIRoot.SafeAreaFix == SafeAreaFix.Vertical) {
                 anchorMin.x = 0;
+            }
             anchorMin.x /= Screen.width;
             anchorMin.y /= Screen.height;
             anchorMax.x /= Screen.width;

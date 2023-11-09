@@ -25,9 +25,9 @@ namespace XHotfix {
 
         private const string PanelTemplate = @"using UnityEngine;
 using UnityEngine.UI;
-using XFrame;
+using XFramework;
 
-namespace XFramework {
+namespace XHotfix {
     [PanelConfig(""UI/[Module]/[Name].prefab"",PanelLayer.Window)]
     public partial class [Name] : Panel {
         public override void OnInit() {
@@ -94,9 +94,9 @@ namespace XFramework {
             if (obj == null) return string.Empty;
             if (!PrefabUtility.IsAnyPrefabInstanceRoot(obj)) {
                 Debug.Log("not prefab root");
+                return null;
             }
 
-            Debug.Log("ccccccccccccc");
 
             return string.Empty;
         }
@@ -265,20 +265,20 @@ namespace XFramework {
         public static void CreatePanelComponent() {
         }
 
-        public static void CreatePanelScript(UIComponentGenerate generate) {
-            if (!PrefabUtility.IsAnyPrefabInstanceRoot(generate.gameObject)) {
+        public static void CreatePanelScript(GameObject obj) {
+            if (!PrefabUtility.IsAnyPrefabInstanceRoot(obj)) {
                 Debug.Log("not prefab");
                 return;
             }
 
-            var path = PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(generate.gameObject);
+            var path = PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(obj);
             DirectoryInfo directory = new DirectoryInfo(path);
             var moduleName = directory.Parent.Name;
             var name = Path.GetFileNameWithoutExtension(path);
             //string fileName = string.Format(PanelCsName,name);
             path = string.Format(GenerateFilePath,moduleName,name);
             Debug.Log(path);
-            CreatePanelScriptInternal(moduleName,generate.name,path);
+            CreatePanelScriptInternal(moduleName,obj.name,path);
         }
 
         public static void CreatePanelScriptInternal(string module,string name,string path) {

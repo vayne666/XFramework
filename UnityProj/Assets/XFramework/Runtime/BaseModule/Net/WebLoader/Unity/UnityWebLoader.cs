@@ -80,7 +80,7 @@ namespace XFramework {
             }
 
             try {
-                FileUtil.Save(fileInfo.savePath,data);
+                XFileUtil.Save(fileInfo.savePath,data);
                 Status = WebFileStatus.Success;
                 onComplete?.Invoke(this);
             } catch (IOException ex) {

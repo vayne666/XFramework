@@ -24,7 +24,7 @@ namespace XFramework.Editor {
             System.Diagnostics.Stopwatch stopwatch = new();
             stopwatch.Start();
             if (bundleParam.forceReBuild) {
-                XFramework.FileUtil.DeleteDirectoryAllFile(bundleParam.path);
+                XFramework.XFileUtil.DeleteDirectoryAllFile(bundleParam.path);
             }
             var parameters = CreateBuildBundleParam(bundleParam);
             IList<IBuildTask> tasks = null;

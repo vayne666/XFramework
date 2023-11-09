@@ -1,0 +1,45 @@
+﻿using System;
+using System.Collections.Generic;
+using XFramework;
+
+public class {0} {{
+    ByteBuff buff = null;
+    private Dictionary<{1}, {0}Item> items = null;
+	public {0}Item this[{1} index] => GetItem(index);
+    public Dictionary<{1}, {0}Item> Items {{
+        get {{
+            if (items == null) {{
+                ReadTable();
+            }}
+            return items;
+        }}
+    }}
+
+    public {0}Item GetItem({1} key) {{
+        if (!Items.TryGetValue(key, out {0}Item item)) {{
+            ConfigManifest.OnError?.Invoke($"table: {0} : not find key : {{key}}");
+        }}
+        return item;
+    }}
+	
+    private void ReadTable() {{
+        if(buff == null) {{
+            buff = new ByteBuff(ConfigManifest.OnLoadTable("{0}"));
+        }}
+        int count = buff.ReadUshort();
+        items = new Dictionary<{1}, {0}Item>(count);
+        for (int i = 0; i < count; i++) {{
+            var item = new {0}Item();
+            item.ReadLine(buff);
+            items[item.{2}] = item;
+        }}
+		buff.Dispose();
+    }}
+    public class {0}Item {{
+
+{3}
+        public void ReadLine(ByteBuff buff) {{
+{4}
+        }}
+    }} 
+}}

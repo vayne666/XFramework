@@ -76,7 +76,7 @@ namespace XFramework.Editor {
             var tag = EditorUserBuildSettings.activeBuildTarget.ToString();
             string path = EditorUtil.ProjPath + "HybridCLRData\\HotUpdateDlls\\" + tag + "\\XHotfix.dll";
             string targetPath = AppConst.ResRootPath + AppConst.DllPath;
-            XFramework.FileUtil.Copy(path,targetPath);
+            XFramework.XFileUtil.Copy(path,targetPath);
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             XLog.Info($"CopyHotfixDll: sourceFilePath:{path} targetFilePath:{targetPath}");
@@ -100,9 +100,10 @@ namespace XFramework.Editor {
 
         [MenuItem(MenuRoot + "Com Test1")]
         private static void Test1() {
-            foreach (var item in UnityEditor.EditorBuildSettings.scenes) {
-                UnityEngine.Debug.Log($"LoginWindow.prefab：{item.path}");
-            }
+
+            Vector3 v1 = new Vector3(0.1f,0.2f,0.3f);
+            var json = XJsonUtil.ToJson(v1);
+            XLog.Info(json);
         }
 
 

@@ -22,7 +22,7 @@ namespace XFramework.Editor {
                 versionData = new VersionData();
             }
             versionData.resVersion = m_BuildBundleParam.version;
-            FileUtil.Save(path,versionData.ToString());
+            XFileUtil.Save(path,versionData.ToString());
 
             return ReturnCode.Success;
         }

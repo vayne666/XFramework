@@ -154,18 +154,16 @@ namespace XFramework.Editor {
             }
         }
 
-        [MenuItem(MenuRoot + "CreatePanel",priority = -10)]
+        [MenuItem(MenuRoot + "CreatePanel",priority = 0)]
         public static void CreatePanel() {
-            var component = CreateNode<RectTransform>("Panel");
-            //var rect = component.GetComponent<RectTransform>();
-            component.anchorMin = Vector2.zero;
-            component.anchorMax = Vector2.one;
-            component.offsetMin = Vector2.zero;
-            component.offsetMax = Vector2.zero;
-            component.GetOrAddComponent<UIComponentGenerate>();
-            //UIGenerateCode.CreatePanel("Dialog","DialogPanel","Assets/XHotfix/Logic/Dialog/View");
-            //UIGenerateCode.CreatePanel("Dialog","DialogPanel","D:\\SelfProj\\XFramework\\UnityProj\\Assets\\XHotfix\\Logic\\Dialog\\View");
+            CreateIns("XPanel");
         }
+
+        [MenuItem(MenuRoot + "CreatePanelScript",priority = -100)]
+        public static void CreatePanelScript() {
+            UIGenerateCode.CreatePanelScript(EditorUtil.GetSelectionObj() as GameObject);
+        }
+
 
         private static void CreateIns(string name,GameObject parent = null) {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/XFramework/EditorResources/UI/{name}.prefab");

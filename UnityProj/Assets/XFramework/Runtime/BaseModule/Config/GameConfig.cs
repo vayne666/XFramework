@@ -23,7 +23,7 @@ namespace XFramework {
 
         public void SetPackageData(string text) {
             if (string.IsNullOrEmpty(text)) {
-                packageDatas = JsonUtil.ToObject<Dictionary<string,string>>(text);
+                packageDatas = XJsonUtil.ToObject<Dictionary<string,string>>(text);
             }
         }
 

@@ -185,7 +185,7 @@ namespace XFramework {
             if (request.result == UnityWebRequest.Result.Success) {
                 var text = request.downloadHandler.text;
                 patchDataStr = text;
-                serverPatchData = JsonUtil.ToObject<PatchData>(text);
+                serverPatchData = XJsonUtil.ToObject<PatchData>(text);
                 LoadLocalPatch();
                 PatchCompare();
             } else {
@@ -206,7 +206,7 @@ namespace XFramework {
 
         private void UpdateComplete() {
             if (isSaveVersion) {
-                FileUtil.Save(AppConst.CachePath + AppConst.VersionName,serverVersion.ToString());
+                XFileUtil.Save(AppConst.CachePath + AppConst.VersionName,serverVersion.ToString());
             }
             if (isDownFullPackge) {
                 PlayerPrefs.SetInt(installVersion.ToString(),1);
@@ -252,7 +252,7 @@ namespace XFramework {
         }
 
         private void LoadLocalVersion() {
-            var str = FileUtil.ReadAllText(AppConst.CachePath + AppConst.VersionName);
+            var str = XFileUtil.ReadAllText(AppConst.CachePath + AppConst.VersionName);
             localVersion = string.IsNullOrEmpty(str) ? installVersion : new VersionData(str);
             this.Info($"LoadLocalVersion:{localVersion}");
         }
@@ -294,7 +294,7 @@ namespace XFramework {
         private void LoadLocalPatch() {
             var path = AppConst.CachePath + AppConst.PatchData;
             if (File.Exists(path)) {
-                localPatchData = JsonUtil.ToObject<PatchData>(File.ReadAllText(path));
+                localPatchData = XJsonUtil.ToObject<PatchData>(File.ReadAllText(path));
             }
         }
 
@@ -332,7 +332,7 @@ namespace XFramework {
         #region Download Event
 
         private void OnDownloadComplete() {
-            FileUtil.Save(AppConst.CachePath + AppConst.PatchData,patchDataStr);
+            XFileUtil.Save(AppConst.CachePath + AppConst.PatchData,patchDataStr);
             ChangeStatus(UpdateStatus.UpdateComplete);
         }
 

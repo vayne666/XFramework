@@ -19,7 +19,6 @@ namespace XFramework {
         }
 
         private void Start() {
-            TestTick();
             LaunchView.Ins.ShowLoading();
             LaunchView.Ins.SetLoadingMessage("Init_Init");
             this.Info($"Update Mode:{GameConfig.Ins.updateMode}");
@@ -57,7 +56,6 @@ namespace XFramework {
         }
 
         private void AfterUpdate() {
-            SceneMgr.Ins.LoadScene("Scene/map1.unity");
             HotfixManager.Ins.EnterHotfix();
         }
 
@@ -106,8 +104,5 @@ namespace XFramework {
         }
 
         #endregion UPDATE EVENT
-
-        public void TestTick() {
-        }
     }
 }

@@ -1,136 +1,182 @@
-using System;
+Ôªøusing System;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace XFramework {
 
-    [Manager]
-    public class UobjectPool : Manager<UobjectPool>, IManager, ILog {
-        public string Tag => nameof(UobjectPool);
+    public class UobjectPool {
+        private GameObject root;
+        private Transform rootTransform;
 
-        public IPoolRule SetActiveRule { get; private set; }
-        public IPoolRule SetLayerRule { get; private set; }
-        public IPoolRule MovePosRule { get; private set; }
+        Dictionary<string,PoolItem> name2PoolItem = new Dictionary<string,PoolItem>();
+        public IPoolRule rule;
+        List<PoolItem> items = new List<PoolItem>();
 
-        #region Setting
-
-        /// <summary>
-        /// ≤ªªÓ‘æ±ª«Â¿Ìµƒ ±º‰
-        /// </summary>
-        public float InactiveTime { get; set; } = 120;
-
-        /// <summary>
-        ///  «∑Òªÿ ’≤ªªÓ‘æµƒ≥ÿ◊”
-        /// </summary>
-        public bool IsReleaseInactivePool = false;
-
-        public int PoolMaxCount { get; set; } = 200;
-
-        public int FrameInstanceCount { get; set; } = 8;
-
-        #endregion Setting
-
-        private IResLoader resLoader;
-        private Dictionary<string,PoolItem> pools;
-
-        public void OnCreate() {
-            SetActiveRule = new SetActiveRule();
-            SetLayerRule = new SetLayerRule();
-            MovePosRule = new MovePosPoolRule();
+        public UobjectPool(GameObject parent,IPoolRule poolRule) {
+            rule = poolRule;
+            root = parent;
+            rootTransform = root.transform;
         }
 
-        public GameObject Get(string name,IPoolRule rule = null) {
-            IPoolRule poolRule = rule ?? SetActiveRule;
-            if (!pools.TryGetValue(name,out var pool)) {
+        public void Update() {
+            var curTime = Time.realtimeSinceStartup;
+            for (int i = 0; i < items.Count; i++) {
+                var item = items[i];
+                if (!item.IsActive) {
+                    if (curTime - item.LastCahceTime > UObjectPoolMgr.Ins.InactiveTime) {
+                        name2PoolItem.Remove(item.assetName);
+                        items.Remove(item);
+                        ReferencePool.Return(item);
+                        i--;
+                    }
+                }
             }
-            var go = pool.Get();
+        }
+
+
+        public GameObject Get(string assetName) {
+            GameObject go;
+            if (!name2PoolItem.TryGetValue(assetName,out var pool)) {
+                pool = ReferencePool.Get<PoolItem>();
+                pool.assetName = assetName;
+                name2PoolItem.Add(assetName,pool);
+            }
+
+            go = pool.Get();
+            _Get(go);
+            return go;
+        }
+
+        public void GetAsync(string assetName,Action<GameObject> onComplete) {
+            if (!name2PoolItem.TryGetValue(assetName,out var pool)) {
+                pool = ReferencePool.Get<PoolItem>();
+                pool.assetName = assetName;
+            }
+
+            pool.GetAsync((t) => {
+                _Get(t);
+                onComplete?.Invoke(t);
+            });
+        }
+
+        public void Cahce(string assetName,GameObject go) {
+            if (name2PoolItem.TryGetValue(assetName,out var item)) {
+                _Cahce(go);
+                item.Cache(go);
+            } else {
+            }
+        }
+
+        public void PreInstantiate(string assetName) {
+            GameObject go;
+            if (!name2PoolItem.TryGetValue(assetName,out var pool)) {
+                pool = ReferencePool.Get<PoolItem>();
+                pool.assetName = assetName;
+                name2PoolItem.Add(assetName,pool);
+            }
+
+            go = pool.PreInstantiate();
+            _Cahce(go);
+        }
+
+
+        private void _Get(GameObject go) {
+            go.transform.SetParent(null,false);
             rule.Get(go);
-            return null;
         }
 
-        public void GetAsync(string name,Action<GameObject> onComplete) {
+        private void _Cahce(GameObject go) {
+            go.transform.SetParent(rootTransform,false);
+            rule.Return(go);
         }
 
-        public void GetAsync(string name,Transform parent,Action<GameObject> onComplete) {
+
+        public void Clear() {
         }
 
-        public void Return(GameObject obj) {
-        }
 
-        private void CreatePool() {
-        }
 
-        public void Tick() {
-        }
 
-        public void Test() {
-            Get("",SetActiveRule);
-        }
+
+
     }
 
-    internal class PoolItem : IReference {
-        public string name;
-        private GameObject prefab;
-        public int RefCount { get; private set; }
-        public bool IsActive => RefCount == 0;
-        private Stack<GameObject> objs = new Stack<GameObject>();
+
+    public class PoolItem : IReference {
+        public string assetName;
+        GameObject prefab = null;
+        int refCount;
+
+        private Stack<GameObject> objs = new();
+
+        //ÊòØÂê¶ÊøÄÊ¥ªÔºå Ê≤°Êúâ‰∏úË•øÂú®Â§ñÈù¢Â∞±Ê≤°ÊúâÊøÄÊ¥ª
+        public bool IsActive => refCount == 0;
+
+        //ÊúÄÂêé‰∏ÄÊ¨°ÂΩíËøòÊó∂Èó¥Ôºå ÈïøÊó∂Èó¥‰∏çÁî®ÂèØ‰ª•ÈîÄÊØÅ‰∫Ü
         public float LastCahceTime;
-        private int resLoadNum;
 
         public GameObject Get() {
+            refCount++;
             if (objs.Count > 0) {
-                RefCount++;
                 return objs.Pop();
             } else {
                 if (prefab == null) {
-                    prefab = XEngine.ResLoader.Load<GameObject>(name);
+                    prefab = UObjectPoolMgr.ResLoader.Load<GameObject>(assetName);
                 }
-                var go = CreateGameObject();
-                if (go != null) {
-                    RefCount++;
-                    return go;
-                }
+
+                return CreateGameObj();
             }
-            return null;
         }
 
-        public GameObject GetAsync(Action<GameObject> onComplete) {
+        public void GetAsync(Action<GameObject> comolete) {
             if (objs.Count > 0) {
-                RefCount++;
-                onComplete?.Invoke(objs.Pop());
+                comolete?.Invoke(objs.Pop());
             } else {
-                if (prefab != null) {
-                    RefCount++;
-                    onComplete?.Invoke(CreateGameObject());
-                } else {
-                    XEngine.ResLoader.LoadAsync<GameObject>(name,(go) => {
-                        if (go != null) {
-                            resLoadNum++;
-                            prefab = go;
-                            RefCount++;
-                            onComplete?.Invoke(CreateGameObject());
-                        }
-                    });
-                }
+                UObjectPoolMgr.ResLoader.LoadAsync<GameObject>(assetName,(t) => {
+                    prefab = t;
+                    comolete?.Invoke(CreateGameObj());
+                });
             }
-            return null;
         }
 
-        public void Return(GameObject go) {
+        public void Cache(GameObject go) {
             objs.Push(go);
-            RefCount--;
-            if (RefCount == 0) LastCahceTime = Time.realtimeSinceStartup;
+            refCount--;
+            if (refCount == 0) {
+                LastCahceTime = Time.realtimeSinceStartup;
+            }
         }
 
-        public void Release() {
+        public GameObject PreInstantiate() {
+            if (prefab == null) {
+                prefab = UObjectPoolMgr.ResLoader.Load<GameObject>(assetName);
+            }
+
+            GameObject go = CreateGameObj();
+            objs.Push(go);
+            return go;
         }
 
-        private GameObject CreateGameObject() {
-            if (prefab == null) return null;
+
+        private GameObject CreateGameObj() {
             return GameObject.Instantiate(prefab);
         }
 
-        private void OnAssetLoadComplete() {
+        private void InternalClear() {
+            prefab = null;
+            refCount = 0;
+            LastCahceTime = 0;
+            while (objs.Count > 0) {
+                var obj = objs.Pop();
+                GameObject.Destroy(obj);
+            }
+
+            UObjectPoolMgr.ResLoader.UnLoad(assetName);
+            assetName = null;
+        }
+
+        public void Release() {
+            InternalClear();
         }
     }
 }

@@ -18,9 +18,9 @@ namespace XFramework.Editor {
             var rootPath = m_BuildBundleParam.bundleLayout.prefixPath;
             if (assets.Count <= 0) return ReturnCode.SuccessNotRun;
             foreach (var asset in assets) {
-                string name = XFramework.FileUtil.SysPathToUnityPath(asset);
+                string name = XFramework.XFileUtil.SysPathToUnityPath(asset);
                 name = name.StartsWith(rootPath) ? name = name[rootPath.Length..] : name;
-                XFramework.FileUtil.Copy(asset,m_Parameters.GetOutputFilePathForIdentifier(name));
+                XFramework.XFileUtil.Copy(asset,m_Parameters.GetOutputFilePathForIdentifier(name));
             }
             return ReturnCode.Success;
         }

@@ -1,3 +1,4 @@
+using System.IO;
 using UnityEngine;
 
 namespace XFramework {
@@ -39,7 +40,7 @@ namespace XFramework {
 #if UNITY_ANDROID || UNITY_IPHONE
                     cachePath = Application.persistentDataPath + "/";
 #elif UNITY_EDITOR
-                    cachePath = FileUtil.UnityProjParentPath + "/cache/";
+                    cachePath = XFileUtil.UnityProjParentPath + "/cache/";
 #else
                     cachePath= System.Environment.CurrentDirectory +"/cache/";
 #endif
@@ -65,5 +66,10 @@ namespace XFramework {
                 return resourcesPath;
             }
         }
+
+        public static string CombineCachePath(string path) => Path.Combine(CachePath,path);
+        public static string CombineResourcesPath(string path) => Path.Combine(ResourcesPath,path);
+        public static string CombineStreamingAssetsPath(string path) => Path.Combine(StreamingAssetsPath,path);
+
     }
 }

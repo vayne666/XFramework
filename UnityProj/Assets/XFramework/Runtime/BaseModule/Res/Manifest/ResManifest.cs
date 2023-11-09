@@ -32,7 +32,7 @@ namespace XFramework {
 
         public void LoadLocalManifest() {
             var path = AppConst.CachePath + AppConst.Manifest;
-            var data = FileUtil.ReadAllBytes(path);
+            var data = XFileUtil.ReadAllBytes(path);
             if (data == null) {
                 return;
             }

@@ -54,7 +54,7 @@ namespace XFramework {
             //Debug.Log($"StartDownLoad==> url:{fileInfo.url}");
             req = UnityWebRequest.Get(fileInfo.url);
             req.timeout = timeout;
-            FileUtil.CreateDirectory(tempPath);
+            XFileUtil.CreateDirectory(tempPath);
             var curLen = CheckTempFile();
             if (curLen > 0) req.SetRequestHeader("Range","bytes=" + curLen + "-");
             fileStream = File.Open(tempPath,FileMode.OpenOrCreate,FileAccess.ReadWrite);
@@ -85,7 +85,7 @@ namespace XFramework {
             SaveFile();
             req.Dispose();
             CurrentSize = (long)fileLength;
-            var t = FileUtil.Move(tempPath,fileInfo.savePath,true);
+            var t = XFileUtil.Move(tempPath,fileInfo.savePath,true);
             Status = WebFileStatus.Success;
             OnComplete?.Invoke(this);
         }
@@ -129,7 +129,7 @@ namespace XFramework {
             try {
                 fileStream.Write(data,0,dataLength);
                 OnProgress?.Invoke(req.downloadedBytes,fileLength);
-            } catch (Exception e) {
+            } catch {
                 Status = WebFileStatus.SaveError;
                 DownloadError();
             }

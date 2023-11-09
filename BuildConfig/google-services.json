@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "1080929773778",
+    "project_id": "sokoban3d-d27c8",
+    "storage_bucket": "sokoban3d-d27c8.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1080929773778:android:0ce86ad64bbff72f3c650b",
+        "android_client_info": {
+          "package_name": "com.xstupid.and.sokoban3d"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB8kivxVvzAiOYKNjEluIREx7TSHOdq0jk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      },
+      "admob_app_id": "ca-app-pub-9884901072228230~9428770676"
+    }
+  ],
+  "configuration_version": "1"
+}

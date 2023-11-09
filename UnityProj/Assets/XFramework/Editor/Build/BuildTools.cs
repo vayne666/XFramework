@@ -5,8 +5,6 @@ using UnityEditor;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Text;
-using Unity.VisualScripting.YamlDotNet.Core;
-using static UnityEditor.Progress;
 using System.Linq;
 
 namespace XFramework.Editor {
@@ -53,7 +51,7 @@ namespace XFramework.Editor {
         public static void CopyManifest2Resources(string channel) {
             var path = Path.Combine(GetUpdatePath(channel),AppConst.Manifest);
             var targetPath = Application.dataPath + "\\Resources\\" + AppConst.Manifest;
-            FileUtil.Copy(path,targetPath);
+            XFileUtil.Copy(path,targetPath);
         }
 
 
@@ -126,7 +124,7 @@ namespace XFramework.Editor {
             PatchData patchData = GetPatchData(channel);
             if (patchData == null) return;
             CopyManifest2Resources(channel);
-            FileUtil.DeleteDirectoryAllFile(Application.streamingAssetsPath);
+            XFileUtil.DeleteDirectoryAllFile(Application.streamingAssetsPath);
             AssetDatabase.Refresh();
             ResManifest resManifest = new ResManifest();
             var bundlePath = GetBundlePath(channel) + "\\";
@@ -140,7 +138,7 @@ namespace XFramework.Editor {
                 if (!string.IsNullOrEmpty(assetNmae)) {
                     //原生文件
                     //Debug.Log($"copy file s:{name},t:{assetNmae}");
-                    if (FileUtil.Copy(Path.Combine(bundlePath,name),Path.Combine(targetRoot,assetNmae))) {
+                    if (XFileUtil.Copy(Path.Combine(bundlePath,name),Path.Combine(targetRoot,assetNmae))) {
                         fileNames.Add(assetNmae);
                     }
                 } else {
@@ -149,7 +147,7 @@ namespace XFramework.Editor {
                     var data = patchData.GetFileInfoByHash(assetNmae);
                     if (data != null) {
                         //Debug.Log($"copy file s:{name}, s1:{data.name},t:{assetNmae}");
-                        if (FileUtil.Copy(Path.Combine(bundlePath,data.name),Path.Combine(targetRoot,assetNmae))) {
+                        if (XFileUtil.Copy(Path.Combine(bundlePath,data.name),Path.Combine(targetRoot,assetNmae))) {
                             fileNames.Add(assetNmae);
                         }
                     }
@@ -168,7 +166,7 @@ namespace XFramework.Editor {
             HashSet<string> fileNames = new();
             foreach (var item in patchData.files) {
                 Debug.Log($"copy file s:{item.name},t:{item.hash}");
-                if (FileUtil.Copy(Path.Combine(bundlePath,item.name),Path.Combine(targetRoot,item.hash))) {
+                if (XFileUtil.Copy(Path.Combine(bundlePath,item.name),Path.Combine(targetRoot,item.hash))) {
                     fileNames.Add(item.hash);
                 }
             }
@@ -181,7 +179,7 @@ namespace XFramework.Editor {
                 builder.Append(item);
                 builder.Append("\n");
             }
-            XFramework.FileUtil.Save(path,builder.ToString());
+            XFramework.XFileUtil.Save(path,builder.ToString());
             AssetDatabase.Refresh();
         }
 
@@ -191,7 +189,7 @@ namespace XFramework.Editor {
             var path = GetUpdatePath(channel);
             string infoPath = Path.Combine(path,string.Format(EditorConst.BundleInfoName,versionData.resVersion));
             if (File.Exists(infoPath)) {
-                return JsonUtil.ToObject<PatchData>(File.ReadAllText(infoPath));
+                return XJsonUtil.ToObject<PatchData>(File.ReadAllText(infoPath));
             }
             return null;
         }

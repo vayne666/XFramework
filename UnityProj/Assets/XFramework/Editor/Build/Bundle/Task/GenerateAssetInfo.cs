@@ -21,7 +21,7 @@ namespace XFramework.Editor {
 
         public ReturnCode Run() {
             var root = m_BuildBundleParam.path;
-            var files = FileUtil.GetFiles(root,"*.*",System.IO.SearchOption.AllDirectories);
+            var files = XFileUtil.GetFiles(root,"*.*",System.IO.SearchOption.AllDirectories);
             List<PathchFileInfo> fileinfos = new List<PathchFileInfo>();
             var max = files.Length - 1;
             for (int i = 0; i < files.Length; i++) {
@@ -32,16 +32,16 @@ namespace XFramework.Editor {
                 PathchFileInfo info = new() {
                     name = name,
                     hash = HashUtil.Md5ByFile(fullPath),
-                    size = FileUtil.GetFileSize(fullPath)
+                    size = XFileUtil.GetFileSize(fullPath)
                 };
                 fileinfos.Add(info);
                 m_AssetInfos.files.Add(name,info);
             }
             PatchData pathData = new PatchData(fileinfos);
-            var json = JsonUtil.ToJson(pathData);
+            var json = XJsonUtil.ToJson(pathData);
 
             var savePath = m_BuildBundleParam.GetBundleInfoPath(m_BuildBundleParam.version);
-            FileUtil.Save(savePath,json);
+            XFileUtil.Save(savePath,json);
 
             return ReturnCode.Success;
         }

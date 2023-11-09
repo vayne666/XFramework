@@ -15,7 +15,7 @@ namespace XFramework.Editor {
             base.OnInspectorGUI();
 
             if (GUILayout.Button("Generate Panel Script")) {
-                UIGenerateCode.CreatePanelScript(generate);
+                UIGenerateCode.CreatePanelScript(generate.gameObject);
             }
 
             GUILayout.BeginHorizontal();

@@ -24,7 +24,7 @@ namespace XFramework.Editor {
             OnBuildBefore(buildParam);
             var appName = GetAppName(buildParam);
             var path = BuildTools.GetBuildPath(buildParam.channelName);
-            XFramework.FileUtil.CreateDirectory(path);
+            XFramework.XFileUtil.CreateDirectory(path);
             appName = path + appName;
             BuildPlayerOptions buildPlayerOptions = new BuildPlayerOptions {
                 target = buildParam.target,
@@ -66,7 +66,7 @@ namespace XFramework.Editor {
             GameConfig.Ins.isEditorAsset = false;
             GameConfig.Ins.isAllAsset = buildAppParam.isAllAsset;
             AssetDatabase.SaveAssets();
-            XFramework.FileUtil.Save(EditorConst.ResourcePath + AppConst.VersionName,buildAppParam.versiondata.ToString());
+            XFramework.XFileUtil.Save(EditorConst.ResourcePath + AppConst.VersionName,buildAppParam.versiondata.ToString());
 
             AssetDatabase.Refresh();
             //set appId            

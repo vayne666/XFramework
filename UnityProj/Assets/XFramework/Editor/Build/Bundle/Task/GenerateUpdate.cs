@@ -28,9 +28,9 @@ namespace XFramework.Editor {
             PatchData oldData = null;
             PatchData lastData = null;
             if (File.Exists(oldPath)) {
-                oldData = JsonUtil.ToObject<PatchData>(File.ReadAllText(oldPath));
+                oldData = XJsonUtil.ToObject<PatchData>(File.ReadAllText(oldPath));
             }
-            lastData = JsonUtil.ToObject<PatchData>(File.ReadAllText(lastPath));
+            lastData = XJsonUtil.ToObject<PatchData>(File.ReadAllText(lastPath));
             List<PathchFileInfo> files = new();
             if (lastData == null) return ReturnCode.SuccessNotRun;
             Dictionary<string,string> changeFiles = new();
@@ -46,19 +46,19 @@ namespace XFramework.Editor {
             }
             //add manifest
             var manifest = Path.Combine(m_BuildBundleParam.updatePath,AppConst.Manifest);
-            var manifestSize = FileUtil.GetFileSize(manifest);
+            var manifestSize = XFileUtil.GetFileSize(manifest);
             var manifestHash = HashUtil.Md5ByFile(manifest);
             files.Add(new PathchFileInfo(AppConst.Manifest,manifestHash,manifestSize));
             PatchData patchData = new PatchData(files);
-            var json = JsonUtil.ToJson(patchData);
-            FileUtil.Save(Path.Combine(m_BuildBundleParam.updatePath,AppConst.PatchData),json);
+            var json = XJsonUtil.ToJson(patchData);
+            XFileUtil.Save(Path.Combine(m_BuildBundleParam.updatePath,AppConst.PatchData),json);
             string destPath = Path.Combine(m_BuildBundleParam.updatePath,m_BuildBundleParam.version.ToString());
-            FileUtil.DeleteDirectoryAllFile(destPath);  //先清空要拷贝去的目录
+            XFileUtil.DeleteDirectoryAllFile(destPath);  //先清空要拷贝去的目录
             foreach (var item in changeFiles) {
                 var source = Path.Combine(m_BuildBundleParam.path,item.Key);
                 //var target = Path.Combine(destPath,lastFiles[item]);
                 var target = Path.Combine(destPath,item.Value);
-                FileUtil.Copy(source,target);
+                XFileUtil.Copy(source,target);
             }
 
             return ReturnCode.Success;

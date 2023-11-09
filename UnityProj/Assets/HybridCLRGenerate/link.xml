@@ -1,7 +1,22 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <linker>
+  <assembly fullname="Newtonsoft.Json">
+    <type fullname="Newtonsoft.Json.JsonIgnoreAttribute" preserve="all" />
+  </assembly>
+  <assembly fullname="System">
+    <type fullname="System.CodeDom.Compiler.GeneratedCodeAttribute" preserve="all" />
+    <type fullname="System.Collections.Generic.Stack`1" preserve="all" />
+    <type fullname="System.ComponentModel.EditorBrowsableAttribute" preserve="all" />
+    <type fullname="System.ComponentModel.EditorBrowsableState" preserve="all" />
+  </assembly>
+  <assembly fullname="Unity.TextMeshPro">
+    <type fullname="TMPro.TMP_InputField" preserve="all" />
+    <type fullname="TMPro.TMP_Text" preserve="all" />
+  </assembly>
   <assembly fullname="UnityEngine.CoreModule">
     <type fullname="UnityEngine.Application" preserve="all" />
+    <type fullname="UnityEngine.Behaviour" preserve="all" />
+    <type fullname="UnityEngine.Camera" preserve="all" />
     <type fullname="UnityEngine.Component" preserve="all" />
     <type fullname="UnityEngine.Debug" preserve="all" />
     <type fullname="UnityEngine.Events.UnityAction" preserve="all" />
@@ -9,61 +24,112 @@
     <type fullname="UnityEngine.Events.UnityEvent" preserve="all" />
     <type fullname="UnityEngine.Events.UnityEvent`1" preserve="all" />
     <type fullname="UnityEngine.GameObject" preserve="all" />
+    <type fullname="UnityEngine.KeyCode" preserve="all" />
+    <type fullname="UnityEngine.LayerMask" preserve="all" />
     <type fullname="UnityEngine.Object" preserve="all" />
     <type fullname="UnityEngine.QualitySettings" preserve="all" />
+    <type fullname="UnityEngine.Ray" preserve="all" />
     <type fullname="UnityEngine.RectTransform" preserve="all" />
+    <type fullname="UnityEngine.SceneManagement.LoadSceneMode" preserve="all" />
     <type fullname="UnityEngine.Screen" preserve="all" />
+    <type fullname="UnityEngine.TextAsset" preserve="all" />
+    <type fullname="UnityEngine.Time" preserve="all" />
     <type fullname="UnityEngine.Transform" preserve="all" />
     <type fullname="UnityEngine.Vector2" preserve="all" />
+    <type fullname="UnityEngine.Vector2Int" preserve="all" />
     <type fullname="UnityEngine.Vector3" preserve="all" />
+    <type fullname="UnityEngine.Vector3Int" preserve="all" />
+  </assembly>
+  <assembly fullname="UnityEngine.InputLegacyModule">
+    <type fullname="UnityEngine.Input" preserve="all" />
+  </assembly>
+  <assembly fullname="UnityEngine.PhysicsModule">
+    <type fullname="UnityEngine.Physics" preserve="all" />
+    <type fullname="UnityEngine.RaycastHit" preserve="all" />
   </assembly>
   <assembly fullname="UnityEngine.UI">
     <type fullname="UnityEngine.UI.Button" preserve="all" />
     <type fullname="UnityEngine.UI.Button/ButtonClickedEvent" preserve="all" />
     <type fullname="UnityEngine.UI.GraphicRaycaster" preserve="all" />
+    <type fullname="UnityEngine.UI.Text" preserve="all" />
     <type fullname="UnityEngine.UI.Toggle" preserve="all" />
     <type fullname="UnityEngine.UI.Toggle/ToggleEvent" preserve="all" />
   </assembly>
   <assembly fullname="UnityEngine.UIModule">
     <type fullname="UnityEngine.Canvas" preserve="all" />
   </assembly>
-  <assembly fullname="XFrame">
-    <type fullname="XFrame.AudioManager" preserve="all" />
-    <type fullname="XFrame.GameObjectExt" preserve="all" />
-    <type fullname="XFrame.IResLoader" preserve="all" />
-    <type fullname="XFrame.LaunchView" preserve="all" />
-    <type fullname="XFrame.SingletonMono`1" preserve="all" />
-    <type fullname="XFrame.Singleton`1" preserve="all" />
-    <type fullname="XFrame.UIRoot" preserve="all" />
-    <type fullname="XFrame.UobjectPool" preserve="all" />
-    <type fullname="XFrame.XButton" preserve="all" />
-    <type fullname="XFrame.XEngine" preserve="all" />
-    <type fullname="XFrame.XLog" preserve="all" />
-    <type fullname="XFrame.XToggle" preserve="all" />
+  <assembly fullname="X3rd">
+    <type fullname="X3rd.Outline" preserve="all" />
+  </assembly>
+  <assembly fullname="XFramework">
+    <type fullname="XFramework.AppConst" preserve="all" />
+    <type fullname="XFramework.AudioManager" preserve="all" />
+    <type fullname="XFramework.ByteBuff" preserve="all" />
+    <type fullname="XFramework.CommonUtil" preserve="all" />
+    <type fullname="XFramework.GameObjectExt" preserve="all" />
+    <type fullname="XFramework.GlobalEvent" preserve="all" />
+    <type fullname="XFramework.IResLoader" preserve="all" />
+    <type fullname="XFramework.LaunchView" preserve="all" />
+    <type fullname="XFramework.Manager`1" preserve="all" />
+    <type fullname="XFramework.PoolType" preserve="all" />
+    <type fullname="XFramework.PrefsUtil" preserve="all" />
+    <type fullname="XFramework.SafeDictionary`2" preserve="all" />
+    <type fullname="XFramework.SceneMgr" preserve="all" />
+    <type fullname="XFramework.SimpleGuid" preserve="all" />
+    <type fullname="XFramework.Singleton`1" preserve="all" />
+    <type fullname="XFramework.Tick" preserve="all" />
+    <type fullname="XFramework.TimerMgr" preserve="all" />
+    <type fullname="XFramework.TransformExt" preserve="all" />
+    <type fullname="XFramework.UIRoot" preserve="all" />
+    <type fullname="XFramework.UObjectPoolMgr" preserve="all" />
+    <type fullname="XFramework.XButton" preserve="all" />
+    <type fullname="XFramework.XEngine" preserve="all" />
+    <type fullname="XFramework.XEvent" preserve="all" />
+    <type fullname="XFramework.XFileUtil" preserve="all" />
+    <type fullname="XFramework.XInputFieldTmp" preserve="all" />
+    <type fullname="XFramework.XJsonUtil" preserve="all" />
+    <type fullname="XFramework.XLog" preserve="all" />
+    <type fullname="XFramework.XText" preserve="all" />
+    <type fullname="XFramework.XTextTmp" preserve="all" />
+    <type fullname="XFramework.XToggle" preserve="all" />
   </assembly>
   <assembly fullname="mscorlib">
     <type fullname="System.Action" preserve="all" />
     <type fullname="System.Action`1" preserve="all" />
+    <type fullname="System.Action`2" preserve="all" />
     <type fullname="System.Activator" preserve="all" />
+    <type fullname="System.Array" preserve="all" />
     <type fullname="System.Attribute" preserve="all" />
+    <type fullname="System.Byte" preserve="all" />
     <type fullname="System.Collections.Generic.Dictionary`2" preserve="all" />
     <type fullname="System.Collections.Generic.Dictionary`2/Enumerator" preserve="all" />
+    <type fullname="System.Collections.Generic.Dictionary`2/ValueCollection" preserve="all" />
+    <type fullname="System.Collections.Generic.Dictionary`2/ValueCollection/Enumerator" preserve="all" />
     <type fullname="System.Collections.Generic.KeyValuePair`2" preserve="all" />
     <type fullname="System.Collections.Generic.List`1" preserve="all" />
+    <type fullname="System.Collections.Generic.List`1/Enumerator" preserve="all" />
     <type fullname="System.Delegate" preserve="all" />
     <type fullname="System.Diagnostics.DebuggableAttribute" preserve="all" />
     <type fullname="System.Diagnostics.DebuggableAttribute/DebuggingModes" preserve="all" />
     <type fullname="System.Enum" preserve="all" />
     <type fullname="System.Exception" preserve="all" />
+    <type fullname="System.FlagsAttribute" preserve="all" />
+    <type fullname="System.Func`2" preserve="all" />
     <type fullname="System.IDisposable" preserve="all" />
+    <type fullname="System.Int32" preserve="all" />
     <type fullname="System.Object" preserve="all" />
+    <type fullname="System.Reflection.Assembly" preserve="all" />
     <type fullname="System.Reflection.CustomAttributeExtensions" preserve="all" />
+    <type fullname="System.Reflection.DefaultMemberAttribute" preserve="all" />
     <type fullname="System.Reflection.MemberInfo" preserve="all" />
     <type fullname="System.Runtime.CompilerServices.CompilationRelaxationsAttribute" preserve="all" />
     <type fullname="System.Runtime.CompilerServices.CompilerGeneratedAttribute" preserve="all" />
     <type fullname="System.Runtime.CompilerServices.RuntimeCompatibilityAttribute" preserve="all" />
+    <type fullname="System.Runtime.CompilerServices.RuntimeHelpers" preserve="all" />
+    <type fullname="System.RuntimeFieldHandle" preserve="all" />
     <type fullname="System.RuntimeTypeHandle" preserve="all" />
     <type fullname="System.String" preserve="all" />
     <type fullname="System.Type" preserve="all" />
+    <type fullname="System.ValueType" preserve="all" />
   </assembly>
 </linker>
