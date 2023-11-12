@@ -1,8 +1,6 @@
-using log4net.Core;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Pool;
 using XFramework;
 
 namespace XHotfix {

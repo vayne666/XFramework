@@ -1,5 +1,4 @@
-﻿using log4net.Core;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using X3rd;
 using XFramework;
@@ -28,7 +27,6 @@ namespace XHotfix {
 
         MainCamera mainCamera;
         PlayerInput playerInput;
-
         public GameManager Init() {
             Debug.Log(ConfigManifest.LanguageCfg[1].ZH_TW);
             GameData.Ins.Init();
@@ -224,7 +222,11 @@ namespace XHotfix {
             foreach (var item in entitys.Values) {
                 if (item.IsBox) {
                     var grid = map.GetGrid(item.GridPos);
-                    if (grid.IsTargetPoint) curComp++;
+                    (item as Box).EnableSelect(grid.IsTargetPoint);
+                    if (grid.IsTargetPoint) {
+                        curComp++;
+                    }
+
                 }
             }
             GameData.Ins.InMatchData.completePoint.Value = curComp;
@@ -233,6 +235,7 @@ namespace XHotfix {
                 GameData.Ins.Level = GameData.Ins.InMatchData.level.Value;    //完成当前关卡
                 GlobalEvent.Ins.Publish<int>(GameEvent.CompletedLevel,GameData.Ins.InMatchData.level.Value);
                 PanelManager.Ins.Open<CompletePanel>();
+
                 ThirdManager.Ins.Analytics.LevelStart(GameData.Ins.Level.ToString());
             }
         }

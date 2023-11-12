@@ -1,6 +1,5 @@
 ﻿using XFramework;
 using UnityEngine;
-using Codice.CM.Common.Tree;
 
 namespace XHotfix {
     public class Obstacle : Entity {

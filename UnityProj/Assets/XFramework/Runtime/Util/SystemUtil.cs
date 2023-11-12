@@ -27,5 +27,9 @@ namespace XFramework {
             return false;
 #endif
         }
+
+        public static bool IsMobile() {
+            return Application.isMobilePlatform;
+        }
     }
 }

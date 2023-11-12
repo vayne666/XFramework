@@ -10,6 +10,7 @@ namespace XHotfix {
         }
         public override void OnOpen(object param) {
             base.OnOpen(param);
+            int step = GameData.Ins.InMatchData.step.Value;
         }
 
         public override void OnRefresh(object param) {
