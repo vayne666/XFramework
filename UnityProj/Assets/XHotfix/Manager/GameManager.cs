@@ -127,6 +127,7 @@ namespace XHotfix {
                     if (player != null) {
                         mainCamera.BindTarget(player.transform);
                     }
+                    CheckTargetPoint();
 
                 });
 

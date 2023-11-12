@@ -34,7 +34,7 @@ namespace XHotfix {
 
         private bool Unlimited = true; //无限道具
         public int NextLevel => Level + 1;
-        public int MaxLevel { get; set; } = 2;
+        public int MaxLevel { get; set; } = 20;
 
 
         private int revokeItem;

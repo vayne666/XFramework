@@ -78,6 +78,7 @@ namespace XHotfix {
         [JsonIgnore]
         public bool IsBox => (gridType & GridType.Box) != 0;
 
+
         public void Destructive() {
             gridType &= ~GridType.Destructive;
         }
