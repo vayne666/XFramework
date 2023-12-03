@@ -4,10 +4,12 @@ using UnityEngine;
 
 namespace XFramework {
 
+
     public class GameConfig : GlobalConfig<GameConfig> {
         public bool isEditorAsset;
         public bool isAllAsset;
         public UpdateMode updateMode;
+        public HotfixMode hotfixMode;
         public LogType logType;
         public Language language;
         public string buildTime;

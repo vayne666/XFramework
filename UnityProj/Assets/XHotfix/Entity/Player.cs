@@ -38,7 +38,7 @@ namespace XHotfix {
 
         }
         public override string GetPrefabName() {
-            return "Player2";
+            return "Player1";
         }
     }
 

@@ -15,8 +15,9 @@ MonoBehaviour:
   isEditorAsset: 1
   isAllAsset: 0
   updateMode: 0
+  hotfixMode: 0
   logType: 3
   language: 0
-  buildTime: 123123123
+  buildTime: 1700982390
   isLogPanel: 1
-  fakerLoading: 0
+  fakerLoading: 1

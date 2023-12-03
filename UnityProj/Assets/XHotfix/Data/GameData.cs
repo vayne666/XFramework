@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using X3rd;
 using XFramework;
 
 namespace XHotfix {
@@ -16,6 +17,9 @@ namespace XHotfix {
 
     public class GameData : Singleton<GameData> {
 
+        public const int AdRewardNum = 2;
+
+
         private int level;
         public int Level {
             get {
@@ -30,7 +34,7 @@ namespace XHotfix {
             }
         }
 
-        private bool Unlimited = true; //无限道具
+        private bool Unlimited = false; //无限道具
         public int NextLevel => Level + 1;
         public int MaxLevel { get; set; } = 20;
 
@@ -45,6 +49,7 @@ namespace XHotfix {
                 revokeItem = value;
                 PrefsUtil.SetInt("RevokeItem",value);
                 PrefsUtil.Save();
+                GlobalEvent.Ins.Publish<int>(GameEvent.RevokeItemChange,removeItem);
                 Debug.Log($"RevokeItem num :{revokeItem}");
             }
         }
@@ -55,6 +60,7 @@ namespace XHotfix {
                 removeItem = value;
                 PrefsUtil.SetInt("RemoveItem",value);
                 PrefsUtil.Save();
+                GlobalEvent.Ins.Publish<int>(GameEvent.RemoveItemChange,removeItem);
                 Debug.Log($"removeItem num :{removeItem}");
             }
         }
@@ -69,7 +75,8 @@ namespace XHotfix {
         #endregion
 
 
-        public bool CanUseRevokeItem => Unlimited || RevokeItem > 0;
+        //public bool CanUseRevokeItem => Unlimited || RevokeItem > 0;
+        public bool CanUseRevokeItem => true;
         public bool CanUseRemoveItem => Unlimited || RemoveItem > 0;
 
 
@@ -89,12 +96,16 @@ namespace XHotfix {
             if (!isFirst) {
                 PrefsUtil.SetInt("First",1);
             }
+            ThirdManager.Ins.Ads.OnPlayComplete += OnPlayComplete;
         }
 
         private void SaveItem() {
 
         }
 
+        private void OnPlayComplete(System.Object data) {
+            RemoveItem += AdRewardNum;
+        }
 
     }
 

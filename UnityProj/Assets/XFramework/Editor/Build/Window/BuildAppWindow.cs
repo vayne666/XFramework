@@ -6,6 +6,7 @@ using Sirenix.Utilities.Editor;
 using UnityEditor;
 using XFramework;
 using System.Linq;
+using System.IO;
 
 namespace XFramework.Editor {
     public class BuildAppWindow : BuildWindow {
@@ -43,6 +44,7 @@ namespace XFramework.Editor {
             base.OnEnable();
             if (channels.Count > 0) {
                 targetChannel = channels[0];
+                OnTargetChannelChange();
             }
         }
 
@@ -68,6 +70,7 @@ namespace XFramework.Editor {
             BuildApp.Build(buildAppParam);
         }
 
+        [HorizontalGroup("Copy")]
         [Button("复制文件到首包",ButtonSizes.Large)]
         public void CopyAppSource() {
             if (isAllAssets) {
@@ -78,6 +81,21 @@ namespace XFramework.Editor {
                 BuildTools.CopyAppSource(assetChannel);
             }
         }
+
+        [HorizontalGroup("Copy")]
+        [Button("复制全部文件到首包",ButtonSizes.Large)]
+        public void CopyAllToAppSource() {
+            if (EditorUtility.DisplayDialog("提示","是否复制全部文件进首包","确认")) {
+                BuildTools.CopyAppSourceAll(assetChannel);
+            }
+        }
+
+        [Button("打开发布目录",ButtonSizes.Large)]
+        public void OpenBuildFolder() {
+            var path = Path.GetFullPath(appPath) + $"\\{BuildTools.BuildTimeFolder}\\";
+            EditorUtil.OpenFolder(path);
+        }
+
 
 
     }

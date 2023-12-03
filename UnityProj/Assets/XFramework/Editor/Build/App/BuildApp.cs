@@ -55,7 +55,15 @@ namespace XFramework.Editor {
             SetSplash(buildAppParam.splashPath);
             PlayerSettings.bundleVersion = buildAppParam.ShowVersion;
 #if UNITY_ANDROID
+            Debug.LogError("OnBuildBefore");
             PlayerSettings.Android.bundleVersionCode = buildAppParam.AppVersion;
+            PlayerSettings.Android.keystoreName = BuildTools.GetKeystorePath(buildAppParam.channelName);
+            PlayerSettings.Android.keystorePass = BuildTools.GetKeystorePwd(buildAppParam.channelName);
+            string alias = "";
+            string pwd = "";
+            BuildTools.GetkeyaliasPass(buildAppParam.channelName,out alias,out pwd);
+            PlayerSettings.Android.keyaliasName = alias;
+            PlayerSettings.Android.keyaliasPass = pwd;
 #elif UNITY_IOS
             PlayerSettings.iOS.buildNumber = buildAppParam.appVersion.ToString();
 #endif

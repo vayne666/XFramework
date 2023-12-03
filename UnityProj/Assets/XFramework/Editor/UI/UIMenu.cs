@@ -10,6 +10,10 @@ namespace XFramework.Editor {
         public const int FontSize = 24;
         public static Color FontColor = Color.black;
 
+
+
+
+
         [MenuItem(MenuRoot + "Empty",priority = 10)]
         public static void CreateEmpty() {
             CreateIns(nameof(XEmpty));
@@ -159,9 +163,16 @@ namespace XFramework.Editor {
             CreateIns("XPanel");
         }
 
+
         [MenuItem(MenuRoot + "CreatePanelScript",priority = -100)]
         public static void CreatePanelScript() {
             UIGenerateCode.CreatePanelScript(EditorUtil.GetSelectionObj() as GameObject);
+        }
+
+        [MenuItem(MenuRoot + "CreateCompPanel",priority = -90)]
+        public static void CreateCompPanel() {
+            UIGenerateCode.CreatePanelComponent(EditorUtil.GetSelectionObj() as GameObject);
+
         }
 
 

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using UnityEditor;
+using UnityEngine;
 
 namespace XFramework.Editor {
     public class EditorConst {
@@ -27,6 +28,16 @@ namespace XFramework.Editor {
         /// </summary>
         public const string UpdateTempPath = "UpdateTemp/";
 
+
+
+
+        public const string SDKPath = "SDK/";
+
+        public static string keystoreName => $"{PlayerSettings.productName}.keystore";
+
+        public const string keystorePass = "keystorePass.txt";
+
+        public const string keyaliasPass = "keyaliasPass.txt";
 
         public const string SdkConfigPath = "SDK/sdkConfig.json";
 

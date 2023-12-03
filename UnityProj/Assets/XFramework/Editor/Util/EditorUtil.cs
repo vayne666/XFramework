@@ -19,6 +19,7 @@ namespace XFramework.Editor {
         }
 
         public static void OpenFolder(string path) {
+            XLog.Info($"OpenFolder:{path}");
             if (Directory.Exists(path)) {
                 System.Diagnostics.Process.Start("Explorer.exe",path);
             } else {
@@ -65,6 +66,14 @@ namespace XFramework.Editor {
             if (objs == null || objs.Length == 0) return null;
             return objs[0];
         }
+
+
+
+        #region UI
+
+
+
+        #endregion
 
 
     }

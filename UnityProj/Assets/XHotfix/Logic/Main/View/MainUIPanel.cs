@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using X3rd;
 using XFramework;
 
 namespace XHotfix {
@@ -16,6 +17,8 @@ namespace XHotfix {
             GameData.Ins.InMatchData.step.AddListener(OnStepChange,true);
             GameData.Ins.InMatchData.completePoint.AddListener(OnCurPointChange,true);
             GameData.Ins.InMatchData.totalPoint.AddListener(OnMaxPointChange,true);
+            GlobalEvent.Ins.Subscribe<int>(GameEvent.RemoveItemChange,OnRemoveItemChange);
+            GlobalEvent.Ins.Subscribe<int>(GameEvent.RevokeItemChange,OnRevokeItemChange);
         }
 
         public override void OnOpen(object param) {
@@ -37,37 +40,37 @@ namespace XHotfix {
             GameData.Ins.InMatchData.step.RemoveListener(OnStepChange);
             GameData.Ins.InMatchData.completePoint.RemoveListener(OnCurPointChange);
             GameData.Ins.InMatchData.totalPoint.RemoveListener(OnMaxPointChange);
+            GlobalEvent.Ins.UnSubscribe<int>(GameEvent.RemoveItemChange,OnRemoveItemChange);
+            GlobalEvent.Ins.UnSubscribe<int>(GameEvent.RevokeItemChange,OnRevokeItemChange);
         }
 
-        private void SettingOnClick() {
+        private void BtnSettingOnClick() {
             PanelManager.Ins.Open<SettingPanel>();
         }
 
-        private void ResetOnClick() {
+        private void BtnResetOnClick() {
             GameManager.Ins.ResetGame();
         }
 
-        private void BackOnClick() {
+        private void BtnBackOnClick() {
             if (GameData.Ins.CanUseRevokeItem) {
                 GameManager.Ins.Back();
             } else {
-                Debug.Log("道具不足");
+                Debug.Log("Back Item道具不足");
             }
 
         }
 
-        private void RemoveOnClick() {
-            Debug.Log("RemoveOnClick 11111");
+        private void BtnRemoveOnClick() {
             if (GameManager.Ins.IsShowRemove) {
                 GameManager.Ins.ShowRemoveOutline();
-                Debug.Log("RemoveOnClick 22222");
                 return;
             }
-            Debug.Log("RemoveOnClick 33333333");
             if (GameData.Ins.CanUseRemoveItem) {
                 GameManager.Ins.ShowRemoveOutline();
             } else {
-                Debug.Log("道具不足");
+                Debug.Log("Remove 道具不足");
+                ThirdManager.Ins.Ads.PlayRewardAds(null);
             }
         }
 
@@ -79,7 +82,7 @@ namespace XHotfix {
             txtTarget.text = $"{cur}/{max}";
         }
 
-        private void StoreOnClick() {
+        private void BtnStoreOnClick() {
 
         }
 
@@ -99,6 +102,14 @@ namespace XHotfix {
         private void OnMaxPointChange(int old,int cur) {
             maxPoint = cur;
             OnTragetPointChange(curPoint,maxPoint);
+        }
+
+        private void OnRemoveItemChange(int num) {
+            goAd.SetActive(!GameData.Ins.CanUseRemoveItem);
+        }
+
+        private void OnRevokeItemChange(int num) {
+
         }
     }
 }

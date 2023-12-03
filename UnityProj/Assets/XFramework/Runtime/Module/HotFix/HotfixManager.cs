@@ -17,11 +17,11 @@ namespace XFramework {
         }
 
         public void EnterHotfix() {
-#if UNITY_EDITOR
-            StartByDefault();
-#else
-            StartByHybird();
-#endif
+            if (SystemUtil.IsEditor() || GameConfig.Ins.hotfixMode == HotfixMode.None) {
+                StartByDefault();
+            } else {
+                StartByHybird();
+            }
         }
 
         private void StartByDefault() {

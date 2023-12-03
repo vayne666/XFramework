@@ -73,3 +73,13 @@ MonoBehaviour:
     isRaw: 0
     isAddress: 1
     searchType: .unity
+  - path: Assets/Res/Config
+    packType: 0
+    isRaw: 0
+    isAddress: 1
+    searchType: .bytes
+  - path: Assets/Res/Map
+    packType: 0
+    isRaw: 0
+    isAddress: 1
+    searchType: .bytes

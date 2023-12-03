@@ -54,11 +54,10 @@ namespace XFramework.Editor {
             XFileUtil.Copy(path,targetPath);
         }
 
-
+        public static string BuildTimeFolder=> DateTime.Now.ToString("yyMMdd");
 
         public static string GetBuildPath(string channel) {
-            var time = DateTime.Now.ToString("yyMMdd");
-            return EditorUtil.ProjPath + EditorConst.BuildPath + channel + "/" + time + "/";
+            return EditorUtil.ProjPath + EditorConst.BuildPath + channel + "/" + BuildTimeFolder + "/";
         }
 
 
@@ -116,7 +115,7 @@ namespace XFramework.Editor {
             return res;
         }
 
-        
+
 
         public static void CopyAppSource(string channel) {
             var file = AssetDatabase.LoadAssetAtPath<TextAsset>(EditorConst.AppSourcePath);
@@ -193,6 +192,38 @@ namespace XFramework.Editor {
             }
             return null;
         }
+
+
+        //===========================KeyStore
+
+        public static string SDKPath(string channel) => Path.Combine(EditorUtil.ProjPath,EditorConst.SDKPath,channel) + "/";
+
+        public static string GetKeystorePath(string channel) {
+            return SDKPath(channel) + EditorConst.keystoreName;
+        }
+
+        public static string GetKeystorePwd(string channel) {
+            var path = SDKPath(channel) + EditorConst.keystorePass;
+            var str = XFileUtil.ReadAllText(path);
+            XLog.Error($"GetKeystorePwd:{str}");
+            return str;
+        }
+
+        public static void GetkeyaliasPass(string channel,out string name,out string pwd) {
+            var path = SDKPath(channel) + EditorConst.keyaliasPass;
+            var str = XFileUtil.ReadAllText(path);
+            if (string.IsNullOrEmpty(str)) {
+                name = "";
+                pwd = "";
+            } else {
+                var strs = str.Split(';');
+                name = strs[0];
+                pwd = strs[1];
+            }
+            XLog.Error($"GetkeyaliasPass name:{name} pwd:{pwd}");
+        }
+
+
 
     }
 }

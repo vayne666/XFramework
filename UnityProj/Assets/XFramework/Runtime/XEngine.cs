@@ -10,6 +10,7 @@ namespace XFramework {
         public string Tag => "XEngine";
         public static IResLoader ResLoader { get; private set; }
         public static Tick Tick { get; private set; }
+
         private static SynchronizationContext mainThreadContext;
         private static readonly Dictionary<string,IManager> managers = new();
 

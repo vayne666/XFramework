@@ -106,7 +106,7 @@ namespace XHotfix {
 
 
 
-        protected T FindChild<T>(string path) where T : Component {
+        protected T FindChild<T>(string path) where T : UnityEngine.Object {
             var trs = this.transform.Find(path);
             return trs != null ? trs.GetComponent<T>() : null;
         }
@@ -115,6 +115,7 @@ namespace XHotfix {
             var trs = this.transform.Find(path);
             return trs;
         }
+
 
         protected void AddBtnListener(string path,UnityAction handler) {
             var comp = FindChild<XButton>(path);

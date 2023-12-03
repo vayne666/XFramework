@@ -53,9 +53,7 @@ namespace XHotfix {
 
         public virtual void LoadModel() {
             var name = string.Format(PathFormat,GetPrefabName());
-            Debug.Log(name);
             var go = UObjectPoolMgr.Ins.Get(name);
-
             //var prefab = XEngine.ResLoader.Load<GameObject>(string.Format(PathFormat,name));
             //var go = GameObject.Instantiate(prefab);
             go.name = Id.ToString();

@@ -12,6 +12,12 @@ namespace XFramework {
         Play = 2    //游戏中使用时有更新则下载
     }
 
+    public enum HotfixMode {
+        None,
+        Hybird,
+    }
+
+
     public class AppConst {
         public const string ResRootPath = "Assets/Res/";
         public const string BundleExt = ".bundle";

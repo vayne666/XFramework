@@ -8,6 +8,9 @@ namespace XHotfix {
     public static class GameEvent {
         public const string CompletedNumChange = "CompletedNumChange";  //完成目标点变化
         public const string CompletedLevel = "CompletedLevel";  //完成关卡
+
+        public const string RemoveItemChange = "RemoveItemChange";  //道具变更
+        public const string RevokeItemChange = "RevokeItemChange";  //道具变更
     }
 
 
@@ -28,7 +31,6 @@ namespace XHotfix {
         MainCamera mainCamera;
         PlayerInput playerInput;
         public GameManager Init() {
-            Debug.Log(ConfigManifest.LanguageCfg[1].ZH_TW);
             GameData.Ins.Init();
             mainCamera = new MainCamera();
             playerInput = new PlayerInput();
@@ -202,6 +204,9 @@ namespace XHotfix {
         private void SetEntityPos(Entity entity,Vector2Int pos) {
             entity.GridPos = pos;
             entity.Position = GetWorldPosByGrid(pos);
+            if (entity.IsObstacle || entity.IsDestructive) {
+                entity.Position = new Vector3(entity.Position.x,entity.Position.y + 0.6f,entity.Position.z);
+            }
         }
         private void SetGameobjectPos(GameObject obj,Vector2Int pos) {
             obj.transform.position = GetWorldPosByGrid(pos);

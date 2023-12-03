@@ -9,7 +9,7 @@ namespace XHotfix {
         private Transform cameraTrs;
         public float yOffset = 12f;
         public float zOffset = 4f;
-        public float speed = 5f;
+        public float speed = 3f;
 
 
         public MainCamera() {
@@ -29,7 +29,7 @@ namespace XHotfix {
             targetPos.y += yOffset;
             targetPos.z -= zOffset;
             if (cameraTrs.position != targetPos) {
-                cameraTrs.position = Vector3.Lerp(cameraTrs.position,targetPos,Time.deltaTime);
+                cameraTrs.position = Vector3.Lerp(cameraTrs.position,targetPos,Time.deltaTime * speed);
             }
         }
     }

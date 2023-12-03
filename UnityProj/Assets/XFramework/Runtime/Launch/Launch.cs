@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using X3rd;
 
 namespace XFramework {
 
@@ -10,7 +11,8 @@ namespace XFramework {
         private void Awake() {
             DontDestroyOnLoad(this);
             this.Info($"Channel:{ChannelConfig.Ins.Current.channelName} Language:{GameConfig.Ins.language}");
-            if (GameConfig.Ins.isLogPanel && LogPanel != null && !SystemUtil.IsEditor()) {
+            //if (GameConfig.Ins.isLogPanel && LogPanel != null && !SystemUtil.IsEditor()) {
+            if (GameConfig.Ins.isLogPanel && LogPanel != null) {
                 Instantiate(LogPanel);
             }
             gameObject.AddComponent<XEngine>();
@@ -56,7 +58,9 @@ namespace XFramework {
         }
 
         private void AfterUpdate() {
+            ThirdManager.Ins.Init();
             HotfixManager.Ins.EnterHotfix();
+
         }
 
         /// <summary>

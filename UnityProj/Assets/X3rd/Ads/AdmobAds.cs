@@ -1,21 +1,30 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿#if GOOGLE_ADS
+using GoogleMobileAds.Api;
+namespace X3rd.Ads {
 
-namespace X3rd {
-    internal class AdmobAds {
+    public class AdmobAds : AdsBase {
 
         public bool IsTest { get; set; } = false;
 
-        public void PreLoad() {
-
+        public override void Init() {
+            MobileAds.Initialize(InitComplete);
         }
 
         public void Play() {
 
         }
+        public override void PlayRewardAds(System.Object data) {
+            base.PlayRewardAds(data);
+        }
 
+        public override void Preload() {
+
+        }
+
+        private void InitComplete(InitializationStatus status) {
+
+            OnInitComplete?.Invoke(null);
+        }
     }
 }
+#endif
