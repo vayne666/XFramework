@@ -13,9 +13,7 @@ namespace XHotfix {
             int step = GameData.Ins.InMatchData.step.Value;
         }
 
-        public override void OnRefresh(object param) {
-            base.OnRefresh(param);
-        }
+      
 
         public override void OnHide() {
             base.OnHide();

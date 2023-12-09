@@ -8,6 +8,8 @@ namespace XFramework {
             }
         }
 
+        public long Get() => Guid;
+
         public void Reset() => id = 0;
     }
 }

@@ -64,7 +64,7 @@ namespace XFramework {
             if (allAssets.TryGetValue(assetName,out var asset)) {
                 if (asset.Free()) {
                     allAssets.Remove(assetName);
-                    ReferencePool.Return(asset);
+                    XReferencePool.Return(asset);
                     UnLoadBundle(assetName);
                 }
             }

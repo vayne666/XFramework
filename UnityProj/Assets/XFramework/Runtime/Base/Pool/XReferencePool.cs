@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace XFramework {
 
-    public class ReferencePool {
+    public class XReferencePool {
         private static readonly Dictionary<Type,ObjectPoolItem> Type2ObjPools = new();
 
         public static T Get<T>() where T : IReference, new() {

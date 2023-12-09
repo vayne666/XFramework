@@ -1,7 +1,6 @@
-using UnityEngine.UI;
+using TMPro;
 
 namespace XFramework {
 
-    public class XText : Text {
-    }
+    public class XText : TextMeshProUGUI { }
 }

@@ -28,7 +28,7 @@ namespace XFramework {
 
         public void SetLoadingMessage(string message) {
             XLog.Info($"Loading message: {message}");
-            var str = I18nManager.Ins.GetText(message);
+            var str = XI18n.Ins.GetText(message);
             //loadingPanel?.SetMessage(str);
         }
 
@@ -44,7 +44,7 @@ namespace XFramework {
                 dialogPanel = GameObject.Instantiate(go,UIRoot.RootCanvas.transform).GetComponent<DialogPanel>();
             }
             XLog.Info("ShowDialog");
-            var msg = I18nManager.Ins.GetText(message);
+            var msg = XI18n.Ins.GetText(message);
             dialogPanel.Show(msg,onConfirm,onCancel);
         }
 

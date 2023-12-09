@@ -3,10 +3,10 @@ using System.Collections.Generic;
 
 namespace XFramework {
 
-    public class GlobalEvent : Singleton<GlobalEvent> {
+    public class XGlobalEvent : Singleton<XGlobalEvent> {
         private readonly Dictionary<string,XEventBase> events;
 
-        public GlobalEvent() {
+        public XGlobalEvent() {
             events = new Dictionary<string,XEventBase>(128);
         }
 

@@ -25,9 +25,9 @@ namespace XFramework {
         public bool isBindEvent = true;
 
         public void CheckType() {
-            if (this.GetComponent<XText>() != null) {
+            if (this.GetComponent<XTextLegacy>() != null) {
                 type = UIComponentType.XText;
-            } else if (GetComponent<XTextTmp>() != null) {
+            } else if (GetComponent<XText>() != null) {
                 type = UIComponentType.XTextTmp;
             } else if (GetComponent<XButton>() != null) {
                 type = UIComponentType.XButton;

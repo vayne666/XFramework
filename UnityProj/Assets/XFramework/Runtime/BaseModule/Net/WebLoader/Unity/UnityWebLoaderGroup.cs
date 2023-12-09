@@ -101,7 +101,7 @@ namespace XFramework {
         private void Clear() {
             if (downloads.Count > 0) {
                 foreach (var item in downloads) {
-                    ReferencePool.Return(item);
+                    XReferencePool.Return(item);
                 }
             }
             downloads.Clear();

@@ -23,10 +23,10 @@ namespace XFramework {
             for (int i = 0; i < items.Count; i++) {
                 var item = items[i];
                 if (!item.IsActive) {
-                    if (curTime - item.LastCahceTime > UObjectPoolMgr.Ins.InactiveTime) {
+                    if (curTime - item.LastCahceTime > XObjectPool.Ins.InactiveTime) {
                         name2PoolItem.Remove(item.assetName);
                         items.Remove(item);
-                        ReferencePool.Return(item);
+                        XReferencePool.Return(item);
                         i--;
                     }
                 }
@@ -37,7 +37,7 @@ namespace XFramework {
         public GameObject Get(string assetName) {
             GameObject go;
             if (!name2PoolItem.TryGetValue(assetName,out var pool)) {
-                pool = ReferencePool.Get<PoolItem>();
+                pool = XReferencePool.Get<PoolItem>();
                 pool.assetName = assetName;
                 name2PoolItem.Add(assetName,pool);
             }
@@ -49,7 +49,7 @@ namespace XFramework {
 
         public void GetAsync(string assetName,Action<GameObject> onComplete) {
             if (!name2PoolItem.TryGetValue(assetName,out var pool)) {
-                pool = ReferencePool.Get<PoolItem>();
+                pool = XReferencePool.Get<PoolItem>();
                 pool.assetName = assetName;
             }
 
@@ -70,7 +70,7 @@ namespace XFramework {
         public void PreInstantiate(string assetName) {
             GameObject go;
             if (!name2PoolItem.TryGetValue(assetName,out var pool)) {
-                pool = ReferencePool.Get<PoolItem>();
+                pool = XReferencePool.Get<PoolItem>();
                 pool.assetName = assetName;
                 name2PoolItem.Add(assetName,pool);
             }
@@ -121,7 +121,7 @@ namespace XFramework {
                 return objs.Pop();
             } else {
                 if (prefab == null) {
-                    prefab = UObjectPoolMgr.ResLoader.Load<GameObject>(assetName);
+                    prefab = XObjectPool.ResLoader.Load<GameObject>(assetName);
                 }
 
                 return CreateGameObj();
@@ -132,7 +132,7 @@ namespace XFramework {
             if (objs.Count > 0) {
                 comolete?.Invoke(objs.Pop());
             } else {
-                UObjectPoolMgr.ResLoader.LoadAsync<GameObject>(assetName,(t) => {
+                XObjectPool.ResLoader.LoadAsync<GameObject>(assetName,(t) => {
                     prefab = t;
                     comolete?.Invoke(CreateGameObj());
                 });
@@ -149,7 +149,7 @@ namespace XFramework {
 
         public GameObject PreInstantiate() {
             if (prefab == null) {
-                prefab = UObjectPoolMgr.ResLoader.Load<GameObject>(assetName);
+                prefab = XObjectPool.ResLoader.Load<GameObject>(assetName);
             }
 
             GameObject go = CreateGameObj();
@@ -171,7 +171,7 @@ namespace XFramework {
                 GameObject.Destroy(obj);
             }
 
-            UObjectPoolMgr.ResLoader.UnLoad(assetName);
+            XObjectPool.ResLoader.UnLoad(assetName);
             assetName = null;
         }
 

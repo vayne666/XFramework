@@ -145,7 +145,7 @@ namespace XFramework {
                 unloadBundels.RemoveAt(i);
                 if (item.RefCount <= 0) {
                     allBundles.Remove(item.Id);
-                    ReferencePool.Return(item);
+                    XReferencePool.Return(item);
                     i--;
                 }
             }

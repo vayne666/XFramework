@@ -3,9 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 namespace XFramework {
-
-
-    public class UObjectInfo : IReference {
+    internal class UObjectInfo : IReference {
         public string AssetName;
         public string PoolName;
         public UobjectPool Pool;
@@ -29,13 +27,12 @@ namespace XFramework {
 
 
     [Manager]
-    public class UObjectPoolMgr : Manager<UObjectPoolMgr>, IManager, ILog {
-        public string Tag => nameof(UObjectPoolMgr);
+    public class XObjectPool : Manager<XObjectPool>, IManager, ILog {
+        public string Tag => nameof(XObjectPool);
 
-        public const string DefPoolName = "defpool";
-        Dictionary<int,UObjectInfo> id2Pool = new();
-        Dictionary<PoolType,UobjectPool> allPool = new();
-        UobjectPool defpool;
+        private readonly Dictionary<int,UObjectInfo> id2Pool = new();
+        private readonly Dictionary<PoolType,UobjectPool> allPool = new();
+        private UobjectPool defpool;
         List<UobjectPool> pools = new(); //用来遍历的池子
 
         private PreInstantiate preInstantiate;
@@ -59,7 +56,7 @@ namespace XFramework {
 
         public void OnCreate() {
             ResLoader = XEngine.ResLoader;
-            root = new GameObject("UObjectPool");
+            root = new GameObject(nameof(XObjectPool));
             root.SetDontDestroy();
             preInstantiate = new PreInstantiate(FrameInstanceCount,PreInstantiateCreate);
             CreatePool(PoolType.SetActive,new SetActiveRule());
@@ -97,7 +94,7 @@ namespace XFramework {
             var id = go.GetInstanceID();
             if (id2Pool.TryGetValue(id,out var info)) {
                 info.Cahce(go);
-                ReferencePool.Return(info);
+                XReferencePool.Return(info);
                 id2Pool.Remove(id);
             } else {
                 this.Error($"not from here gameobject:{go.name}");
@@ -121,7 +118,7 @@ namespace XFramework {
             return pool;
         }
 
-        public void PreInstace(List<PreInstantiateInfo> preInstanceInfos,Action<float> onProgerss,Action onComplete,string poolName = DefPoolName) {
+        public void PreInstace(List<PreInstantiateInfo> preInstanceInfos,Action<float> onProgerss,Action onComplete) {
             if (preInstanceInfos.Count < 1) {
                 return;
             }
@@ -141,7 +138,7 @@ namespace XFramework {
 
         private void AddId2Pool(string assetName,GameObject go,UobjectPool pool) {
             var idx = go.GetInstanceID();
-            var info = ReferencePool.Get<UObjectInfo>();
+            var info = XReferencePool.Get<UObjectInfo>();
             info.AssetName = assetName;
             info.Pool = pool;
             id2Pool.Add(idx,info);

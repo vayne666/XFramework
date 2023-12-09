@@ -7,7 +7,7 @@ namespace XFramework {
 
     public class LoadingPanel : MonoBehaviour {
         private Slider sldPro;
-        private XTextTmp txtMsg;
+        private XText txtMsg;
         private float fakerTime;
         private float curTime;
         private Action onLoadingComplete;
@@ -15,7 +15,7 @@ namespace XFramework {
         private void Awake() {
             fakerTime = GameConfig.Ins.fakerLoading;
             sldPro = transform.Find("sldPro").GetComponent<Slider>();
-            txtMsg = transform.Find("txtMsg").GetComponent<XTextTmp>();
+            txtMsg = transform.Find("txtMsg").GetComponent<XText>();
         }
 
         public void SetMessage(string message) {

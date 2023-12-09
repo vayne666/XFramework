@@ -4,27 +4,27 @@ using System.Collections.Generic;
 namespace XFramework {
 
     [Manager]
-    public class TimerMgr : Manager<TimerMgr>, IManager, ILog {
-        public string Tag => nameof(TimerMgr);
-        private static long allocUseId = 0;
+    public class XTimer : Manager<XTimer>, IManager, ILog {
+        public string Tag => nameof(XTimer);
 
-        private static long AllocUseId => allocUseId++;
-        public List<Timer> useTimer = new List<Timer>(128);
+
+        private SimpleGuid guid = new();
+        private List<Timer> useTimer = new List<Timer>(128);
 
         public void OnCreate() {
             XEngine.Tick.OnTick += Tick;
         }
 
         public long Wait(float duration,Action onComplete,int loop = 1,bool isUnscale = false,string group = null) {
-            var timer = duration > 0 ? ReferencePool.Get<Timer>() : ReferencePool.Get<FrameTimer>();
-            timer.id = AllocUseId;
+            var timer = duration > 0 ? XReferencePool.Get<Timer>() : XReferencePool.Get<FrameTimer>();
+            timer.id = guid.Guid;
             timer.duration = MathF.Abs(duration);
             timer.onComplete = onComplete;
             timer.loop = loop;
             timer.group = group;
             timer.isUnscale = isUnscale;
             useTimer.Add(timer);
-            return allocUseId;
+            return timer.id;
         }
 
         private void Tick() {
@@ -34,21 +34,22 @@ namespace XFramework {
                 temp.Tick();
                 if (temp.IsDone) {
                     useTimer.RemoveAt(i);
-                    ReferencePool.Return(temp);
+                    XReferencePool.Return(temp);
                     i--;
                 }
             }
         }
 
-        public void RemoveTimerById(long id,bool isNeedCompleteCallback = false) {
+        public void Remove(long id,bool isNeedCompleteCallback = false) {
             foreach (var item in useTimer) {
                 if (item.id == id) {
                     item.Remove(isNeedCompleteCallback);
+                    return;
                 }
             }
         }
 
-        public void RemoveTimerByGroup(string group,bool isNeedCompleteCallback = false) {
+        public void RemoveByGroup(string group,bool isNeedCompleteCallback = false) {
             foreach (var item in useTimer) {
                 if (!string.IsNullOrEmpty(item.group)) {
                     if (item.group == group) {

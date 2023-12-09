@@ -1,5 +1,5 @@
 Init_Init Initializing
-Common_Tips Tips
+Common_Title Tips
 Common_Confirm Confirm
 Common_Cancel Cancel
 Common_Exit Exit

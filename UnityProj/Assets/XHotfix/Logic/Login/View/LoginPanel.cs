@@ -9,10 +9,6 @@ namespace XHotfix {
             base.OnOpen(param);
         }
 
-        public override void OnRefresh(object param) {
-            base.OnRefresh(param);
-        }
-
         public override void OnHide() {
             base.OnHide();
 

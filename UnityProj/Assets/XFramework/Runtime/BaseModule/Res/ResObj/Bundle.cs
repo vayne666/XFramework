@@ -37,20 +37,20 @@ namespace XFramework {
         }
 
         public static Bundle Create(string id) {
-            var bundle = ReferencePool.Get<Bundle>();
+            var bundle = XReferencePool.Get<Bundle>();
             bundle.Id = id;
             return bundle;
         }
 
         public static Bundle Create(string id,AssetBundle assetBundle) {
-            var bundle = ReferencePool.Get<Bundle>();
+            var bundle = XReferencePool.Get<Bundle>();
             bundle.Id = id;
             bundle.bundle = assetBundle;
             return bundle;
         }
 
         public static Bundle Create(string id,AsyncRequest request) {
-            var bundle = ReferencePool.Get<Bundle>();
+            var bundle = XReferencePool.Get<Bundle>();
             bundle.Id = id;
             bundle.request = request;
             return bundle;

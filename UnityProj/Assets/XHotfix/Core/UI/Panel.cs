@@ -54,21 +54,10 @@ namespace XHotfix {
         }
 
         public virtual void OnOpen(object param) {
-            if (state == PanelState.Open) {
-                OnRefresh(param);
-            } else {
+            if (state != PanelState.Open) {
                 SubscribeEvent();
                 state = PanelState.Open;
             }
-        }
-
-
-        /// <summary>
-        /// 比如已经是Open状态，则调用此函数
-        /// </summary>
-        /// <param name="param"></param>
-        public virtual void OnRefresh(object param) {
-
         }
 
         /// <summary>
@@ -88,7 +77,7 @@ namespace XHotfix {
 
 
         /// <summary>
-        /// 每次显示时调用
+        /// 显示时调用
         /// </summary>
         public virtual void SubscribeEvent() {
 
@@ -128,14 +117,17 @@ namespace XHotfix {
         }
 
         protected void SetText(string path,string content) {
-            var text = FindChild<XText>(path);
+            var text = FindChild<XTextLegacy>(path);
             if (text != null) text.text = content;
         }
 
         protected void SetTextMesh(string path,string content) {
-            var text = FindChild<XTextTmp>(path);
+            var text = FindChild<XText>(path);
             if (text != null) text.text = content;
         }
+
+
+
 
         protected void DestroySelf() {
             PanelManager.Ins.Destroy(GetType());

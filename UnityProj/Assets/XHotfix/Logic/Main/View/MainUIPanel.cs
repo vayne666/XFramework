@@ -17,8 +17,8 @@ namespace XHotfix {
             GameData.Ins.InMatchData.step.AddListener(OnStepChange,true);
             GameData.Ins.InMatchData.completePoint.AddListener(OnCurPointChange,true);
             GameData.Ins.InMatchData.totalPoint.AddListener(OnMaxPointChange,true);
-            GlobalEvent.Ins.Subscribe<int>(GameEvent.RemoveItemChange,OnRemoveItemChange);
-            GlobalEvent.Ins.Subscribe<int>(GameEvent.RevokeItemChange,OnRevokeItemChange);
+            XGlobalEvent.Ins.Subscribe<int>(GameEvent.RemoveItemChange,OnRemoveItemChange);
+            XGlobalEvent.Ins.Subscribe<int>(GameEvent.RevokeItemChange,OnRevokeItemChange);
         }
 
         public override void OnOpen(object param) {
@@ -26,9 +26,6 @@ namespace XHotfix {
             OnTragetPointChange(0,0);
         }
 
-        public override void OnRefresh(object param) {
-            base.OnRefresh(param);
-        }
 
         public override void OnHide() {
             base.OnHide();
@@ -40,8 +37,8 @@ namespace XHotfix {
             GameData.Ins.InMatchData.step.RemoveListener(OnStepChange);
             GameData.Ins.InMatchData.completePoint.RemoveListener(OnCurPointChange);
             GameData.Ins.InMatchData.totalPoint.RemoveListener(OnMaxPointChange);
-            GlobalEvent.Ins.UnSubscribe<int>(GameEvent.RemoveItemChange,OnRemoveItemChange);
-            GlobalEvent.Ins.UnSubscribe<int>(GameEvent.RevokeItemChange,OnRevokeItemChange);
+            XGlobalEvent.Ins.UnSubscribe<int>(GameEvent.RemoveItemChange,OnRemoveItemChange);
+            XGlobalEvent.Ins.UnSubscribe<int>(GameEvent.RevokeItemChange,OnRevokeItemChange);
         }
 
         private void BtnSettingOnClick() {
@@ -58,7 +55,6 @@ namespace XHotfix {
             } else {
                 Debug.Log("Back ItemµÀ¾ß²»×ã");
             }
-
         }
 
         private void BtnRemoveOnClick() {

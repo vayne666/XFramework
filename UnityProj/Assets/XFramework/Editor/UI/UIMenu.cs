@@ -12,8 +12,6 @@ namespace XFramework.Editor {
 
 
 
-
-
         [MenuItem(MenuRoot + "Empty",priority = 10)]
         public static void CreateEmpty() {
             CreateIns(nameof(XEmpty));
@@ -28,11 +26,11 @@ namespace XFramework.Editor {
             CreateIns(nameof(XText));
         }
 
-        [MenuItem(MenuRoot + "TextTmp",priority = 12)]
-        public static void CreateTextMp() {
+        [MenuItem(MenuRoot + "XTextLegacy",priority = 12)]
+        public static void CreateXTextLegacy() {
             //var component = CreateNode<XTextTmp>("text");
             //SetTextDefaultValue(component);
-            CreateIns(nameof(XTextTmp));
+            CreateIns(nameof(XTextLegacy));
         }
 
         [MenuItem(MenuRoot + "Image",priority = 13)]
@@ -131,7 +129,7 @@ namespace XFramework.Editor {
             }
         }
 
-        private static void SetTextDefaultValue(XText text) {
+        private static void SetTextDefaultValue(XTextLegacy text) {
             if (text != null) {
                 text.alignment = TextAnchor.MiddleCenter;
                 text.fontSize = FontSize;
@@ -141,7 +139,7 @@ namespace XFramework.Editor {
             }
         }
 
-        private static void SetTextDefaultValue(XTextTmp text) {
+        private static void SetTextDefaultValue(XText text) {
             if (text != null) {
                 text.alignment = TextAlignmentOptions.Center;
                 text.fontSize = FontSize;

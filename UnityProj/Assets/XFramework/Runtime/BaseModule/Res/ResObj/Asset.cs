@@ -51,13 +51,13 @@ namespace XFramework {
         }
 
         public static Asset Create(string id) {
-            var asset = ReferencePool.Get<Asset>();
+            var asset = XReferencePool.Get<Asset>();
             asset.Id = id;
             return asset;
         }
 
         public static Asset Create(string id,Bundle bundle) {
-            var asset = ReferencePool.Get<Asset>();
+            var asset = XReferencePool.Get<Asset>();
             asset.Id = id;
             asset.bundle = bundle;
             return asset;

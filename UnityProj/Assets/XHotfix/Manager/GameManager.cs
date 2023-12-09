@@ -122,7 +122,7 @@ namespace XHotfix {
             if (mapText != null) {
                 SceneMgr.Ins.LoadScene("Scene/mapEmpty.unity");
                 map = XJsonUtil.ToObject<Map>(mapText.text);
-                TimerMgr.Ins.Wait(-2,() => {
+                XTimer.Ins.Wait(-2,() => {
                     map.Foreach(CreateEntity);
                     if (player != null) {
                         mainCamera.BindTarget(player.transform);
@@ -185,7 +185,7 @@ namespace XHotfix {
 
 
         private void CreateTargetPoint(Vector2Int pos) {
-            var go = UObjectPoolMgr.Ins.Get($"Prefab/{GameData.Ins.TargetPoint}.prefab");
+            var go = XObjectPool.Ins.Get($"Prefab/{GameData.Ins.TargetPoint}.prefab");
             if (go != null) {
                 SetGameobjectPos(go,pos);
                 mapObjs.Add(go);
@@ -193,7 +193,7 @@ namespace XHotfix {
         }
 
         private void CreateGround(Vector2Int pos) {
-            var go = UObjectPoolMgr.Ins.Get($"Prefab/Ground2.prefab");
+            var go = XObjectPool.Ins.Get($"Prefab/Ground2.prefab");
             if (go != null) {
                 SetGameobjectPos(go,pos);
                 mapObjs.Add(go);
@@ -235,10 +235,10 @@ namespace XHotfix {
                 }
             }
             GameData.Ins.InMatchData.completePoint.Value = curComp;
-            GlobalEvent.Ins.Publish<int,int>(GameEvent.CompletedNumChange,oldNum,curComp);
+            XGlobalEvent.Ins.Publish<int,int>(GameEvent.CompletedNumChange,oldNum,curComp);
             if (curComp == GameData.Ins.InMatchData.totalPoint.Value) {
                 GameData.Ins.Level = GameData.Ins.InMatchData.level.Value;    //完成当前关卡
-                GlobalEvent.Ins.Publish<int>(GameEvent.CompletedLevel,GameData.Ins.InMatchData.level.Value);
+                XGlobalEvent.Ins.Publish<int>(GameEvent.CompletedLevel,GameData.Ins.InMatchData.level.Value);
                 PanelManager.Ins.Open<CompletePanel>();
 
                 ThirdManager.Ins.Analytics.LevelStart(GameData.Ins.Level.ToString());
@@ -250,7 +250,7 @@ namespace XHotfix {
                 item.Release();
             }
             foreach (var item in mapObjs) {
-                UObjectPoolMgr.Ins.Cahce(item);
+                XObjectPool.Ins.Cahce(item);
             }
             mapObjs.Clear();
             entitys.Clear();

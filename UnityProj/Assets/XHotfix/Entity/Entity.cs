@@ -43,7 +43,7 @@ namespace XHotfix {
             Id = 0;
             //GameObject.Destroy(gameObject);
             if (gameObject != null) {
-                UObjectPoolMgr.Ins.Cahce(gameObject);
+                XObjectPool.Ins.Cahce(gameObject);
             }
         }
 
@@ -53,7 +53,7 @@ namespace XHotfix {
 
         public virtual void LoadModel() {
             var name = string.Format(PathFormat,GetPrefabName());
-            var go = UObjectPoolMgr.Ins.Get(name);
+            var go = XObjectPool.Ins.Get(name);
             //var prefab = XEngine.ResLoader.Load<GameObject>(string.Format(PathFormat,name));
             //var go = GameObject.Instantiate(prefab);
             go.name = Id.ToString();

@@ -25,6 +25,12 @@ namespace XHotfix {
             return (T)Open(typeof(T),onComplete,param);
         }
 
+        public T GetPanel<T>() where T : Panel {
+            var t = typeof(T);
+            panels.TryGetValue(t,out var panel);
+            return (T)panel;
+        }
+
         public void Hide<T>() {
             var t = typeof(T);
             if (panels.TryGetValue(t,out var panel)) {
@@ -56,7 +62,7 @@ namespace XHotfix {
                     panel.OnDestroy();
                     var cfg = panelConfigs[type];
                     if (cfg.isUsePool) {
-                        UObjectPoolMgr.Ins.Cahce(panel.gameObject);
+                        XObjectPool.Ins.Cahce(panel.gameObject);
                     } else {
                         GameObject.Destroy(panel.gameObject);
                         resLoader.UnLoad(cfg.assetPath);
@@ -109,7 +115,7 @@ namespace XHotfix {
             panel.state = PanelState.Loading;
             panel.layer = layer;
             if (config.isUsePool) {
-                UObjectPoolMgr.Ins.GetAsync(config.assetPath,(go) => CreatePanel(panel,go));
+                XObjectPool.Ins.GetAsync(config.assetPath,(go) => CreatePanel(panel,go));
             } else {
                 resLoader.LoadAsync<GameObject>(config.assetPath,(t) => {
                     CreatePanel(panel,GameObject.Instantiate(t));

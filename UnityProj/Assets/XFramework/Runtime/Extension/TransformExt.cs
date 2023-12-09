@@ -62,5 +62,11 @@ namespace XFramework {
             var layerIndex = LayerMask.NameToLayer(layer);
             transform.SetLayer(layerIndex);
         }
+
+        public static void ResetTransform(this Transform transform) {
+            if (transform == null) return;
+            transform.localScale = Vector3.one;
+            transform.SetLocalPositionAndRotation(Vector3.zero,Quaternion.identity);
+        }
     }
 }

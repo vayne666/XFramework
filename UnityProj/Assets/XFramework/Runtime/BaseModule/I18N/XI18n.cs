@@ -5,11 +5,11 @@ using UnityEngine;
 namespace XFramework {
 
     [Manager]
-    public class I18nManager : Manager<I18nManager>, IManager, ILog {
+    public class XI18n : Manager<XI18n>, IManager, ILog {
         public const byte Flag = 32;
         private readonly Dictionary<string,string> id2Text = new();
 
-        public string Tag => nameof(I18nManager);
+        public string Tag => nameof(XI18n);
 
         public void OnCreate() {
             //读取两份配置 先读resource, 再读cache，后者可以替换前者

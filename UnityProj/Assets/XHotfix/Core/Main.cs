@@ -36,7 +36,7 @@ namespace XHotfix {
 
         private static void PlayAudio(string name) {
             name = string.IsNullOrEmpty(name) ? AppSetting.DefClickAudio : name;
-            AudioManager.Ins.PlayAudio(name);
+            XAudio.Ins.PlayAudio(name);
         }
 
     }

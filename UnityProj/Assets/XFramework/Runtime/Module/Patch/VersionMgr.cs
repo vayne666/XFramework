@@ -218,7 +218,6 @@ namespace XFramework {
 
         private void PreloadAsset() {
             ResManifest.Ins.LoadLocalManifest();
-            I18nManager.Ins.LoadLocalData();
             ChangeStatus(UpdateStatus.AllComplete);
         }
 

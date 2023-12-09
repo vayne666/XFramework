@@ -5,7 +5,7 @@ namespace XFramework {
 
     public class DialogPanel : MonoBehaviour {
         private XButton btnOk, btnCanel;
-        private XTextTmp txtContent;
+        private XText txtContent;
         private Action okHandler;
         private Action cancelHandler;
         private Vector3 defPos;
@@ -13,7 +13,7 @@ namespace XFramework {
         private void Awake() {
             btnOk = transform.Find("btnOk").GetComponent<XButton>();
             btnCanel = transform.Find("btnCancel").GetComponent<XButton>();
-            txtContent = transform.Find("txtContent").GetComponent<XTextTmp>();
+            txtContent = transform.Find("txtContent").GetComponent<XText>();
             btnOk.onClick.AddListener(OkOnClick);
             btnCanel.onClick.AddListener(CanelOnClick);
             defPos = btnOk.transform.localPosition;

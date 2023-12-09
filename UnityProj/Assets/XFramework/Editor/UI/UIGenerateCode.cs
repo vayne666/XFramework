@@ -67,7 +67,7 @@ namespace XHotfix {
         private static SafeDictionary<string,string> codeDefineMap = new SafeDictionary<string,string>() {
         {"trs","        protected Transform {0};" },
         {"go","         protected GameObject {0};" },
-        {"txt","        protected XTextTmp {0};" },
+        {"txt","        protected XText {0};" },
         {"img","        protected XImage {0};" },
         {"btn","        protected XButton {0};" },
         {"tex","        protected XRawImage {0};" },
@@ -79,7 +79,7 @@ namespace XHotfix {
         private static SafeDictionary<string,string> codeFindMap = new SafeDictionary<string,string>() {
         {"trs",@"            {0} = FindChild(""{1}"").transform;"  },
         {"go", @"            {0} = FindChild(""{1}"").gameObject;"  },
-        {"txt",@"            {0} = FindChild<XTextTmp>(""{1}"");" },
+        {"txt",@"            {0} = FindChild<XText>(""{1}"");" },
         {"img",@"            {0} = FindChild<XImage>(""{1}"");" },
         {"btn",@"            {0} = FindChild<XButton>(""{1}"");" },
         {"tex",@"            {0} = FindChild<XRawImage>(""{1}"");" },

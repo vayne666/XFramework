@@ -10,14 +10,14 @@ namespace XHotfix {
     public partial class CompletePanel {
         private XButton btnNext;
         private XButton btnReplay;
-        private XTextTmp txtTips;
+        private XText txtTips;
 
         public override void InitComponent() {
             btnNext = FindChild<XButton>("btnNext");
             btnNext.AddOnClickEvent(NextOnClick);
             btnReplay = FindChild<XButton>("btnReplay");
             btnReplay.AddOnClickEvent(ReplayOnClick);
-            txtTips = FindChild<XTextTmp>("txtTips");
+            txtTips = FindChild<XText>("txtTips");
 
         }
     }

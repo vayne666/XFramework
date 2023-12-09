@@ -11,12 +11,10 @@ namespace XFramework {
         private void Awake() {
             DontDestroyOnLoad(this);
             this.Info($"Channel:{ChannelConfig.Ins.Current.channelName} Language:{GameConfig.Ins.language}");
-            //if (GameConfig.Ins.isLogPanel && LogPanel != null && !SystemUtil.IsEditor()) {
-            if (GameConfig.Ins.isLogPanel && LogPanel != null) {
+            if (GameConfig.Ins.isLogPanel && LogPanel != null && !SystemUtil.IsEditor()) {
                 Instantiate(LogPanel);
             }
             gameObject.AddComponent<XEngine>();
-            //I18nManager.Ins.Init();
             LoadInitAsset();
         }
 
@@ -58,6 +56,7 @@ namespace XFramework {
         }
 
         private void AfterUpdate() {
+            XI18n.Ins.LoadLocalData();
             ThirdManager.Ins.Init();
             HotfixManager.Ins.EnterHotfix();
 

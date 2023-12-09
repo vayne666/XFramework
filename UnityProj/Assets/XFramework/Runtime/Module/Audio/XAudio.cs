@@ -5,10 +5,10 @@ using UnityEngine;
 namespace XFramework {
 
     [Manager]
-    public class AudioManager : Manager<AudioManager>, IManager, ILog {
+    public class XAudio : Manager<XAudio>, IManager, ILog {
         public const string SoundVolumeKey = "SoundVolumeKey";
         public const string MusicVolumeKey = "MusicVolumeKey";
-        public string Tag => nameof(AudioManager);
+        public string Tag => nameof(XAudio);
         private IResLoader resLoader;
 
         #region Volume

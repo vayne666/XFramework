@@ -7,9 +7,9 @@ namespace XHotfix {
     /// </summary>
     public partial class MainUIPanel {
         protected XButton btnSetting;
-        protected XTextTmp txtLevel;
-        protected XTextTmp txtStep;
-        protected XTextTmp txtTarget;
+        protected XText txtLevel;
+        protected XText txtStep;
+        protected XText txtTarget;
         protected XButton btnStore;
         protected XButton btnBack;
         protected XButton btnRemove;
@@ -19,9 +19,9 @@ namespace XHotfix {
         public override void InitComponent() {
             btnSetting = FindChild<XButton>("Top/btnSetting");
             btnSetting.AddOnClickEvent(BtnSettingOnClick);
-            txtLevel = FindChild<XTextTmp>("Top/txtLevel");
-            txtStep = FindChild<XTextTmp>("Top/txtStep");
-            txtTarget = FindChild<XTextTmp>("Top/txtTarget");
+            txtLevel = FindChild<XText>("Top/txtLevel");
+            txtStep = FindChild<XText>("Top/txtStep");
+            txtTarget = FindChild<XText>("Top/txtTarget");
             btnStore = FindChild<XButton>("Top/btnStore");
             btnStore.AddOnClickEvent(BtnStoreOnClick);
             btnBack = FindChild<XButton>("Down/btnBack");

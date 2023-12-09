@@ -1,5 +1,5 @@
 Init_Init 正在初始化，请稍后
-Common_Tips 提示
+Common_Title 提示
 Common_Confirm 确认
 Common_Cancel 取消
 Common_Exit 退出游戏

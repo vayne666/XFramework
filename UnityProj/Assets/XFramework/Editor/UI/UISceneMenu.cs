@@ -7,7 +7,7 @@ namespace XFramework.Editor {
 
     public enum UISceneMenuOpt {
         CreateText,
-        CreateTextTmp,
+        CreateXTextLegacy,
         CreateImage,
         CreateRawImage,
         CreateButton,
@@ -37,7 +37,6 @@ namespace XFramework.Editor {
         private static void Init() {
             _menu = new GenericMenu();
             _menu.AddItem(new GUIContent("Create/Text"),false,MenuClick,UISceneMenuOpt.CreateText);
-            _menu.AddItem(new GUIContent("Create/TextTmp"),false,MenuClick,UISceneMenuOpt.CreateTextTmp);
             _menu.AddItem(new GUIContent("Create/Image"),false,MenuClick,UISceneMenuOpt.CreateImage);
             _menu.AddItem(new GUIContent("Create/RawImage"),false,MenuClick,UISceneMenuOpt.CreateRawImage);
             _menu.AddItem(new GUIContent("Create/Button"),false,MenuClick,UISceneMenuOpt.CreateButton);
@@ -49,6 +48,7 @@ namespace XFramework.Editor {
             _menu.AddItem(new GUIContent("Create/InputFieldTmp"),false,MenuClick,UISceneMenuOpt.CreateInputFieldTmp);
             _menu.AddItem(new GUIContent("Create/DropDown"),false,MenuClick,UISceneMenuOpt.CreateDropDown);
             _menu.AddItem(new GUIContent("Create/Empty"),false,MenuClick,UISceneMenuOpt.CreateEmpty);
+            _menu.AddItem(new GUIContent("Create/XTextLegacy"),false,MenuClick,UISceneMenuOpt.CreateXTextLegacy);
 
             _menu.AddItem(new GUIContent("Sibling/+1"),false,MenuClick,UISceneMenuOpt.SiblingAdd);
             _menu.AddItem(new GUIContent("Sibling/-1"),false,MenuClick,UISceneMenuOpt.SiblingReduce);
@@ -82,8 +82,8 @@ namespace XFramework.Editor {
                     UIMenu.CreateText();
                     break;
 
-                case UISceneMenuOpt.CreateTextTmp:
-                    UIMenu.CreateTextMp();
+                case UISceneMenuOpt.CreateXTextLegacy:
+                    UIMenu.CreateXTextLegacy();
                     break;
 
                 case UISceneMenuOpt.CreateImage:

@@ -49,7 +49,7 @@ namespace XHotfix {
                 revokeItem = value;
                 PrefsUtil.SetInt("RevokeItem",value);
                 PrefsUtil.Save();
-                GlobalEvent.Ins.Publish<int>(GameEvent.RevokeItemChange,removeItem);
+                XGlobalEvent.Ins.Publish<int>(GameEvent.RevokeItemChange,removeItem);
                 Debug.Log($"RevokeItem num :{revokeItem}");
             }
         }
@@ -60,7 +60,7 @@ namespace XHotfix {
                 removeItem = value;
                 PrefsUtil.SetInt("RemoveItem",value);
                 PrefsUtil.Save();
-                GlobalEvent.Ins.Publish<int>(GameEvent.RemoveItemChange,removeItem);
+                XGlobalEvent.Ins.Publish<int>(GameEvent.RemoveItemChange,removeItem);
                 Debug.Log($"removeItem num :{removeItem}");
             }
         }
@@ -151,10 +151,10 @@ namespace XHotfix {
         public IntProperty completePoint;
         public IntProperty totalPoint;
         public InMatchData() {
-            level = ReferencePool.Get<IntProperty>();
-            step = ReferencePool.Get<IntProperty>();
-            completePoint = ReferencePool.Get<IntProperty>();
-            totalPoint = ReferencePool.Get<IntProperty>();
+            level = XReferencePool.Get<IntProperty>();
+            step = XReferencePool.Get<IntProperty>();
+            completePoint = XReferencePool.Get<IntProperty>();
+            totalPoint = XReferencePool.Get<IntProperty>();
         }
 
         public void Reset() {
@@ -165,10 +165,10 @@ namespace XHotfix {
         }
 
         public void Release() {
-            ReferencePool.Return(level);
-            ReferencePool.Return(step);
-            ReferencePool.Return(completePoint);
-            ReferencePool.Return(totalPoint);
+            XReferencePool.Return(level);
+            XReferencePool.Return(step);
+            XReferencePool.Return(completePoint);
+            XReferencePool.Return(totalPoint);
         }
 
     }
