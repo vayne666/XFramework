@@ -21,12 +21,16 @@ namespace XHotfix {
             base.OnDestroy();
         }
 
-        private void MaskOnClick() {
+        private void BtnMaskOnClick() {
             DestroySelf();
         }
 
-        private void CloseOnClick() {
+        private void BtnCloseOnClick() {
             DestroySelf();
+        }
+
+        private void TogAudioOnValueChange(bool value) {
+
         }
     }
 }

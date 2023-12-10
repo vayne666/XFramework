@@ -17,6 +17,7 @@ namespace XFramework.Editor {
         CreateToggleGroup,
         CreateInputField,
         CreateInputFieldTmp,
+        CreateSlider,
         CreateDropDown,
         CreateEmpty,
         SiblingAdd,
@@ -47,6 +48,7 @@ namespace XFramework.Editor {
             _menu.AddItem(new GUIContent("Create/InputField"),false,MenuClick,UISceneMenuOpt.CreateInputField);
             _menu.AddItem(new GUIContent("Create/InputFieldTmp"),false,MenuClick,UISceneMenuOpt.CreateInputFieldTmp);
             _menu.AddItem(new GUIContent("Create/DropDown"),false,MenuClick,UISceneMenuOpt.CreateDropDown);
+            _menu.AddItem(new GUIContent("Create/Slider"),false,MenuClick,UISceneMenuOpt.CreateSlider);
             _menu.AddItem(new GUIContent("Create/Empty"),false,MenuClick,UISceneMenuOpt.CreateEmpty);
             _menu.AddItem(new GUIContent("Create/XTextLegacy"),false,MenuClick,UISceneMenuOpt.CreateXTextLegacy);
 
@@ -107,7 +109,7 @@ namespace XFramework.Editor {
                     break;
 
                 case UISceneMenuOpt.CreateToggle:
-                    //UIMenu.CreateButtonAndText();
+                    UIMenu.CreateToggle();
                     break;
 
                 case UISceneMenuOpt.CreateToggleGroup:
@@ -124,6 +126,9 @@ namespace XFramework.Editor {
 
                 case UISceneMenuOpt.CreateDropDown:
                     //UIMenu.CreateButtonAndText();
+                    break;
+                case UISceneMenuOpt.CreateSlider:
+                    UIMenu.CreateSlider();
                     break;
 
                 case UISceneMenuOpt.CreateEmpty:

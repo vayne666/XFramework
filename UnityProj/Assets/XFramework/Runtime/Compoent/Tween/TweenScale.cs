@@ -1,6 +1,7 @@
 using UnityEngine;
 
 namespace XFramework {
+    [DisallowMultipleComponent]
     public class TweenScale : MonoBehaviour {
         public AnimationCurve curve;
         public Vector3 from;

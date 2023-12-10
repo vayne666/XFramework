@@ -3,6 +3,8 @@ using System.IO;
 using UnityEngine;
 using UnityEditor;
 using System.Text;
+using System.Linq;
+using System.Collections.Generic;
 
 namespace XFramework.Editor {
     public static class EditorUtil {
@@ -76,5 +78,39 @@ namespace XFramework.Editor {
         #endregion
 
 
+        #region Symbol
+        public static void AddDefineSymbol(string symbol) {
+            var list = GetDefineSymbols();
+            if (list.Contains(symbol)) {
+                list.Remove(symbol);
+            }
+            SetDefineSymbols(list.ToArray());
+        }
+
+        public static void RemoveDefineSymbol(string symbol) {
+            var list = GetDefineSymbols();
+            if (!list.Contains(symbol)) {
+                list.Add(symbol);
+            }
+            SetDefineSymbols(list.ToArray());
+        }
+
+        public static List<string> GetDefineSymbols() {
+            var group = EditorUserBuildSettings.selectedBuildTargetGroup;
+            string[] current = new string[30];
+            List<string> res = new List<string>();
+            PlayerSettings.GetScriptingDefineSymbolsForGroup(group,out current);
+            foreach (var item in current) {
+                if (string.IsNullOrEmpty(item)) break;
+                res.Add(item);
+            }
+            return res;
+        }
+
+        public static void SetDefineSymbols(string[] symbols) {
+            PlayerSettings.SetScriptingDefineSymbolsForGroup(EditorUserBuildSettings.selectedBuildTargetGroup,symbols);
+        }
+
+        #endregion
     }
 }

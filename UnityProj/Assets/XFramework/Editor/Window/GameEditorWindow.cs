@@ -30,6 +30,10 @@ namespace XFramework.Editor {
             tree.Add("资源导入设置",AssetImportSettings.Instance);
             tree.Add("运行时配置/基础配置",GameConfig.Ins);
             tree.Add("运行时配置/渠道配置",ChannelConfig.Ins);
+
+            tree.Add("工具/Symbols",new SymbolDefineEditorWindow());
+            tree.Add("工具/替换字体",new FontReplaceWindow());
+            tree.Add("工具/替换Shader",new ShaderReplaceWindow());
             //tree.SortMenuItemsByName();
             return tree;
         }

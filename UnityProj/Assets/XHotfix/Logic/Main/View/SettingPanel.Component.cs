@@ -6,14 +6,17 @@ namespace XHotfix {
     /// =======================工具生成代码，不要修改=======================
     /// </summary>
     public partial class SettingPanel {
-            private XButton btnMask;
-            private XButton btnClose;
+        protected XButton btnMask;
+        protected XButton btnClose;
+        protected XToggle togAudio;
 
         public override void InitComponent() {
             btnMask = FindChild<XButton>("btnMask");
-            btnMask.AddOnClickEvent(MaskOnClick);
-            btnClose = FindChild<XButton>("trsConetn/btnClose");
-            btnClose.AddOnClickEvent(CloseOnClick);
+            btnMask.AddOnClickEvent(BtnMaskOnClick);
+            btnClose = FindChild<XButton>("btnClose");
+            btnClose.AddOnClickEvent(BtnCloseOnClick);
+            togAudio = FindChild<XToggle>("togAudio");
+            togAudio.AddOnValueChange(TogAudioOnValueChange);
 
         }
     }

@@ -13,12 +13,25 @@ namespace XHotfix {
 
         public override void OnInit() {
             base.OnInit();
+        }
+
+        public override void SubscribeEvent() {
             GameData.Ins.InMatchData.level.AddListener(OnLevelChange,true);
             GameData.Ins.InMatchData.step.AddListener(OnStepChange,true);
             GameData.Ins.InMatchData.completePoint.AddListener(OnCurPointChange,true);
             GameData.Ins.InMatchData.totalPoint.AddListener(OnMaxPointChange,true);
             XGlobalEvent.Ins.Subscribe<int>(GameEvent.RemoveItemChange,OnRemoveItemChange);
             XGlobalEvent.Ins.Subscribe<int>(GameEvent.RevokeItemChange,OnRevokeItemChange);
+        }
+
+        public override void UnSubscribeEvent() {
+            base.UnSubscribeEvent();
+            GameData.Ins.InMatchData.level.RemoveListener(OnLevelChange);
+            GameData.Ins.InMatchData.step.RemoveListener(OnStepChange);
+            GameData.Ins.InMatchData.completePoint.RemoveListener(OnCurPointChange);
+            GameData.Ins.InMatchData.totalPoint.RemoveListener(OnMaxPointChange);
+            XGlobalEvent.Ins.UnSubscribe<int>(GameEvent.RemoveItemChange,OnRemoveItemChange);
+            XGlobalEvent.Ins.UnSubscribe<int>(GameEvent.RevokeItemChange,OnRevokeItemChange);
         }
 
         public override void OnOpen(object param) {
@@ -33,12 +46,7 @@ namespace XHotfix {
 
         public override void OnDestroy() {
             base.OnDestroy();
-            GameData.Ins.InMatchData.level.RemoveListener(OnLevelChange);
-            GameData.Ins.InMatchData.step.RemoveListener(OnStepChange);
-            GameData.Ins.InMatchData.completePoint.RemoveListener(OnCurPointChange);
-            GameData.Ins.InMatchData.totalPoint.RemoveListener(OnMaxPointChange);
-            XGlobalEvent.Ins.UnSubscribe<int>(GameEvent.RemoveItemChange,OnRemoveItemChange);
-            XGlobalEvent.Ins.UnSubscribe<int>(GameEvent.RevokeItemChange,OnRevokeItemChange);
+
         }
 
         private void BtnSettingOnClick() {

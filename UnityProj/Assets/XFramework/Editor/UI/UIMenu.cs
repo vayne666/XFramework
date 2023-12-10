@@ -109,6 +109,12 @@ namespace XFramework.Editor {
             CreateIns(nameof(XInputFieldTmp));
         }
 
+        [MenuItem(MenuRoot + "Toggle",priority = 20)]
+        public static void CreateToggle() {
+            CreateIns(nameof(XToggle));
+        }
+
+
         public static T CreateNode<T>(string name,GameObject parent = null) where T : Component {
             GameObject go = new GameObject(name);
             if (parent != null || Selection.gameObjects.Length > 0) {
