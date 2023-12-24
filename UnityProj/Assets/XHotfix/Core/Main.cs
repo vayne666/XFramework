@@ -17,8 +17,6 @@ namespace XHotfix {
         }
 
         private static void InitOther() {
-            //VButton.SetDefaultAudio("uibutton.wav");
-            //VButton.OnPlayAudio += PlayAudio;
             ConfigManifest.Init();
             ConfigManifest.OnLoadTable = OnLoadTable;
             XButton.OnPlayAudio = PlayAudio;

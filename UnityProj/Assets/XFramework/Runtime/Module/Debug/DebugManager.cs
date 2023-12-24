@@ -2,10 +2,10 @@ using UnityEngine;
 
 namespace XFramework {
     [Manager]
-    public class DebugManager : IManager {
+    public class DebugManager : IManager, ILog {
         public int Fps => fps;
 
-
+        public string Tag => nameof(DebugManager);
 
         private int fps;
         private float fpsUpdateTime = 0.2f;

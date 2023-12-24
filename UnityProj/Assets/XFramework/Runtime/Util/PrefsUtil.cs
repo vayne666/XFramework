@@ -45,6 +45,11 @@ namespace XFramework {
             PlayerPrefs.SetInt(GetKey(key),value);
         }
 
+        public static void SetIntAndSave(string key,int value) {
+            PlayerPrefs.SetInt(GetKey(key),value);
+            Save();
+        }
+
         public static void SetString(string key,string value) {
             PlayerPrefs.SetString(GetKey(key),value);
         }

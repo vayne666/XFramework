@@ -3,6 +3,20 @@ using System.Collections.Generic;
 
 namespace XFramework {
 
+    public class AssetRef : IReference {
+        public void Release() {
+
+        }
+    }
+    public class AssetRef<T> : IReference {
+        public T obj;
+        public Action<T> onCompelte;
+
+        public void Release() {
+            throw new NotImplementedException();
+        }
+    }
+
     public partial class RuntimeLoader {
         private Dictionary<string,Asset> allAssets = new();
         private List<Asset> loadingAssets = new();
@@ -92,6 +106,11 @@ namespace XFramework {
             while (loadedAsyncAssets.Count > 0) {
                 loadedAsyncAssets.Dequeue().LoadComplete();
             }
+        }
+
+        private AssetRef LoadAsset1(string assetName) {
+            var assetRef = XReferencePool.Get<AssetRef>();
+            return null;
         }
     }
 }

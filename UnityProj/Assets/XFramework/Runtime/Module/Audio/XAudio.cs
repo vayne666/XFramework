@@ -38,18 +38,14 @@ namespace XFramework {
 
         #endregion Volume
 
-        private long audioGuid = 0;
-
-        private long AudioGuid {
-            get { return audioGuid++; }
-        }
+        private SimpleGuid simpleGuid = new();
 
         private GameObject root;
         public int poolMaxCount = 5;   //缓存池最大缓存个数
         private Dictionary<int,Dictionary<string,AudioClip>> layerClips = new();    //原始资源
-        private Dictionary<string,AudioClip> clips = new();
-        private Queue<AudioItem> unUseAudioItems = new();   //缓存池子
-        private List<AudioItem> useItemList = new();    //播放中
+        private readonly Dictionary<string,AudioClip> clips = new();
+        private readonly Queue<AudioItem> unUseAudioItems = new();   //缓存池子
+        private readonly List<AudioItem> useItemList = new();    //播放中
 
         private string musicName;
         private AudioItem musicItem;
@@ -68,7 +64,7 @@ namespace XFramework {
             if (soundVolume == 0) return -1;
             var item = GetAudioItem();
             item.layer = layer;
-            item.id = AudioGuid;
+            item.id = simpleGuid.Guid;
             LoadClip(name,layer,(t) => {
                 item.Play(t,soundVolume);
             });

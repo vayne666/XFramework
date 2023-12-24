@@ -28,13 +28,25 @@ namespace XHotfix {
             set {
                 if (value >= level) {
                     level = value;
-                    PrefsUtil.SetInt("CurLevel",value);
-                    PrefsUtil.Save();
+                    PrefsUtil.SetIntAndSave("CurLevel",value);
                 }
             }
         }
 
-        private bool Unlimited = false; //无限道具
+
+        private bool unlimited = false;
+
+        public bool Unlimited {
+            get { return unlimited; }
+            set {
+                unlimited = value;
+                PrefsUtil.SetIntAndSave("CurLevel",value ? 1 : 0);
+
+            }
+        }
+
+
+
         public int NextLevel => Level + 1;
         public int MaxLevel { get; set; } = 20;
 
@@ -47,10 +59,8 @@ namespace XHotfix {
             set {
                 if (Unlimited) return;
                 revokeItem = value;
-                PrefsUtil.SetInt("RevokeItem",value);
-                PrefsUtil.Save();
+                PrefsUtil.SetIntAndSave("RevokeItem",value);
                 XGlobalEvent.Ins.Publish<int>(GameEvent.RevokeItemChange,removeItem);
-                Debug.Log($"RevokeItem num :{revokeItem}");
             }
         }
         public int RemoveItem {
@@ -58,14 +68,12 @@ namespace XHotfix {
             set {
                 if (Unlimited) return;
                 removeItem = value;
-                PrefsUtil.SetInt("RemoveItem",value);
-                PrefsUtil.Save();
+                PrefsUtil.SetIntAndSave("RemoveItem",value);
                 XGlobalEvent.Ins.Publish<int>(GameEvent.RemoveItemChange,removeItem);
-                Debug.Log($"removeItem num :{removeItem}");
             }
         }
 
-        #region Skil
+        #region Skin
 
         public string Scene { get; set; } = "";
 
@@ -80,17 +88,18 @@ namespace XHotfix {
         public bool CanUseRemoveItem => Unlimited || RemoveItem > 0;
 
 
-        public PersistentData PersistentData { get; private set; }
 
         public InMatchData InMatchData { get; private set; }
 
         public void Init() {
-            PersistentData = PersistentData.CreateByFile();
+            unlimited = PrefsUtil.GetInt("Unlimited") == 1;
 
             bool isFirst = PrefsUtil.GetInt("First",0) == 0;
-            level = PrefsUtil.GetInt("CurLevel",0);
+
             RevokeItem = PrefsUtil.GetInt("RevokeItem",isFirst ? 5 : 0);
             RemoveItem = PrefsUtil.GetInt("RemoveItem",isFirst ? 5 : 0);
+
+            level = PrefsUtil.GetInt("CurLevel",0);
             InMatchData = new InMatchData();
             InMatchData.level.Value = level;
             if (!isFirst) {

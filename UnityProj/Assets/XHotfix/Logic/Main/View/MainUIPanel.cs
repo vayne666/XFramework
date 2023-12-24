@@ -37,6 +37,7 @@ namespace XHotfix {
         public override void OnOpen(object param) {
             base.OnOpen(param);
             OnTragetPointChange(0,0);
+            OnRemoveItemChange(0);
         }
 
 
@@ -73,8 +74,7 @@ namespace XHotfix {
             if (GameData.Ins.CanUseRemoveItem) {
                 GameManager.Ins.ShowRemoveOutline();
             } else {
-                Debug.Log("Remove µÀ¾ß²»×ã");
-                ThirdManager.Ins.Ads.PlayRewardAds(null);
+                ThirdManager.Ins.Ads.PlayReward(null);
             }
         }
 

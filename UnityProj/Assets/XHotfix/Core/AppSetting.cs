@@ -9,8 +9,12 @@ namespace XHotfix {
         public static void Init() {
             XLog.Info("AppSetting Init");
             QualitySettings.vSyncCount = 0;
-            Application.targetFrameRate = 60;
+            SetFrameRate(60);
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
+        }
+
+        public static void SetFrameRate(int fps) {
+            Application.targetFrameRate = fps;
         }
     }
 }
