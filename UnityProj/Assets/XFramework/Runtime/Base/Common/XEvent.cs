@@ -44,6 +44,7 @@ namespace XFramework {
             for (var i = 0; i < length; i++) {
                 handlers[i] = null;
             }
+			isNeedClean = false
             length = 0;
         }
 
@@ -59,15 +60,20 @@ namespace XFramework {
         public void TryClean() {
             if (!isNeedClean) return;
             isNeedClean = false;
-            var i = length;
-            while (i > 0) {
-                i--;
-                if (handlers[i] != null) continue;
-                length--;
-                for (var j = i; j < length; j++) {
-                    handlers[i] = handlers[i + 1];
-                }
-            }
+            int write = 0;
+			for (int read = 0; read < length; read++){
+				var h = handlers[read];
+				if (h != null){
+				if (write != read)
+					handlers[write] = h;
+				write++;
+				}
+			}
+
+			for (int i = write; i < length; i++){
+				handlers[i] = null;
+			}
+			length = write;
         }
     }
 
